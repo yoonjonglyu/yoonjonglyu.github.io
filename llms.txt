@@ -31,6 +31,8 @@
 
 ## Open Source Packages
 - [asharyu-design-token](https://yoonjonglyu.github.io/archive/package/asharyu-design): Core color, typography, and spacing tokens for engineering UIs.
+- [isa-auth](https://yoonjonglyu.github.io/archive/package/isa-auth): Unified, framework-agnostic authentication suite supporting 11 providers (OAuth, Web3 SIWE, World ID, Passkey), RBAC guards, BFF server (`isa-auth-server`), and MCP server (`isa-auth-mcp`).
+- [ryuis-gamecore](https://yoonjonglyu.github.io/archive/package/ryuis-gamecore): Zero-dependency, headless deterministic ECS game state & simulation engine with CommandBus, FixedStepRunner, combat/stat pipelines, delta-sync, rollback reconciliation, and HMAC save integrity.
 - [custom-swipe](https://yoonjonglyu.github.io/archive/package/custom-swipe): Lightweight touch swipe gesture detection utility.
 - [isa-util](https://yoonjonglyu.github.io/archive/package/isa-util): Comprehensive TypeScript helper library.
 - [react-daumpost-hook](https://yoonjonglyu.github.io/archive/package/react-daumpost-hook): Zero-dependency React hook for Korean Daum address postal search integration.
