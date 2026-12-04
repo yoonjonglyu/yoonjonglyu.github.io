@@ -1,0 +1,76 @@
+---
+title: 'ryuis-gamecore'
+description: 'Zero-dependency, headless deterministic game state & simulation ECS engine with CommandBus, FixedStepRunner, combat/stat pipelines, delta-sync, rollback reconciliation, and HMAC save integrity'
+period: '2023.09 - Present'
+version: '1.2.0'
+stack:
+  - TypeScript
+  - ECS Architecture
+  - PCG32 PRNG
+  - HMAC-SHA256
+  - React 19
+  - tsup & Vitest
+repository: 'https://github.com/yoonjonglyu/gamecore'
+homepage: 'https://www.npmjs.com/package/ryuis-gamecore'
+tags:
+  - GameEngine
+  - ECS
+  - Deterministic
+  - Headless
+  - TypeScript
+  - ZeroDependency
+  - MultiplayerSync
+  - AIAgent
+order: 2
+---
+
+## Background
+
+In traditional game development, core game rules and state mutations frequently become tightly coupled to rendering frameworks (Three.js, Pixi.js, Canvas, React, Unity/Unreal, or Godot). This entanglement makes authoritative server-side verification, automated simulation testing, and cross-platform reuse difficult.
+
+**`ryuis-gamecore`** decouples the entire game state, mathematical models, rule validation, simulation runtime, and presentation protocols into a pure, **zero-dependency headless TypeScript core** (Apache-2.0).
+
+## Problem Solved
+
+- **Deterministic Simulation Runtime (`CommandBus` + `FixedStepRunner` + `SeededRandom`)**: Combines a PCG32 seeded PRNG and per-world deterministic entity IDs (`World._nextEntityId`) so simulations run identically across clients and replays. Routes all actions through `CommandBus`, executes frame-rate-independent ticks via `FixedStepRunner` (`advance` with `alpha` interpolation), prevents floating-point drift with `CombatRoundingConfig`, computes canonical SHA-256 digests (`world.hash()`), and verifies replays automatically (`runner.replay()`).
+- **Multiplayer Networking & Tamper-Proof Persistence**: `WorldDiffer` extracts lightweight micro-patches between snapshots for single-line replication, while `SnapshotBuffer` provides a tick-indexed ring buffer (`reconcile()`) for optimistic client prediction, rollback, and unacknowledged command replay. `SaveManager` protects saved state with pure-TS constant-time **HMAC-SHA256** cryptographic signatures and version migration chains.
+- **Comprehensive Headless Game Subsystems**: Ships ECS (`World`, `Entity`, `Component`, `EventBus`, `Blackboard`, `TimerScheduler`), a 4-stage `StatPipeline`, pluggable `CombatPipeline` + `BarrierComponent`, `O(1)` continuous 2D `SpatialHashGrid`, A* `GridPathfinding`, `FieldOfView`, `FSMSystem`, `BehaviorTreeRunner`, `HierarchySystem` (`cascadeDestroy`), `QuestSystem`, `DialogueSession`, soft/hard pity `GachaEngine`, `OfflineProgressEngine`, and decoupled `CueProtocol`/`CueQueue` SFX/VFX dispatch.
+- **Static Data Validation & Inspection**: `DataValidator` (`data.validate()`) catches broken skill/item/equipment references, circular stat formulas, dangling dialogue nodes, and invalid gacha rates at startup, paired with `WorldInspector` (`inspectWorld`, `diffWorlds`, bounded event timeline) for debugging.
+
+## Technical Decisions
+
+- **Zero Runtime Dependencies & Universal Portability**: Eliminates third-party production dependencies so the identical simulation runs in web browsers, Node.js/Bun authoritative servers, React Native, Wasm, or embedded V8 runtimes (such as Puerts in Unity/Unreal).
+- **Tree-Shakeable Subpaths & NodeNext Dual Types (`tsup`)**: Exposes `.`, `ryuis-gamecore/core`, `/combat`, `/spatial`, `/serialization`, `/ai`, `/data`, and `/react` with dual ESM/CJS bundles and paired `.d.ts`/`.d.cts` declarations compatible with `--moduleResolution NodeNext`.
+- **Tear-Free React 19 Bindings (`ryuis-gamecore/react`)**: Leverages React 19 `useSyncExternalStore` and `entity.version` snapshots (`useEntity`, `useComponent`, `useWorldEntities`) for leak-free UI updates.
+- **Rigorous Verification & Agent Tooling**: Validated by 263 Vitest unit, property, and integration tests across 30 suites plus performance benchmarks (`benchmarks/core.bench.ts`), and packaged with developer agent skills (`plugin.json`, `skills/gamecore/SKILL.md`).
+
+## Key Features & Quick Start
+
+### 1. Deterministic World & Replay Loop (`GameWorldManager`)
+
+```ts
+import { GameWorldManager, StatsComponent } from 'ryuis-gamecore';
+
+const manager = new GameWorldManager({ seed: 'match-1', stepMs: 16 });
+const hero = manager.world.createEntity('hero');
+hero.add(new StatsComponent({ hp: 100, maxHp: 100, attack: 20 }));
+
+manager.startRecording({ checkpointInterval: 5 });
+manager.enqueue('combat:attack', { attackerId: hero.id, targetId: enemy.id }, { tick: 1 });
+
+// Frame-rate-independent fixed 16ms steps (returns alpha interpolation factor)
+const frame = manager.advance(24);
+const replayData = manager.stopRecording()!;
+
+// Deterministically replay & verify hash checkpoints on another instance
+const verify = playbackManager.runner.replay(replayData);
+console.log(verify.completed, verify.desynced); // true, false
+```
+
+### 2. Tree-Shakeable Subpath Exports
+- `ryuis-gamecore/core` · `/combat` · `/spatial` · `/serialization` · `/ai` · `/data` · `/react`
+
+## Links
+
+- GitHub: [https://github.com/yoonjonglyu/gamecore](https://github.com/yoonjonglyu/gamecore)
+- NPM: [https://www.npmjs.com/package/ryuis-gamecore](https://www.npmjs.com/package/ryuis-gamecore)

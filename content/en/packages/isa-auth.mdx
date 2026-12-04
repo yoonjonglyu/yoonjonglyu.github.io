@@ -1,0 +1,90 @@
+---
+title: 'isa-auth'
+description: 'Unified, framework-agnostic authentication suite supporting 11 providers (OAuth, Web3 SIWE, World ID, Passkey), RBAC guards, BFF server, and MCP tooling'
+period: '2024.02 - Present'
+version: '0.2.3'
+stack:
+  - TypeScript
+  - Web Crypto API
+  - OAuth 2.0 / PKCE
+  - WebAuthn (Passkey)
+  - Web Components
+  - tsup & SWC
+  - MCP
+repository: 'https://github.com/yoonjonglyu/isa-auth'
+homepage: 'https://www.npmjs.com/package/isa-auth'
+tags:
+  - Authentication
+  - TypeScript
+  - OAuth2
+  - WebAuthn
+  - SIWE
+  - RBAC
+  - MCP
+  - Multi-Framework
+order: 2
+---
+
+## Background
+
+Modern web applications must orchestrate a wide spectrum of authentication flows — spanning global social platforms (Google, Apple, Meta), regional portals (Kakao, Naver, LINE), developer ecosystems (GitHub, Discord), decentralized Web3 wallets (Ethereum SIWE), and next-generation biometric or personhood protocols (**World ID Orb & Passkey FIDO2**).
+
+Conventional frontend auth solutions often introduce framework lock-in or ship Node.js-specific dependencies (such as `jsonwebtoken`) that break browser bundlers. **`isa-auth`** was engineered to unify these authentication domains into a zero-Node, browser-native architecture that runs seamlessly across any UI stack.
+
+## Problem Solved
+
+- **Zero Node.js Dependencies & Security-First Storage**: Replaced Node runtime crypto/JWT libraries with pure Web Crypto API and Base64Url utilities. Enforces XSS-safe in-memory storage (`'memory'`) as the production default while supporting `CookieSessionStorageAdapter` for HttpOnly BFF sessions.
+- **Standardized 11-Provider Taxonomy**: Organizes providers across four explicit domains — `social` (Google, Apple, Meta/Facebook, Kakao, Naver, LINE), `developer` (GitHub, Discord), `web3` (Ethereum SIWE EIP-4361), and `identity` (World ID Orb, Passkey WebAuthn). Modernizes Google GSI One Tap, Naver standard OAuth 2.0, Kakao SDK v2, and Apple `id_token` decoding with a single-line popup/redirect callback bridge (`IsaAuth.handleCallback()`).
+- **Reactive Store, Wildcard RBAC/ABAC & HTTP Interceptors**: Bundles a lightweight `Map`/`Set` Pub/Sub store featuring cross-tab `storage` synchronization, `subscribeSelector`, and `batch` updates. Ships wildcard permission & role-hierarchy guards (`createAuthGuard`, `createNavigationGuard`) alongside Fetch and Axios interceptors (`createAuthFetch`, `applyAuthInterceptor`) with deduplicated 401 refresh queues.
+- **Fullstack BFF & AI-Agent Tooling**: Extends the frontend library with **`isa-auth-server`** (Express and Next.js App Router handlers for verifying OAuth codes, SIWE signatures, World ID proofs, and Passkey assertions) and **`isa-auth-mcp`** (an MCP server and bundled Agent Skill guide for AI coding assistants).
+
+## Technical Decisions
+
+- **Monorepo Separation with Inline Single-Package Bundling (`tsup` + SWC)**: Decouples internal engine modules (`isa-auth-core`, `private: true`) during development while configuring `tsup` (`noExternal`) to inline `isa-auth-core` and `isa-util` into CJS/ESM/DTS artifacts so consumers install everything cleanly via `npm install isa-auth`.
+- **Framework-Agnostic Core + Multi-Renderers**: Exposes a unified `IsaAuth` facade backed by Vanilla DOM renderers, React hooks & components (`useIsaAuth`, `createReactAuthButton`), Vue renderers, and a standard Web Component (`` `<isa-auth-button>` ``).
+- **Standardized Backend Token Exchange**: Pairs `HttpTokenExchangeAdapter` on the client with `isa-auth-server` on the backend to establish a uniform contract for OAuth, Web3, and biometric credential exchange.
+- **AI-Native Developer Experience**: Ships `isa-auth-mcp` (`@modelcontextprotocol/sdk`) exposing `isa_check_permission`, `isa_inspect_jwt`, `isa_verify_siwe`, and `isa_scaffold_provider`, alongside `.agents/skills/isa-auth-guide` for autonomous agent workflows.
+
+## Key Features & Quick Start
+
+### Categorized Providers (11 Total)
+- **Social**: Google, Apple, Meta (Facebook), Kakao, Naver, LINE
+- **Developer**: GitHub, Discord
+- **Web3**: Ethereum SIWE (EIP-4361 / EIP-1193)
+- **Identity**: World ID (Orb / Device ZK-SNARK), Passkey (FIDO2 WebAuthn)
+
+### Multi-Provider Example
+
+```typescript
+import { IsaAuth } from 'isa-auth';
+
+const auth = new IsaAuth({
+  storage: 'memory', // Production XSS-safe default
+  providers: {
+    google: { clientId: 'GOOGLE_CLIENT_ID', callbackUrl: 'https://myapp.com/callback' },
+    kakao: { clientId: 'KAKAO_JAVASCRIPT_KEY', callbackUrl: 'https://myapp.com/callback' },
+    github: { clientId: 'GITHUB_CLIENT_ID', callbackUrl: 'https://myapp.com/callback' },
+    passkey: { rpName: 'My App', rpId: 'myapp.com' },
+  },
+});
+
+// Trigger login or render all provider buttons in a grid
+await auth.signIn('kakao');
+auth.renderAllButtons(document.getElementById('login-slot'), {
+  direction: 'grid',
+  gap: '12px',
+});
+
+// Evaluate wildcard RBAC permissions
+auth.can('users:read');
+```
+
+### Companion Packages
+- **`isa-auth-server`**: Backend token exchange and verification engine (`IsaAuthServer`, `createExpressHandler`, `createNextRouteHandler`).
+- **`isa-auth-mcp`**: Stdio Model Context Protocol server (`npx -y isa-auth-mcp`) for permission evaluation, JWT inspection, SIWE verification, and provider scaffolding.
+
+## Links
+
+- GitHub: [https://github.com/yoonjonglyu/isa-auth](https://github.com/yoonjonglyu/isa-auth)
+- NPM: [https://www.npmjs.com/package/isa-auth](https://www.npmjs.com/package/isa-auth)
+- Live Demo: [https://yoonjonglyu.github.io/isa-auth/](https://yoonjonglyu.github.io/isa-auth/)

@@ -1,0 +1,76 @@
+---
+title: 'ryuis-gamecore'
+description: '決定論的シミュレーション・ECS・戦闘/ステータスパイプライン・マルチプレイヤー差分同期・予測ロールバックを備えたゼロ依存ヘッドレスゲームコアエンジン'
+period: '2023.09 - 現在'
+version: '1.2.0'
+stack:
+  - TypeScript
+  - ECS Architecture
+  - PCG32 PRNG
+  - HMAC-SHA256
+  - React 19
+  - tsup & Vitest
+repository: 'https://github.com/yoonjonglyu/gamecore'
+homepage: 'https://www.npmjs.com/package/ryuis-gamecore'
+tags:
+  - GameEngine
+  - ECS
+  - Deterministic
+  - Headless
+  - TypeScript
+  - ZeroDependency
+  - MultiplayerSync
+  - AIAgent
+order: 2
+---
+
+## 背景
+
+従来のゲーム開発では、ゲームロジックがレンダリングエンジン（Three.js、Pixi.js、Canvas、React、Unity/Unreal、Godot など）と密結合になりやすく、サーバーサイドでの権威検証、決定論的リプレイテスト、複数プラットフォーム間でのロジック共有を困難にしていました。
+
+**`ryuis-gamecore`**は描画レイヤーからゲームロジックを完全に切り離し、状態管理・数値計算モデル・ルール検証・シミュレーションループ・演出プロトコルを純粋な **ゼロ依存 TypeScript コア**としてカプセル化するヘッドレスゲームエンジンです（Apache-2.0）。
+
+## 解決した課題
+
+- **決定論的シミュレーションランタイム（`CommandBus` + `FixedStepRunner` + `SeededRandom`）**: PCG32 擬似乱数生成器とワールド固有の決定論的エンティティID採番（`World._nextEntityId`）により、クライアント間およびリプレイ間で完全一致する実行結果を保証します。全操作を `CommandBus` に統合し、`FixedStepRunner` の固定タイムステップ実行（`advance` と補間係数 `alpha`）、浮動小数点誤差を防ぐ `CombatRoundingConfig`、正規化 SHA-256 状態ハッシュ（`world.hash()`）、自動リプレイ検証（`runner.replay()`）を備えています。
+- **マルチプレイヤー同期＆改ざん防止セーブ（`WorldDiffer`, `SnapshotBuffer`, `SaveManager`）**: `WorldDiffer` によるスナップショット間の軽量マイクロパッチ同期と、`SnapshotBuffer`（`reconcile()`）によるクライアント予測ロールバック・未確認コマンド再実行を実現。`SaveManager` は純粋 TS 実装の定数時間 **HMAC-SHA256** 署名検証とスキーママイグレーションでセーブデータの改ざんを防ぎます。
+- **包括的なゲームサブシステム群**: ECS（`World`, `Entity`, `Component`, `EventBus`, `Blackboard`, `TimerScheduler`）、4段階 `StatPipeline`、拡張可能な `CombatPipeline` + `BarrierComponent`、`O(1)` 連続2D空間ハッシュ `SpatialHashGrid`、A* 経路探索（`GridPathfinding`）、視野判定（`FieldOfView`）、行動制御 `FSMSystem`、ビヘイビアツリー（`BehaviorTreeRunner`）、親子追従・連鎖破棄 `HierarchySystem`、`QuestSystem`、分岐会話 `DialogueSession`、ソフト/ハード天井付き `GachaEngine`、放置報酬 `OfflineProgressEngine`、描画分離演出キュー `CueProtocol`/`CueQueue` を統合しました。
+- **マスターデータ静的検証＆デバッグインスペクタ**: `DataValidator`（`data.validate()`）が起動時にスキル・アイテム参照切れ、ステータス循環参照、会話ツリー孤立ノード、ガチャ確率設定ミスを検出し、`WorldInspector`（`inspectWorld`, `diffWorlds`, タイムライン記録）が状態差分を可視化します。
+
+## 技術的決定
+
+- **ランタイム依存ゼロ＆ユニバーサル実行環境**: 外部 npm 本番依存を完全に排し、Webブラウザ、Node.js/Bun サーバー、React Native、Wasm、組み込み V8（Unity/Unreal Puerts）で同一コードがそのまま動作します。
+- **ツリーシェイク対応サブパス＆ NodeNext デュアル型定義（`tsup`）**: `.` に加えて `ryuis-gamecore/core`・`/combat`・`/spatial`・`/serialization`・`/ai`・`/data`・`/react` を分離公開し、ESM/CJS 両形式と `.d.ts`/`.d.cts` 型定義を提供します。
+- **React 19 ティアリング防止バインディング（`ryuis-gamecore/react`）**: React 19 `useSyncExternalStore` と `entity.version` スナップショットを用いた `useEntity`・`useComponent`・`useWorldEntities` フックを提供します。
+- **自動テストとAIエージェント連携スキル**: 30スイート・263件の Vitest テストとベンチマーク（`benchmarks/core.bench.ts`）で品質を検証し、開発支援用 Agent Skill（`plugin.json`, `skills/gamecore/SKILL.md`）を同梱しています。
+
+## 主な機能とクイックスタート
+
+### 1. 決定論ワールド＆リプレイループ（`GameWorldManager`）
+
+```ts
+import { GameWorldManager, StatsComponent } from 'ryuis-gamecore';
+
+const manager = new GameWorldManager({ seed: 'match-1', stepMs: 16 });
+const hero = manager.world.createEntity('hero');
+hero.add(new StatsComponent({ hp: 100, maxHp: 100, attack: 20 }));
+
+manager.startRecording({ checkpointInterval: 5 });
+manager.enqueue('combat:attack', { attackerId: hero.id, targetId: enemy.id }, { tick: 1 });
+
+// フレームレート非依存の 16ms 固定ステップ進行（alpha 補間係数を返却）
+const frame = manager.advance(24);
+const replayData = manager.stopRecording()!;
+
+// 別インスタンスでリプレイ再生およびハッシュチェックポイント検証
+const verify = playbackManager.runner.replay(replayData);
+console.log(verify.completed, verify.desynced); // true, false
+```
+
+### 2. サブパスエクスポート一覧
+- `ryuis-gamecore/core` ・ `/combat` ・ `/spatial` ・ `/serialization` ・ `/ai` ・ `/data` ・ `/react`
+
+## リンク
+
+- GitHub: [https://github.com/yoonjonglyu/gamecore](https://github.com/yoonjonglyu/gamecore)
+- NPM: [https://www.npmjs.com/package/ryuis-gamecore](https://www.npmjs.com/package/ryuis-gamecore)

@@ -1,0 +1,90 @@
+---
+title: 'isa-auth'
+description: '整合 OAuth、Web3 (SIWE)、World ID、Passkey、RBAC 守衛與 MCP 伺服器的跨框架統一認證套件'
+period: '2024.02 - 至今'
+version: '0.2.3'
+stack:
+  - TypeScript
+  - Web Crypto API
+  - OAuth 2.0 / PKCE
+  - WebAuthn (Passkey)
+  - Web Components
+  - tsup & SWC
+  - MCP
+repository: 'https://github.com/yoonjonglyu/isa-auth'
+homepage: 'https://www.npmjs.com/package/isa-auth'
+tags:
+  - Authentication
+  - TypeScript
+  - OAuth2
+  - WebAuthn
+  - SIWE
+  - RBAC
+  - MCP
+  - Multi-Framework
+order: 2
+---
+
+## 背景
+
+現代 Web 應用程式常需同時整合多元認證機制——從全球社群平台（Google、Apple、Meta）、區域性入口服務（Kakao、Naver、LINE）、開發者平台（GitHub、Discord），到去中心化 Web3 錢包（Ethereum SIWE）及新世代生物辨識與真人驗證協議（**World ID Orb、Passkey FIDO2**）。
+
+然而傳統前端認證方案往往受限於特定 UI 框架，或因夾帶 Node.js 專用套件（如 `jsonwebtoken`）而引發瀏覽器打包器錯誤。為徹底解決這些痛點，我們設計並發佈了零 Node 依賴、專為純瀏覽器環境打造的跨框架統一認證套件 **`isa-auth`**。
+
+## 解決的問題
+
+- **零 Node.js 依賴與安全優先架構**：全面捨棄 Node 專屬套件，改以原生 Web Crypto API 與 Base64Url 實作 JWT 工具。預設採用防範 XSS 竊取的記憶體儲存（`'memory'`），同時支援適用於 HttpOnly BFF 模式的 `CookieSessionStorageAdapter`。
+- **四大分類・11 種認證提供者標準化**：將認證整合為 `social`（Google, Apple, Meta/Facebook, Kakao, Naver, LINE）、`developer`（GitHub, Discord）、`web3`（Ethereum SIWE EIP-4361）與 `identity`（World ID Orb, Passkey WebAuthn）。完整支援 Google GSI One Tap、Naver 標準 OAuth 2.0、Kakao SDK v2 及 Apple `id_token` JWT 解碼，並透過 `IsaAuth.handleCallback()` 統一彈窗與重導向回呼橋接。
+- **內建響應式狀態庫、RBAC/ABAC 守衛與 HTTP 攔截器**：提供零外部依賴的 `Map`/`Set` Pub/Sub 狀態庫（跨分頁 `storage` 同步、`subscribeSelector`、`batch`）；實作支援萬用字元權限（`users:*`）與角色階層繼承（`roleHierarchy`）的 `createAuthGuard`、`createNavigationGuard`，以及具備 401 自動換證佇列的 `createAuthFetch` 與 Axios `applyAuthInterceptor`。
+- **全端 BFF 與 AI 代理協作生態系**：隨附後端權杖交換引擎 **`isa-auth-server`**（支援 Express / Next.js App Router，驗證 OAuth 授權碼、SIWE 簽章、World ID 零知識證明與 Passkey 斷言）及模型上下文協定伺服器 **`isa-auth-mcp`**，賦能 AI 開發助理。
+
+## 技術決策
+
+- **Monorepo 分層與單一套件內聯打包（`tsup` + SWC）**：開發期間將內部引擎（`isa-auth-core`, `private: true`）與週邊套件解耦，發佈時透過 `tsup` 的 `noExternal` 將 `isa-auth-core` 與 `isa-util` 內聯打包為單一 CJS/ESM/DTS 產物，使用者僅需 `npm install isa-auth` 即可開箱使用。
+- **跨框架核心與多元渲染器**：以統一的 `IsaAuth` 外觀類別為核心，同時提供 Vanilla DOM、React（`useIsaAuth`, `createReactAuthButton`）、Vue 與標準 Web Component（`` `<isa-auth-button>` ``）介面。
+- **標準化 BFF 權杖交換契約**：結合前端 `HttpTokenExchangeAdapter` 與後端 `isa-auth-server`，為 OAuth、Web3 與生物辨識建立一致的驗證交換管道。
+- **AI 原生開發體驗（MCP & Agent Skills）**：基於 `@modelcontextprotocol/sdk` 建構 `isa-auth-mcp`（提供 `isa_check_permission`, `isa_inspect_jwt`, `isa_verify_siwe`, `isa_scaffold_provider`）並內附 `.agents/skills/isa-auth-guide`，讓 AI 代理能直接協助檢驗權限與生成整合程式碼。
+
+## 主要功能與快速開始
+
+### 分類提供者總覽（共 11 種）
+- **Social**: Google, Apple, Meta (Facebook), Kakao, Naver, LINE
+- **Developer**: GitHub, Discord
+- **Web3**: Ethereum SIWE (EIP-4361 / EIP-1193)
+- **Identity**: World ID (Orb / Device ZK-SNARK), Passkey (FIDO2 WebAuthn)
+
+### 多提供者整合範例
+
+```typescript
+import { IsaAuth } from 'isa-auth';
+
+const auth = new IsaAuth({
+  storage: 'memory', // 生產環境防範 XSS 的預設設定
+  providers: {
+    google: { clientId: 'GOOGLE_CLIENT_ID', callbackUrl: 'https://myapp.com/callback' },
+    kakao: { clientId: 'KAKAO_JAVASCRIPT_KEY', callbackUrl: 'https://myapp.com/callback' },
+    github: { clientId: 'GITHUB_CLIENT_ID', callbackUrl: 'https://myapp.com/callback' },
+    passkey: { rpName: 'My App', rpId: 'myapp.com' },
+  },
+});
+
+// 觸發登入或一鍵渲染所有按鈕
+await auth.signIn('kakao');
+auth.renderAllButtons(document.getElementById('login-slot'), {
+  direction: 'grid',
+  gap: '12px',
+});
+
+// 萬用字元 RBAC 權限檢查
+auth.can('users:read');
+```
+
+### 週邊套件
+- **`isa-auth-server`**：提供 `IsaAuthServer`、`createExpressHandler`、`createNextRouteHandler` 的後端權杖交換與驗證引擎
+- **`isa-auth-mcp`**：透過 Stdio 運作的 MCP 伺服器（`npx -y isa-auth-mcp`），提供權限評估、JWT 解析、SIWE 驗證與樣板生成工具
+
+## 連結
+
+- GitHub: [https://github.com/yoonjonglyu/isa-auth](https://github.com/yoonjonglyu/isa-auth)
+- NPM: [https://www.npmjs.com/package/isa-auth](https://www.npmjs.com/package/isa-auth)
+- Live Demo: [https://yoonjonglyu.github.io/isa-auth/](https://yoonjonglyu.github.io/isa-auth/)

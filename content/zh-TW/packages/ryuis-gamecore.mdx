@@ -1,0 +1,76 @@
+---
+title: 'ryuis-gamecore'
+description: '零依賴、無頭且具決定論的通用遊戲狀態與模擬 ECS 核心引擎，整合指令匯流排、固定步長、戰鬥數值管線、增量同步與預測回滾'
+period: '2023.09 - 至今'
+version: '1.2.0'
+stack:
+  - TypeScript
+  - ECS Architecture
+  - PCG32 PRNG
+  - HMAC-SHA256
+  - React 19
+  - tsup & Vitest
+repository: 'https://github.com/yoonjonglyu/gamecore'
+homepage: 'https://www.npmjs.com/package/ryuis-gamecore'
+tags:
+  - GameEngine
+  - ECS
+  - Deterministic
+  - Headless
+  - TypeScript
+  - ZeroDependency
+  - MultiplayerSync
+  - AIAgent
+order: 2
+---
+
+## 背景
+
+在傳統遊戲開發中，核心邏輯往往與渲染引擎（Three.js、Pixi.js、Canvas、React、Unity/Unreal、Godot 等）高度耦合，導致伺服器端權威驗證、決定論自動化測試以及跨平台重用變得困難。
+
+**`ryuis-gamecore`** 將遊戲狀態、數值公式、規則檢驗、模擬迴圈與演出協定完整抽離為純 **零依賴（0-Dependency）無頭 TypeScript 核心**，打造出不受限於執行環境的通用遊戲引擎（Apache-2.0 授權）。
+
+## 解決的問題
+
+- **決定論模擬執行時期（`CommandBus` + `FixedStepRunner` + `SeededRandom`）**：結合 PCG32 種子偽隨機數與各自獨立的決定論實體 ID 分配（`World._nextEntityId`），確保跨客戶端與重播結果完全一致。透過 `CommandBus` 統一指令調度、`FixedStepRunner` 固定步長模擬（支援 `advance` 與 `alpha` 插值）、`CombatRoundingConfig` 消弭浮點誤差、規範化 SHA-256 狀態雜湊（`world.hash()`）與自動重播驗證（`runner.replay()`）。
+- **多人增量同步與防竄改存檔（`WorldDiffer`、`SnapshotBuffer`、`SaveManager`）**：`WorldDiffer` 擷取快照間的輕量微補丁實現單行狀態複製，`SnapshotBuffer` 提供具回滾重演機制的客戶端預測校正（`reconcile()`）。`SaveManager` 內建純 TS 實作的常數時間 **HMAC-SHA256** 簽章驗證與架構版本遷移鏈，有效防範存檔竄改。
+- **完整無頭遊戲子系統**：整合 ECS 核心（`World`, `Entity`, `Component`, `EventBus`, `Blackboard`, `TimerScheduler`）、四階段 `StatPipeline`、可插拔 `CombatPipeline` + `BarrierComponent`、`O(1)` 連續 2D 空間雜湊 `SpatialHashGrid`、A* 尋路（`GridPathfinding`）、視野計算（`FieldOfView`）、有限狀態機 `FSMSystem`、行為樹（`BehaviorTreeRunner`）、階層跟隨與連帶銷毀 `HierarchySystem`、`QuestSystem`、對話樹 `DialogueSession`、大小保底 `GachaEngine`、離線收益 `OfflineProgressEngine` 與渲染解耦的演出佇列 `CueProtocol`/`CueQueue`。
+- **靜態資料校驗與除錯檢視器**：`DataValidator`（`data.validate()`）於啟動階段偵測損壞的技能/道具/裝備參照、屬性公式循環依賴、斷裂對話節點與抽卡機率異常；搭配 `WorldInspector`（`inspectWorld`, `diffWorlds`, 事件時間軸）協助精準除錯。
+
+## 技術決策
+
+- **零執行期依賴與全平台可移植性**：完全不依賴外部 npm 套件，相同模擬核心可無縫運行於瀏覽器、Node.js/Bun 權威伺服器、React Native、Wasm 或內嵌 V8 引擎（如 Puerts）。
+- **可 Tree-Shake 子路徑與 NodeNext 雙重型別（`tsup`）**：除預設入口外，拆分 `ryuis-gamecore/core`、`/combat`、`/spatial`、`/serialization`、`/ai`、`/data` 與 `/react` 子路徑，提供 ESM/CJS 雙格式與配對 `.d.ts`/`.d.cts` 型別宣告。
+- **無撕裂 React 19 整合（`ryuis-gamecore/react`）**：基於 React 19 `useSyncExternalStore` 與 `entity.version` 快照打造 `useEntity`、`useComponent`、`useWorldEntities` 鉤子，確保零記憶體洩漏的即時 UI 同步。
+- **高涵蓋率驗證與 AI 代理技能**：通過 30 個測試套件共 263 項 Vitest 單元與決定論屬性測試及效能基準測試（`benchmarks/core.bench.ts`），並隨附開發代理技能指南（`plugin.json`, `skills/gamecore/SKILL.md`）。
+
+## 主要功能與快速開始
+
+### 1. 決定論世界與重播驗證（`GameWorldManager`）
+
+```ts
+import { GameWorldManager, StatsComponent } from 'ryuis-gamecore';
+
+const manager = new GameWorldManager({ seed: 'match-1', stepMs: 16 });
+const hero = manager.world.createEntity('hero');
+hero.add(new StatsComponent({ hp: 100, maxHp: 100, attack: 20 }));
+
+manager.startRecording({ checkpointInterval: 5 });
+manager.enqueue('combat:attack', { attackerId: hero.id, targetId: enemy.id }, { tick: 1 });
+
+// 不受畫面幀率影響的 16ms 固定步長推進（回傳 alpha 插值係數）
+const frame = manager.advance(24);
+const replayData = manager.stopRecording()!;
+
+// 於另一實例決定論重播並比對狀態雜湊檢查點
+const verify = playbackManager.runner.replay(replayData);
+console.log(verify.completed, verify.desynced); // true, false
+```
+
+### 2. 子路徑匯出
+- `ryuis-gamecore/core` · `/combat` · `/spatial` · `/serialization` · `/ai` · `/data` · `/react`
+
+## 連結
+
+- GitHub: [https://github.com/yoonjonglyu/gamecore](https://github.com/yoonjonglyu/gamecore)
+- NPM: [https://www.npmjs.com/package/ryuis-gamecore](https://www.npmjs.com/package/ryuis-gamecore)

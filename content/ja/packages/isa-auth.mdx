@@ -1,0 +1,90 @@
+---
+title: 'isa-auth'
+description: 'OAuth・Web3(SIWE)・World ID・Passkey・RBACガード・MCPサーバーを統合したフレームワーク非依存の認証ライブラリ'
+period: '2024.02 - 現在'
+version: '0.2.3'
+stack:
+  - TypeScript
+  - Web Crypto API
+  - OAuth 2.0 / PKCE
+  - WebAuthn (Passkey)
+  - Web Components
+  - tsup & SWC
+  - MCP
+repository: 'https://github.com/yoonjonglyu/isa-auth'
+homepage: 'https://www.npmjs.com/package/isa-auth'
+tags:
+  - Authentication
+  - TypeScript
+  - OAuth2
+  - WebAuthn
+  - SIWE
+  - RBAC
+  - MCP
+  - Multi-Framework
+order: 2
+---
+
+## 背景
+
+現代のWebアプリケーションでは、グローバルSNS（Google、Apple、Meta）や地域プラットフォーム（Kakao、Naver、LINE）、開発者向けプラットフォーム（GitHub、Discord）、分散型Web3ウォレット（Ethereum SIWE）、さらには次世代の生体・本人認証（**World ID Orb、Passkey FIDO2**）まで多様な認証手段の統合が求められます。
+
+しかし既存のフロントエンド認証ライブラリは特定フレームワークへの依存が強く、Node.js専用パッケージ（`jsonwebtoken`など）によるブラウザバンドラーのエラーを招きがちでした。これらを根本から解決するため、フレームワーク非依存かつ純粋なブラウザ環境向けに最適化された統合認証スイート **`isa-auth`** を設計・公開しました。
+
+## 解決した課題
+
+- **Node.js依存ゼロ＆セキュリティ優先設計**: Node専用ライブラリを排除し、Web Crypto APIおよびBase64Urlベースの純粋なJWTユーティリティを実装。XSS対策としてインメモリストレージ（`'memory'`）をデフォルトとし、HttpOnly BFF構成向けの `CookieSessionStorageAdapter` も備えています。
+- **4カテゴリ・11プロバイダーの標準化**: `social`（Google, Apple, Meta/Facebook, Kakao, Naver, LINE）、`developer`（GitHub, Discord）、`web3`（Ethereum SIWE EIP-4361）、`identity`（World ID Orb, Passkey WebAuthn）を統一APIで統合。Google GSI One Tap、Naver標準OAuth 2.0、Kakao SDK v2、Apple `id_token` デコードに対応し、`IsaAuth.handleCallback()` でポップアップ・リダイレクトコールバックを一元処理します。
+- **リアクティブストア、RBAC/ABACガード＆HTTPインターセプター**: 外部依存なしの `Map`/`Set` ベースPub/Subストア（マルチタブ同期、`subscribeSelector`、`batch`）を内蔵。ワイルドカード権限（`users:*`）や階層ロール継承（`roleHierarchy`）を検証する `createAuthGuard`・`createNavigationGuard`、401自動リフレッシュキュー付き `createAuthFetch`・`applyAuthInterceptor`（Axios）を提供します。
+- **フルスタックBFF＆AIエージェント連携**: OAuthコード・SIWE署名・Passkeyアサーション・World IDプルーフを検証してJWTを発行する **`isa-auth-server`**（Express / Next.js App Router対応）と、AIコーディングアシスタント向けのMCPサーバー **`isa-auth-mcp`** を併設しています。
+
+## 技術的決定
+
+- **モノレポ構成と単一パッケージへのインラインバンドル（`tsup` + SWC）**: 開発時は `packages/core`（`private: true`）と各パッケージで責務を分離しつつ、配布時は `tsup` の `noExternal` 設定により `isa-auth-core` と `isa-util` をCJS/ESM/DTSへインライン化し、`npm install isa-auth` のみで導入可能にしました。
+- **フレームワーク非依存コア＋マルチレンダラー**: 単一の `IsaAuth` ファサードからVanilla DOM、React（`useIsaAuth`, `createReactAuthButton`）、Vue、Web Component（`` `<isa-auth-button>` ``）のすべてで一貫したUI・状態制御を実現しています。
+- **標準化されたBFFトークン交換**: クライアント側の `HttpTokenExchangeAdapter` とバックエンド側の `isa-auth-server` により、OAuth・Web3・生体認証の検証フローを統一しました。
+- **AIネイティブな開発体験（MCP & Agent Skills）**: `@modelcontextprotocol/sdk` ベースの `isa-auth-mcp`（`isa_check_permission`, `isa_inspect_jwt`, `isa_verify_siwe`, `isa_scaffold_provider`）および `.agents/skills/isa-auth-guide` を同梱し、AIエージェントによる認証基盤の検証・構築を支援します。
+
+## 主な機能とクイックスタート
+
+### カテゴリ別プロバイダー（全11種）
+- **Social**: Google, Apple, Meta (Facebook), Kakao, Naver, LINE
+- **Developer**: GitHub, Discord
+- **Web3**: Ethereum SIWE (EIP-4361 / EIP-1193)
+- **Identity**: World ID (Orb / Device ZK-SNARK), Passkey (FIDO2 WebAuthn)
+
+### マルチプロバイダー設定例
+
+```typescript
+import { IsaAuth } from 'isa-auth';
+
+const auth = new IsaAuth({
+  storage: 'memory', // XSS対策の本番デフォルト設定
+  providers: {
+    google: { clientId: 'GOOGLE_CLIENT_ID', callbackUrl: 'https://myapp.com/callback' },
+    kakao: { clientId: 'KAKAO_JAVASCRIPT_KEY', callbackUrl: 'https://myapp.com/callback' },
+    github: { clientId: 'GITHUB_CLIENT_ID', callbackUrl: 'https://myapp.com/callback' },
+    passkey: { rpName: 'My App', rpId: 'myapp.com' },
+  },
+});
+
+// ログイン実行またはボタン一括レンダリング
+await auth.signIn('kakao');
+auth.renderAllButtons(document.getElementById('login-slot'), {
+  direction: 'grid',
+  gap: '12px',
+});
+
+// ワイルドカードRBAC権限チェック
+auth.can('users:read');
+```
+
+### 関連サブパッケージ
+- **`isa-auth-server`**: `IsaAuthServer`・`createExpressHandler`・`createNextRouteHandler` を提供するBFFトークン交換エンジン
+- **`isa-auth-mcp`**: RBAC評価・JWT検証・SIWE検証・プロバイダー生成を行うStdio MCPサーバー（`npx -y isa-auth-mcp`）
+
+## リンク
+
+- GitHub: [https://github.com/yoonjonglyu/isa-auth](https://github.com/yoonjonglyu/isa-auth)
+- NPM: [https://www.npmjs.com/package/isa-auth](https://www.npmjs.com/package/isa-auth)
+- Live Demo: [https://yoonjonglyu.github.io/isa-auth/](https://yoonjonglyu.github.io/isa-auth/)

@@ -1,0 +1,76 @@
+---
+title: 'ryuis-gamecore'
+description: '결정론적 시뮬레이션, ECS, 전투·스탯 파이프라인, 멀티플레이어 델타 동기화 및 예측 롤백을 제공하는 0-Dependency 헤드리스 게임 코어 엔진'
+period: '2023.09 - 현재'
+version: '1.2.0'
+stack:
+  - TypeScript
+  - ECS Architecture
+  - PCG32 PRNG
+  - HMAC-SHA256
+  - React 19
+  - tsup & Vitest
+repository: 'https://github.com/yoonjonglyu/gamecore'
+homepage: 'https://www.npmjs.com/package/ryuis-gamecore'
+tags:
+  - GameEngine
+  - ECS
+  - Deterministic
+  - Headless
+  - TypeScript
+  - ZeroDependency
+  - MultiplayerSync
+  - AIAgent
+order: 2
+---
+
+## 배경
+
+전통적인 게임 개발에서는 핵심 로직이 렌더링 엔진(Three.js, Pixi.js, Canvas, React, Unity/Unreal, Godot 등)과 강하게 결합되어 있어, 서버 사이드 권위 검증, 자동화된 결정론 테스트, 멀티 플랫폼 간 코어 로직 재사용에 큰 제약이 따릅니다.
+
+**`ryuis-gamecore`**는 이러한 렌더링 종속성을 완전히 끊어내고, 게임의 상태(State), 수치 연산 모델, 규칙 검증, 시뮬레이션 루프 및 연출 프로토콜을 순수 **0-Dependency TypeScript 코어**로 캡슐화하기 위해 설계된 헤드리스(Headless) 범용 게임 엔진입니다(Apache-2.0 라이선스).
+
+## 해결한 문제
+
+- **결정론적 시뮬레이션 런타임 (`CommandBus` + `FixedStepRunner` + `SeededRandom`)**: PCG32 기반 시드 난수와 월드 독립적 엔티티 ID 할당(`World._nextEntityId`)으로 모든 클라이언트·리플레이 간 동일한 시뮬레이션 결과를 보장합니다. 또한 입력/액션을 `CommandBus`로 일원화하고 `FixedStepRunner`의 고정 타임스텝 루프(`advance`, `alpha` 보간), 수치 정밀도 제어(`CombatRoundingConfig`), 정규화 SHA-256 상태 해시(`world.hash()`), 자동 리플레이 검증(`runner.replay()`)을 내장했습니다.
+- **멀티플레이어 동기화 & 변조 방지 세이브 (`WorldDiffer`, `SnapshotBuffer`, `SaveManager`)**: `WorldDiffer`로 스냅샷 간 경량 델타 패치를 추출해 실시간 동기화를 처리하며, `SnapshotBuffer` 링 버퍼의 `reconcile()`로 클라이언트 예측 롤백 및 미확인 커맨드 재실행을 지원합니다. `SaveManager`는 외부 암호화 라이브러리 없이 순수 TypeScript 기반 **HMAC-SHA256** 상수 시간 서명 검증과 스키마 버전 마이그레이션 체인을 제공합니다.
+- **올인원 게임 서브시스템 아키텍처**: ECS 코어(`World`, `Entity`, `Component`, `EventBus`, `Blackboard`, `TimerScheduler`), 4단계 `StatPipeline`, 플러그형 `CombatPipeline` + `BarrierComponent`, 연속 2D `O(1)` 공간 쿼리 `SpatialHashGrid`, A* 길찾기(`GridPathfinding`), 시야각(`FieldOfView`), 행동 제어 `FSMSystem`, 행동 트리(`BehaviorTreeRunner`), 계층 추종 및 연쇄 삭제 `HierarchySystem`, `QuestSystem`, 분기 대화 `DialogueSession`, 소프트/하드 천장 `GachaEngine`, 오프라인 보상 `OfflineProgressEngine`, 그리고 렌더러 분리 연출 큐 `CueProtocol`/`CueQueue`를 모두 단일 아키텍처로 통합했습니다.
+- **정적 마스터 데이터 검증 & 디버그 인스펙터**: `DataValidator`(`data.validate()`)로 부팅 시점에 잘못된 스킬/아이템/장비 참조, `StatPipeline` 수식 순환 참조, 끊긴 대화 노드 및 가챠 천장 설정 오류를 탐지하며, `WorldInspector`(`inspectWorld`, `diffWorlds`, 이벤트 타임라인)로 런타임 상태를 직관적으로 디버깅할 수 있습니다.
+
+## 기술적 선택 근거
+
+- **프로덕션 런타임 의존성 0개 & 유니버설 호환성**: 외부 npm 런타임 의존성을 완전히 배제하여 웹 브라우저, Node.js/Bun 권위 서버, React Native, Wasm, 내장 V8(Unity/Unreal Puerts 등) 환경 어디에서나 동일하게 동작합니다.
+- **트리 셰이킹 서브패스 & NodeNext 듀얼 타입 (`tsup`)**: `.` 전체 번들 외에 `ryuis-gamecore/core`, `/combat`, `/spatial`, `/serialization`, `/ai`, `/data`, `/react` 서브패스 엔트리포인트를 분리하고, ESM/CJS 듀얼 번들과 paired `.d.ts`/`.d.cts` 타입 선언을 함께 제공하여 번들 크기를 최적화했습니다.
+- **무누수 React 19 바인딩 (`ryuis-gamecore/react`)**: React 19의 `useSyncExternalStore`와 `entity.version` 스냅샷을 결합한 `useEntity`, `useComponent`, `useWorldEntities` 훅을 통해 티어링(tearing) 없는 UI 동기화를 제공합니다.
+- **광범위한 자동화 검증 & AI 에이전트 스킬**: 30개 스위트, 263개의 Vitest 단위·속성·결정론 통합 테스트와 성능 벤치마크(`benchmarks/core.bench.ts`)로 신뢰성을 검증했으며, AI 개발 보조용 스킬(`plugin.json`, `skills/gamecore/SKILL.md`)을 함께 패키징했습니다.
+
+## 🚀 주요 기능 및 사용 예시
+
+### 1. 결정론적 월드 & 리플레이 루프 (`GameWorldManager`)
+
+```ts
+import { GameWorldManager, StatsComponent } from 'ryuis-gamecore';
+
+const manager = new GameWorldManager({ seed: 'match-1', stepMs: 16 });
+const hero = manager.world.createEntity('hero');
+hero.add(new StatsComponent({ hp: 100, maxHp: 100, attack: 20 }));
+
+manager.startRecording({ checkpointInterval: 5 });
+manager.enqueue('combat:attack', { attackerId: hero.id, targetId: enemy.id }, { tick: 1 });
+
+// 프레임률과 무관한 16ms 고정 타임스텝 진행 (alpha 보간 계수 반환)
+const frame = manager.advance(24);
+const replayData = manager.stopRecording()!;
+
+// 다른 월드 인스턴스에서 해시 체크포인트 무결성까지 자동 재생 검증
+const verify = playbackManager.runner.replay(replayData);
+console.log(verify.completed, verify.desynced); // true, false
+```
+
+### 2. 서브패스 엔트리포인트
+- `ryuis-gamecore/core` · `/combat` · `/spatial` · `/serialization` · `/ai` · `/data` · `/react`
+
+## 링크
+
+- GitHub: [https://github.com/yoonjonglyu/gamecore](https://github.com/yoonjonglyu/gamecore)
+- NPM: [https://www.npmjs.com/package/ryuis-gamecore](https://www.npmjs.com/package/ryuis-gamecore)
