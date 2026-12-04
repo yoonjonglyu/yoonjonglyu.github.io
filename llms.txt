@@ -14,14 +14,15 @@
 - **Methodologies**: Component-Driven Development (CDD), Offline-First UX, Multi-Locale SSG (KO, EN, JA, ZH-TW).
 
 ## Featured Works (Career & Production Apps)
-- [ABILITY: Gravity & Time](https://yoonjonglyu.github.io/work/ability-gravity): Sci-Fi themed high-immersion timer app built with Flutter, Wakelock, and native alarm integrations.
+- [ABILITY: Gravity & Time](https://yoonjonglyu.github.io/work/ability-gravity): Superpower-themed focus timer built on a Flutter Melos monorepo (`momenta`) with 4 timer modes, CoreTier evolution, Gravity Heatmap stats, Google Drive sync, and Quiet-Hours retention notifications.
 - [Asharyu Design System](https://yoonjonglyu.github.io/work/asharyu-design): Cross-framework design token system and atomic web component library published on npm (`asharyu-design-token`).
 - [SeedVault](https://yoonjonglyu.github.io/work/seedvault): On-device zero-knowledge security vault mobile app built with Argon2id + AES-256-GCM, released on Google Play (`com.ryuislabs.seedvault`).
-- [ABILITY: DaoXin](https://yoonjonglyu.github.io/work/daoxin): Eastern cultivation philosophy routine tracker validating atomic state management with React, Jotai, Vanilla CSS, and Capacitor.
+- [Brain — Personal AGI Runtime](https://yoonjonglyu.github.io/work/brain): Local-first Personal AGI runtime (`v2.0.6` / XML Protocol `v2.3.0`) featuring parallel tool calling, Smart HITL guardrails, closed-loop RSI-1~4, Dolls autonomous identity, and Mission Control Web Cockpit.
+- [ABILITY: DaoXin](https://yoonjonglyu.github.io/work/daoxin): Eastern cultivation philosophy routine & mindfulness tracker (`v2.2.0`) featuring upgradable techniques, 24 classical Hwadu sayings, 140-char sealed reflections, breathing recovery rituals, Google Drive backup, and Capacitor 8 notifications.
 - [MemoFlow](https://yoonjonglyu.github.io/work/memo): Component-Driven PWA planner app designed for volatile, offline-first thought organization.
 - [ISA Archive](https://yoonjonglyu.github.io/work/isa-archive): Next.js 16 and Contentlayer2 static portfolio platform with 4-locale client-side translation.
-- [Custom Swipe](https://yoonjonglyu.github.io/work/custom-swipe): Zero-dependency touch gesture and swipe physics engine for mobile web interfaces.
-- [ISA Util](https://yoonjonglyu.github.io/work/isa-util): Collection of performant, production-tested frontend utility functions.
+- [Custom Swipe](https://yoonjonglyu.github.io/work/custom-swipe): Ultra-lightweight headless multi-framework swipe monorepo (`v1.3.0` / `swipe-core-provider@1.1.0`) with SSR safety, `popstate` history sync, and React/Vue/Svelte/Web Component adapters.
+- [ISA Util](https://yoonjonglyu.github.io/work/isa-util): Zero-dependency, tree-shakeable TypeScript utility suite (`v1.1.1`) across 11 subpath exports with CSPRNG hardening and 271 Jest tests.
 
 ## Projects & Research
 - [SeedVault](https://yoonjonglyu.github.io/archive/project/seedvault): Deep dive into the cryptographic envelope architecture and regulatory-to-product pivot from SeedWallet.
@@ -31,10 +32,11 @@
 
 ## Open Source Packages
 - [asharyu-design-token](https://yoonjonglyu.github.io/archive/package/asharyu-design): Core color, typography, and spacing tokens for engineering UIs.
-- [isa-auth](https://yoonjonglyu.github.io/archive/package/isa-auth): Unified, framework-agnostic authentication suite supporting 11 providers (OAuth, Web3 SIWE, World ID, Passkey), RBAC guards, BFF server (`isa-auth-server`), and MCP server (`isa-auth-mcp`).
+- [ryuis-brain](https://yoonjonglyu.github.io/archive/package/ryuis-brain): Local-first Personal AGI (`J.A.R.V.I.S.`) agent harness & CLI runtime with XML v2.3.0 parallel execution, HITL & Hardline Blocklist security, closed-loop RSI, Dolls identity, and 24/7 multi-channel gateways.
 - [ryuis-gamecore](https://yoonjonglyu.github.io/archive/package/ryuis-gamecore): Zero-dependency, headless deterministic ECS game state & simulation engine with CommandBus, FixedStepRunner, combat/stat pipelines, delta-sync, rollback reconciliation, and HMAC save integrity.
-- [custom-swipe](https://yoonjonglyu.github.io/archive/package/custom-swipe): Lightweight touch swipe gesture detection utility.
-- [isa-util](https://yoonjonglyu.github.io/archive/package/isa-util): Comprehensive TypeScript helper library.
+- [isa-auth](https://yoonjonglyu.github.io/archive/package/isa-auth): Unified, framework-agnostic authentication suite supporting 11 providers (OAuth, Web3 SIWE, World ID, Passkey), RBAC guards, BFF server (`isa-auth-server`), and MCP server (`isa-auth-mcp`).
+- [custom-swipe](https://yoonjonglyu.github.io/archive/package/custom-swipe): Headless multi-framework swipe monorepo (`swipe-core-provider@1.1.0`, `react-custom-swipe@1.3.0`) with SSR safety, `popstate` history sync, and `isInfinite` looping.
+- [isa-util](https://yoonjonglyu.github.io/archive/package/isa-util): Zero-dependency, tree-shakeable TypeScript helper library (`v1.1.1`) featuring 11 subpath exports (`array`, `object`, `api`, `security`, `storage`, etc.) and 271 Jest tests.
 - [react-daumpost-hook](https://yoonjonglyu.github.io/archive/package/react-daumpost-hook): Zero-dependency React hook for Korean Daum address postal search integration.
 
 ## Full Context & Links
