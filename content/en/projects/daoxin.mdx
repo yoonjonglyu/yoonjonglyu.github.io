@@ -1,13 +1,17 @@
 ---
 title: 'ABILITY: DaoXin'
-description: 'Architectural analysis of atomic state nodes, vanilla CSS, and cross-platform runtime for an experience-driven app'
+description: 'Architectural analysis of atomic Jotai state, zero-overhead Vanilla CSS, Local-First encryption, and v2.2.0 mindfulness rituals'
 period: '2026.04 – Present'
 stack:
-  - React
-  - Jotai
-  - Capacitor
-  - CSS
+  - React 19
   - TypeScript
+  - Vite 6
+  - Jotai
+  - Capacitor 8
+  - Vanilla CSS
+  - Google Drive Sync
+  - Local Notifications
+  - Vitest
 role: 'Solo Developer'
 repository: 'https://github.com/yoonjonglyu/daoxin'
 homepage: 'https://yoonjonglyu.github.io/daoxin'
@@ -16,72 +20,41 @@ tags:
   - Atomic-State
   - Pure-CSS
   - Hybrid-App
+  - Local-First
+  - Mindfulness
 order: 5
 ---
 
-# 🛠️ daoxin: Technical Rigor & Atomic Architecture
+# 🛠️ daoxin: Atomic State Nodes & Local-First Architecture (v2.2.0)
 
-**A Reference Model for Lightweight Cross-Platform Applications with Rich Metaphorical Structures**
+**An experience-driven cross-platform reference architecture built around Eastern cultivation metaphors**
 
-The `daoxin` project serves as a structurally rigorous reference model answering a fundamental frontend architectural question: *"How can abstract human will and accumulated consistency be preserved in the lightest, most robust data structure possible?"*
-
-By deliberately excluding heavy enterprise-grade global state management libraries, this project achieves bottom-up, atomic state management utilizing **React** and **Jotai**. On the styling layer, it bypasses external abstraction overheads by adopting browser-native **Vanilla CSS** to guarantee predictability and performance. Finally, it establishes a high-performance cross-platform pipeline using the **Capacitor** runtime environment.
-
-The technical core pillars are:
-
-- **Atomic Data Modeling via Jotai**: Breaking away from monolithic state trees to manage schedules and analytical datasets using independent state nodes (Atoms).
-- **Core-Dependent Data Architecture**: Structuring multi-tier schedule layers and category statistics modules to be strictly subordinate to the top-level rules of the "Daoxin (道心)" core system.
-- **Zero-Overhead Styling via Pure CSS**: Constructing a web-standard presentation layer free from runtime style compilation and preprocessor build bottlenecks.
-- **Capacitor Cross-Platform Optimization**: Mastering a lean hybrid runtime deployment pipeline with minimal performance overhead.
+`daoxin` explores how to model human dedication and mindful daily practice using the lightest yet strictest possible frontend architecture. Built with **React 19**, **Jotai**, **pure Vanilla CSS**, **Vite 6 PWA**, and **Capacitor 8**, it compiles from a single TypeScript codebase into both an installable web app and an Android mobile release (`com.yoonjongryu.daoxin`).
 
 ---
 
-## Technical Challenges & Architecture Strategy
+## Architectural Pillars (v2.2.0)
 
-### 1. Pure CSS for Zero-Overhead High Performance
-To implement a highly atmospheric, artistic Eastern identity—such as digital ink wash painting visuals, silk-textured layers, and traditional martial arts typography—the project relies entirely on browser-native **Vanilla CSS**.
-- It systematically eliminates the JavaScript runtime style computation costs inherent in CSS-in-JS approaches, while also discarding heavy preprocessor build steps to maximize the architectural simplicity of the frontend.
-- By utilizing the browser's native rendering engine directly, it ensures a seamless 60fps frame rate without micro-stutters during high-frequency interactions, such as immediate schedule mutations or dynamic statistical chart rendering within hybrid webview contexts.
+### 1. Orthogonal Jotai Atoms & Core-Dependent Tree
+- Splits domain state into independent atoms (`daoxin`, `schedule`, `category`, `inventory`, `reflection`, `config`, `activityLog`) so schedule mutations never trigger parent-tree re-renders.
+- Converges habits, techniques, and reflections unidirectionally into the **1–78 DaoXin Gauge** and **4-Stage Realm Progression**.
 
-### 2. Three-Page State Segmentation & Bounded Context
-To maintain architectural integrity, the application segments data concerns into **three distinct core page contexts**, mapping each directly to independent Jotai state nodes.
+### 2. Zero-Overhead Vanilla CSS & Calligraphic SVG (`InkIcons`)
+- Avoids runtime CSS-in-JS engines, pairing standard CSS modules with custom ink-wash SVG icons (`InkIcons`) for stutter-free 60fps WebView rendering.
 
-- **Main View (Daoxin Core & Schedule Summary)**: Acts as the primary control hub, utilizing derived atoms to seamlessly combine the state of the inner "Daoxin" counter with summarized schedules for optimized initial rendering.
-- **Category View (Classification & Statistics)**: Encapsulates complex computation logic that metrics abstract consistency, sorting individual routines into custom categories (similar to martial arts sects/disciplines) and transforming raw metrics into multi-dimensional statistical charts.
-- **Schedule View (Multi-Scheduler Engine)**: A decoupled layout dedicated to registering, monitoring, and purging distinct workflows, managing everything from short-term daily routines to persistent long-term goals.
+### 3. Isolated Domain Services & v2.2.0 Mindfulness Modules
+- **`techniqueService`**: Computes technique buffs (`exp_boost`, smart `category_boost`, pre-8 AM `morning_boost`, `gauge_boost`), tier upgrades, and 24h elixir multipliers.
+- **`hwaduService` & `DailyReflectionCard`**: Deterministically hashes the current date to pick 1 of 24 bilingual classical Hwadu sayings and pairs it with a 140-character reflection sealed by stamp haptics.
+- **`RecoveryRitualModal`**: Implements a 4s inhale / 6s exhale resonance breathing cycle synchronized with `@capacitor/haptics`.
 
-### 3. Core-Dependent Data Architecture (Trinary Hierarchy)
-For habit-forming applications, the user experience heavily relies on how naturally long-term benchmarks and immediate schedules interlock. `daoxin` addresses this by tethering all lower-tier schedulers and classification structures to a single source of truth: the user's inner state context, **"Daoxin (道心)"**. This trinary hierarchy is strictly enforced via TypeScript interfaces, preventing state divergence at compile-time and guaranteeing a rigid, unidirectional data flow.
-
----
-
-## Technical Decision Rationale
-
-- **Jotai (Atomic State)**: Selected for its bottom-up composition model and clean derivation mechanisms. This allows granular, scattered scheduler states to sync reactively with the main hub through derived atoms without triggering unnecessary component re-renders.
-- **Vanilla CSS**: A deliberate engineering decision to avoid reliance on temporary library abstractions. Relying entirely on native web standards preserves the project's long-term archiving value and ensures optimal rendering performance.
-- **Capacitor Hybrid Bridge**: Chosen as the cross-platform solution because it packages standard web architectures natively without introducing heavy abstraction layers. This enables rapid deployment to mobile store ecosystems (such as Google Play Store) while retaining web-first iteration speeds.
+### 4. Local-First Security, Drive Backup & Quality Verification
+- **Persistence**: Encrypts local state with `isa-util`, supporting JSON export/import and **Google Drive AppData** cloud sync.
+- **Native Hardening & Tests**: Wires `@capacitor/local-notifications`, AdMob + UMP consent compliance, Android ProGuard rules, and 6 **Vitest** service unit test suites (`daoxinService`, `scheduleService`, `techniqueService`, `hwaduService`, `notificationService`, `hapticsService`).
 
 ---
 
-## Outcomes and Learnings
+## Links
 
-- Successfully validated that wrapping an immersive, metaphor-heavy narrative (Xianxia/Spiritual Cultivation) around a strict data architecture maximizes product engagement and cognitive retention.
-- Demonstrated that the synergy of Vanilla CSS and Jotai drastically improves code isolation and read-write clarity in solo development environments, proving that rigorous structure scales down effectively.
-- Developed a highly efficient, production-ready hybrid deployment workflow that captures both the deployment simplicity of the web and the ecosystem reach of mobile platforms with minimal engineering friction.
-
----
-
-## 📦 Repository & Technical Links
-
-- **Core Repository**: [🔗 github.com/yoonjonglyu/daoxin](https://github.com/yoonjonglyu/daoxin)
-- **Architecture Base**: Built with React, Jotai, Capacitor, and Pure CSS as a lightweight hybrid reference application.
-- **Web App**: [🔗 Visit Live Site](https://yoonjonglyu.github.io/daoxin)
-- **Android App**: [🔗 View on Google Play Store](https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin)
-
----
-
-## 🤝 Contact & License
-
-Author: ISA ([@yoonjonglyu](https://github.com/yoonjonglyu))  
-Copyright © 2026 ISA. All rights reserved.  
-Licensed under the **Apache License 2.0**.
+- **Web App (PWA)**: [https://yoonjonglyu.github.io/daoxin](https://yoonjonglyu.github.io/daoxin)
+- **Google Play Store**: [https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin](https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin)
+- **GitHub**: [https://github.com/yoonjonglyu/daoxin](https://github.com/yoonjonglyu/daoxin)

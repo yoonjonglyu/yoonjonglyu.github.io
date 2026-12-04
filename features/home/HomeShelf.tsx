@@ -116,7 +116,8 @@ const HomeShelf: FC = () => {
 
     const chunks = [
       works.slice(0, 3),
-      works.slice(3, 6) /*,works.slice(6, 9)*/,
+      works.slice(3, 6),
+      works.slice(6, 9),
     ].filter((item) => item.length > 0);
 
     return chunks.map((items, key) => (

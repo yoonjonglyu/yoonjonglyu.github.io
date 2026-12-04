@@ -1,26 +1,29 @@
 ---
 title: "ABILITY: Gravity & Time"
-summary: "몰입형 UX와 초능력 컨셉을 결합한 미니멀 생산성 타이머 도구"
+summary: "Melos 모노레포 아키텍처, 4종 타이머 모드, 코어 진화·히트맵 통계, 리텐션 알림 플래너를 갖춘 초능력 컨셉 몰입 타이머"
 
 resume:
-  title: "초능력 컨셉 생산성 타이머 도구"
-  role: "1인 개발 (프론트엔드 및 네이티브 연동)"
-  period: "2026.04"
+  title: "초능력 컨셉 몰입 타이머 & 코어 진화 플랫폼"
+  role: "1인 개발 (Flutter · Melos · 도메인 엔진 설계)"
+  period: "2026.04 - 현재"
   description: >
-    ABILITY 시리즈의 첫 번째 작품. 지루한 집중 시간을 몰입감 넘치는 UI, 화면 상시 켜짐(Wakelock),
-    그리고 집중 데이터 시각화를 통해 초능력을 다루는 듯한 경험으로 전환하는 프리미엄 타이머 앱입니다.
+    ABILITY 시리즈의 첫 작품으로, 집중 시간을 중력 코어 성장 경험으로 전환하는 Flutter 멀티 패키지 모노레포 프로젝트입니다.
+    Pure-Dart 도메인 코어(`core`/`time`/`timestop`/`ui`), 4가지 타이머 모드(Classic·Pomodoro·Interval·Deep Focus),
+    4단계 코어 진화, 중력 잔디 히트맵, 태그별 분석, Google Drive AppData 동기화, 방해 금지 시간대(Quiet Hours) 준수 리텐션 알림 플래너까지 통합 구축했습니다.
   skills:
     - Flutter
-    - Local Notifications
-    - AdMob
+    - Dart (Melos Monorepo)
+    - Provider
     - Wakelock
-    - Statistics (Local Data)
+    - Local Notifications
+    - Google Drive Sync
+    - AdMob (UMP)
 
 highlights:
-  - 중력을 제어하여 시간을 묶어두는 독창적인 '초능력 컨셉' UI 구현
-  - 집중 흐름이 끊기지 않도록 Wakelock을 적용해 화면 꺼짐 문제 원천 해결
-  - OS 배터리 최적화를 뚫고 세션 종료를 확실히 알려주는 네이티브 알람 시스템 구축
-  - 로컬 통계 모듈을 통해 집중 시간과 노력을 가시화하여 성취감 부여
+  - Flutter/Dart Melos 워크스페이스(core · time · ui · 순수 Dart timestop 엔진)로 도메인 로직과 UI 계층 완벽 분리
+  - 4가지 집중 모드(Classic · Pomodoro · Interval · Deep Focus), 11종 프리셋(1~300분), BigBang 완료 연출 및 4단계 CoreTier 진화 구현
+  - GitHub 스타일 중력 잔디 히트맵(GravityHeatmap), 커스텀 태그 분포 분석, Google Drive AppData(5MB 가드) 및 로컬 JSON 백업/복원 지원
+  - Quiet Hours 기반 피로도 제어 리텐션 알림 플래너(6종 채널)와 AndroidScheduleMode.alarmClock 네이티브 알람 구축
 
 featured: true
 category: "product"
@@ -28,70 +31,50 @@ thumbnail: "/content/gravity.png"
 order: 1
 tags:
   - Flutter
+  - Melos
+  - Domain-Driven
   - AdMob
   - UX-Design
   - Productivity
-  - Immersive-UI
 ---
 
 ## 개요
 
-**ABILITY: Gravity & Time**은 단순한 유틸리티 타이머가 아닌, 주머니 속의 "초능력"입니다.
-기존의 건조하고 기능 중심적이던 타이머들과 달리, **'집중하는 행위' 그 자체를 시각적으로 보상받고 즐길 수 있는 경험**으로 만들기 위해 시작되었습니다.
+**ABILITY: Gravity & Time**은 단순한 측정 도구를 넘어 집중 그 자체를 초능력과 코어 성장 경험으로 재설계한 몰입형 생산성 앱입니다.
 
-단순한 도구를 넘어, 독창적인 컨셉과 지속적인 피드백을 통해 동기를 부여하는 **'경험 중심 제품(Experience-Driven Product)'**을 목표로 제작되었습니다.
+초기 단일 타이머 프로토타입에서 출발해, 현재는 Pure-Dart 도메인 엔진과 UI 패키지를 분리한 **Melos 멀티 패키지 워크스페이스(`momenta`)**로 고도화되었으며, **Classic·Pomodoro·Interval·Deep Focus 4대 집중 모드**와 **4단계 중력 코어 진화(`CoreTier`)**, **중력 잔디 히트맵 통계**, **피로도 제어 리텐션 알림 시스템**을 갖춘 완성형 제품(`v1.1.0+`)으로 운영 중입니다.
 
 ---
 
 ## 문제 정의
 
-생산성 도구 사용자이자 개발자로서 느낀 기존 타이머의 3가지 핵심 한계점:
-
-1. **지루하고 정적인 UX**: 시각적 매력이 부족해 집중 시간이 특별한 몰입 상태가 아닌 단순 노동처럼 느껴짐.
-2. **화면 꺼짐으로 인한 불안감**: 일반 타이머는 화면이 꺼져 남은 시간을 확인하려 폰을 건드리게 되고, 이로 인해 집중 흐름이 단절됨.
-3. **증발하는 노력의 기록**: 세션이 끝나면 타이머가 리셋되어 얼마나 몰입했는지 기록과 성취감을 확인하기 어려움.
+1. **지루한 단발성 UX & 흐름 단절**: 일반 타이머는 화면이 꺼져 남은 시간을 확인하려는 순간 몰입이 끊어지며, 반복 집중에 대한 서사적 보상이 없습니다.
+2. **집중 방식과 데이터 추적의 한계**: 뽀모도로, 인터벌, 심층 몰입 등 작업 성격에 맞는 모드 전환과 태그별 통계·히트맵 회고가 결합되어야 합니다.
+3. **배터리 최적화 알림 누락 및 알림 피로도**: OS 절전 모드를 뚫는 정확한 종료 알람과 동시에, 수면/휴식 시간을 존중하는 스마트 리텐션 알림 설계가 필요했습니다.
 
 ---
 
-## 아키텍처 전략
+## 아키텍처 전략 및 고도화 내용
 
-### 1. 몰입형 '초능력' 컨셉 UI
+### 1. Melos 모노레포 기반 도메인 분리 (`core` · `time` · `ui` · `timestop`)
 
-일반적인 다이얼 대신 **시공간 코어(Temporal Core)** 중심의 UI 구성:
-- 시간을 제어하고 중력장으로 묶어두는 메타포 디자인
-- 딥 그레이 프리미엄 다크 테마로 장시간 사용 시 눈의 피로를 최소화하고 코어에 시선 집중
+- **`packages/core` & `packages/timestop`**: `AbilityEngine`, `CoreTier`, `EnergyPolicy`, `LevelPolicy`, `PowerCalculator` 및 순수 Dart 결정론적 시간 제어 엔진(`TimeEngine`, `TimeStopManager`)을 Flutter UI로부터 완전히 분리했습니다.
+- **Contract 기반 Flutter Mixin 아키텍처**: `TimerScreenStateContract`를 중심으로 `TimerCoreLogicMixin`, `TimerLifecycleMixin`, `TimerDragMixin`을 분리하고, `Provider`(`ProgressController`, `SessionController`)로 상태를 단방향 동기화합니다.
 
-### 2. 몰입 공백 제거 (Wakelock)
+### 2. 4가지 집중 모드 & 4단계 코어 진화 (`CoreTier`)
 
-- 세션 진행 중 화면 꺼짐을 방지하는 `Wakelock` 적용
-- 손을 대지 않고도 시선만으로 진행도를 즉시 파악할 수 있는 상시 표시 환경 제공
+- **타이머 모드**: Classic 카운트다운(1~300분 11종 프리셋), Pomodoro(집중/짧은 휴식 사이클), Interval(다중 세트), Deep Focus(카운트업) 및 세션 완료 시 `BigBangEffect` 연출을 제공합니다.
+- **코어 진화 & 에너지 역학**: 집중 누적 레벨에 따라 **Proto Asteroid (Lv 1~9) → Neutron Core (Lv 10~24) → Pulsar Engine (Lv 25~49) → Quasar Singularity (Lv 50+)**로 코어가 진화하며, 중력 에너지(`GravityEnergy`)와 AdMob(UMP 동의 포함) 보상형 에너지 충전 시스템을 연계했습니다.
 
-### 3. 네이티브 안정성 (확실한 알림)
+### 3. 중력 잔디 히트맵 · 커스텀 태그 통계 · Google Drive 동기화
 
-- `AndroidScheduleMode.alarmClock` 기반 네이티브 알람 연동으로 OS 배터리 최적화 모드에서도 100% 신뢰할 수 있는 종료 알림 제공
-- 에너지 필드가 안정화되는 느낌을 살린 전용 사운드 및 햅틱 피드백 적용
+- **시각화 통계 (`StatsScreen`)**: 4대 핵심 요약 지표, GitHub 잔디 스타일의 **`GravityHeatmap`**, 커스텀 집중 태그(`TagSelectorBar`, `TagDistributionCard`) 분포 및 최근 세션 기록을 제공합니다.
+- **이중 백업 파이프라인**: 5MB 페이로드 가드와 30초 타임아웃을 적용한 **Google Drive AppData** 동기화 및 로컬 JSON 파일 내보내기/가져오기(`file_picker`, `share_plus`)를 지원합니다.
 
-### 4. 노력의 시각화 (로컬 통계)
+### 4. 피로도 제어 리텐션 알림 플래너 & 네이티브 신뢰성
 
-- 로컬 퍼스트 통계 모듈로 모든 완료 세션을 기록 및 시각화
-- 추상적인 집중 노력을 구체적인 성취 지표와 패턴으로 전환
-
----
-
-## 기술적 결정
-
-- **Flutter & Custom Painting**: 정형화된 모바일 앱 느낌을 탈피한 독창적 인터페이스 구현
-- **Wakelock API**: 상시 켜짐 집중 경험 보장
-- **Android Native Alarm Manager**: 백그라운드 및 절전 모드 알림 정확도 보장
-- **AdMob (보상형 광고)**: 집중 흐름을 방해하지 않는 '에너지 충전' 메커니즘으로 수익 모델 연계
-
----
-
-## 결과 및 배운 점
-
-- **컨셉 주도 UX**: 강력한 메타포가 단순 반복 작업(타이머)의 심리적 만족도를 획기적으로 높임을 검증
-- **실용적 유틸리티**: 화면 꺼짐 및 기록 부재 문제를 해결함으로써 일회성 실험을 넘어 실제 데일리 툴로 정착
-- **지속 가능한 1인 개발 모델**: 사용자의 몰입을 해치지 않는 수익화와 프리미엄 UX의 균형 달성
+- **`RetentionNotificationPlanner`**: `energyFull`, `streakGuard`, `habitAnchor`, `nearEvolution`, `weeklyReport`, `winback`(3/7/14일) 6종 카테고리를 전용 Android 채널로 분리하고, **방해 금지 시간대(Quiet Hours)** 자동 이연 로직으로 알림 피로도를 제어합니다.
+- **확실한 종료 보장**: `wakelock_plus` 상시 화면 유지, `AndroidScheduleMode.alarmClock` 기반 정시 알람, 커스텀 햅틱 서비스(`GravityHapticService`)를 결합했습니다.
 
 ---
 
@@ -99,4 +82,4 @@ tags:
 
 - Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.timer](https://play.google.com/store/apps/details?id=com.yoonjongryu.timer)
 - GitHub: **비공개 저장소**
-- **상태**: 안정적인 프로덕션 (v1.1.0)
+- **상태**: 안정적인 프로덕션 (v1.1.0+)

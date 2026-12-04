@@ -1,14 +1,16 @@
 ---
 title: 'custom-swipe'
-description: 'A framework-agnostic, lightweight headless swipe and carousel library'
+description: 'Ultra-lightweight headless multi-framework swipe monorepo with full SSR safety, popstate history sync, infinite looping, and React/Vue/Svelte/Web Component adapters'
 period: '2024.02 - Present'
-version: '1.0.0'
+version: '1.3.0 (Core 1.1.0)'
 stack:
   - TypeScript
-  - JavaScript
+  - Vanilla DOM API
   - React
-  - Vue
-  - Svelte
+  - Vue 3
+  - Svelte 4
+  - Web Components
+  - Lerna & Jest
 repository: 'https://github.com/yoonjonglyu/custom-swipe'
 homepage: 'https://www.npmjs.com/package/custom-swipe'
 tags:
@@ -17,77 +19,45 @@ tags:
   - Swipe
   - Library
   - Multi-Framework
-order: 3
+  - SSR-Safe
+order: 5
 ---
 
 ## Background
 
-Existing major swipe libraries offer extensive features but suffer from heavy bundle sizes, and frequently collide with native project styles during design customization.  
-In particular, there was a critical need for a **lightweight swipe solution** that could operate seamlessly even on low-end devices or in poor network environments.  
-To address this challenge, I designed a 'Headless' library where the core mechanics are fully managed while leaving the UI styling entirely to the consumer developer.
+Conventional swipe and carousel libraries often ship bloated bundles, clash with internal design system CSS, or couple tightly to a single framework lifecycle.
 
-## Problem Solved
+**`custom-swipe`** is an ultra-lightweight **headless multi-framework monorepo** (Lerna + Yarn Workspaces) that delegates UI markup entirely to consumers while encapsulating touch/pointer normalization, flick heuristics, finite-state transitions (`SwipeState`), and browser history synchronization in zero-dependency TypeScript and Vanilla DOM APIs.
 
-- **Eliminating Framework Dependency:** Separated the core swipe mechanics into an uncontrolled, DOM-manipulation centric layer. This allows identical logic to execute consistently across any frontend framework, including React, Vue, and Svelte.
-- **Bundle Size Optimization:** Achieved a significantly lighter footprint compared to alternative libraries by focusing strictly on essential swipe functionalities like Infinite Scroll and Carousels.
-- **Unconstrained UI Customization:** Provided a programmatic Headless Hook approach that avoids enforcing specific markups or inline styles, empowering developers to maintain absolute control over the swipe UI to perfectly match their internal design systems.
+## Monorepo Package Architecture
+
+- **`swipe-core-provider` (`v1.1.0`)**: Platform-agnostic core swipe engine (`SwipeProvider`, `SwipeState`, `OtherEvents`)
+- **`react-custom-swipe` (`v1.3.0`)**: React `useSwipe` hook plus `` `<Swipe />` `` and `` `<Carousel />` `` components
+- **`vue-custom-swipe` (`v1.1.0`)**: Vue 3 `useSwipe` composable and `` `<Swipe />` `` component (Vite UMD/ESM dual build)
+- **`svelte-custom-swipe` (`v0.1.0`)**: Svelte 4 `useSwipe` integration and component
+- **`custom-swipe` (`v0.1.0`)**: Vanilla JS and standard Web Components (`defineSwipe`)
+
+## Problem Solved (2026.10 Release)
+
+- **Eliminated 10ms Polling Anti-Pattern**: Replaced `setInterval(initCb, 10)` polling for URL history sync (`isHistory`) with native `window.addEventListener('popstate')` listeners across React, Vue, and Svelte wrappers, drastically reducing CPU and battery overhead.
+- **Full SSR Safety & Memory Leak Prevention**: Guarded all browser globals (`window`, `document`, `navigator`, `location`) with `typeof window !== 'undefined'` checks for Next.js, Nuxt, and SvelteKit SSR safety; added defensive null checks for `target.children[0]` and full DOM listener cleanup in Svelte `onDestroy`.
+- **Infinite Looping (`isInfinite`) & Hybrid Input**: Added seamless modulo wrap-around across all wrappers, and replaced rigid mobile user-agent blocking with a 500ms touch-mouse synthesis debounce so touchscreen laptops, tablets with mice, and DevTools mobile emulation drag smoothly.
+- **Orientation Naming & Web Component Fixes**: Renamed mislabeled handlers to `handleRowSwipe`/`handleColumnSwipe`, fixed string-to-boolean attribute parsing on `` `<custom-swipe ishistory="false">` ``, and allowed Carousel buttons and dots to operate cleanly alongside `isHistory: true`.
 
 ## Technical Decisions
 
-- **Headless Architecture:** Selected to decouple the UI presentation from business logic, maximizing reusability and offering flexible adaptation to diverse design requirements.
-- **TypeScript:** Adopted to provide library consumers with robust type definitions and static guardrails, eliminating runtime errors during complex gesture event handling and vastly improving the developer experience (DX).
-- **Multi-Package (Monorepo):** Utilized a monorepo setup to efficiently manage framework-specific wrapper packages (React, Vue, Svelte) while serving them from a single, immutable source of core logic.
-- **Vanilla DOM API:** Relying directly on raw DOM manipulation rather than heavy framework state lifecycles ensured optimal rendering performance and absolute framework independence.
-
-## README
-
-<div align='center'>
-  <img
-    src='https://github.com/yoonjonglyu/custom-swipe/raw/main/swipe.png'
-    alt='custom-swipe-logo'
-    width='400'
-  />
-</div>
-
-<div align="center">
-
-![React](https://img.shields.io/badge/React-gray?logo=react)
-![Vue](https://img.shields.io/badge/Vue-gray?logo=vue.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-gray?logo=typescript)
-![JavaScript](https://img.shields.io/badge/JavaScript-gray?logo=javascript)
-![Svelte](https://img.shields.io/badge/svelte-gray?logo=svelte)
-[![Published on webcomponents.org](https://img.shields.io/badge/webcomponents.org-published-blue.svg)](https://www.webcomponents.org/element/custom-swipe)
-
-</div>
-
-# Custom-Swipe: A Lightweight and Headless Frontend Library
-
-Custom-Swipe is a versatile solution designed for seamless user interactions in web applications. Whether you're building a responsive web app or enhancing the user experience on various devices, Custom-Swipe offers a range of swipe features. It serves as both a basic component for easy integration and a powerful headless hook for developers seeking granular control.
+- **Single Source of Truth Core + Thin Adapters**: Centralizes gesture math, axis shake filtering, and state transitions (`wait` / `pending` / `disable`) inside `swipe-core-provider`, keeping framework packages as minimal wrappers.
+- **CI, Cross-Platform Builds & Agent Skills**: Verified `swipe-core-provider` with 15 Jest unit tests, added GitHub Actions CI matrix checks (Node 18 & 20), migrated cleanup scripts to `rimraf` for cross-OS builds, and shipped bundled `.agents/skills/` guides across all 5 packages.
 
 ## Key Features
 
-- **Lightweight:** Minimize your bundle size with our lightweight library.
-- **Responsive:** Ensure smooth interactions across various devices and screen sizes.
-- **Customizable:** Tailor swipe behavior to suit your application's specific needs.
-- **Headless Hook:** For developers who prefer a programmatic approach, our headless hook provides extensive control over swipe events.
+1. **Swipe & Infinite Swipe**: Horizontal/vertical orthogonal shake filtering, sub-200ms flick detection, modulo infinite wrap-around
+2. **Carousel / Slider**: Declarative navigation buttons and dot pagination controls
+3. **Browser History Sync (`isHistory`)**: Reactive `?index=N` query and `popstate` navigation sync
+4. **Headless Hooks & Web Components**: Framework-idiomatic hooks plus standard `` `<custom-swipe>` `` custom elements
 
-Explore the possibilities with Custom-Swipe and elevate your frontend development experience.
+## Links
 
-[demo](https://yoonjonglyu.github.io/custom-swipe/)
-
-## Supports
-
-1. [custom-swipe](https://github.com/yoonjonglyu/custom-swipe/tree/main/packages/custom-swipe)
-2. [react-custom-swipe](https://github.com/yoonjonglyu/custom-swipe/tree/main/packages/react-custom-swipe)
-3. [vue-custom-swipe](https://github.com/yoonjonglyu/custom-swipe/tree/main/packages/vue-custom-swipe)
-4. [svelte-custom-swipe](https://github.com/yoonjonglyu/custom-swipe/tree/main/packages/svelte-custom-swipe)
-
-## Features
-
-1. Swipe
-2. Infinite swipe(scroll)
-3. Carousel
-
-## LICENSE
-
-- MIT
+- GitHub: [https://github.com/yoonjonglyu/custom-swipe](https://github.com/yoonjonglyu/custom-swipe)
+- NPM: [https://www.npmjs.com/package/custom-swipe](https://www.npmjs.com/package/custom-swipe)
+- Live Demo: [https://yoonjonglyu.github.io/custom-swipe/](https://yoonjonglyu.github.io/custom-swipe/)

@@ -1,68 +1,42 @@
 ---
 title: 'ABILITY: Gravity & Time'
-description: '旨在消除專注疲勞、結合超能力概念的沉浸式效率計時器'
+description: 'Melos Monorepo 架構、純 Dart 領域核心、四大計時與 CoreTier 進化、熱力圖統計及 Quiet Hours 留存通知設計'
 period: '2026.04 – 至今'
 stack:
   - Flutter
   - Dart
-  - AdMob
+  - Melos
+  - Provider
   - Wakelock
+  - Google Drive Sync
   - Local Notifications
-role: '個人開發'
+  - AdMob
+role: '獨立開發'
 repository: '' # Private Repository
 homepage: 'https://play.google.com/store/apps/details?id=com.yoonjongryu.timer'
 tags:
+  - Flutter-Architecture
+  - Melos-Monorepo
   - Productivity
   - Immersive-UX
-  - Superpower-Concept
   - Focus-Tool
 order: 1
 ---
 
-# 🌌 ABILITY: Gravity & Time
+# 🌌 ABILITY: Gravity & Time (Momenta)
 
-**藉由重力之力打造沉浸式深度專注**
+**結合純 Dart 領域引擎與重力核心體驗的模組化專注平台**
 
-ABILITY: Gravity & Time 不僅是一款實用工具，更是口袋裡的「超能力」。作為極簡效率工具系列「ABILITY」的首部作品，旨在讓使用者對日常規律擁有超越常規的掌控力。
-
-本專案重新定義了計時工具的**「沉浸體驗」**。不同於僅顯示倒數數字的傳統計時器，ABILITY 讓使用者化身為「時間的掌控者」，展開並維持重力場域以守護深度專注。
+**ABILITY: Gravity & Time**（`v1.1.0+`）是 ABILITY 生產力系列的首款行動應用，現已重構為結構嚴謹的 **Melos 多套件工作區（`momenta`）**，將純 Dart 核心演算與 Flutter 互動介面完全解耦。
 
 ---
 
-## 專案背景 — 將專注視為「超能力」
+## 核心架構與技術實作
 
-出於對現有生產力工具「枯燥」與「生硬」的反思：
-
-### 枯燥的 UX
-大多數計時器在視覺上是靜態的，在專注期間無法提供視覺反饋或動力。專注不該是痛苦的忍耐，而應是一種愉悅的心流。
-
-### 螢幕休眠的焦慮
-標準計時器會在過程中關閉螢幕。當使用者觸碰手機查看進度時，專注思緒便被硬生生打斷。我想徹底消除這種阻礙。
-
-### 蒸發的努力紀錄
-計時結束後，努力往往隨之消散。使用者需要視覺化數據來追蹤自己每日與每週對「專注力（重力）」的掌控成果。
-
-因此，我得出結論：**「將專注力轉譯為重力的超能力。」**
-
----
-
-## 解決的痛點
-
-### 專注具象化: 重力場 UI
-→ **時空核心 (Temporal Core) + 物理視覺**  
-透過拖曳「核心」設定時間質量，搭配護眼的極簡深灰主題，極大化沉浸感。
-
-### 防止思緒中斷: 螢幕常亮系統
-→ **Wakelock 整合**  
-專注時段內保持螢幕開啟，僅憑視線即可確認剩餘進度。
-
-### 確切的結束通知: 原生鬧鐘系統
-→ **Android Native Alarm Manager + 觸覺震動**  
-克服背景省電優化，在重力場穩定（計時結束）時提供精準且具儀式感的震動與音效。
-
-### 努力資產化: 專注統計分析
-→ **本機統計數據視覺化**  
-記錄每次完成的時段，賦予具體成就感並化為下個時段的動力。
+1. **Melos 多套件解耦 (`core` · `time` · `timestop` · `ui`)**：將 `AbilityEngine`、`CoreTier`、`EnergyPolicy`、`LevelPolicy` 與純 Dart 決定論時間引擎 `timestop` 獨立抽離，介面端以 `TimerScreenStateContract` 搭配專責 Mixin 與 `Provider` 運作。
+2. **四大專注模式與四階 CoreTier 進化**：支援 Classic（1–300 分鐘預設）、Pomodoro、Interval 與 Deep Focus，並依累積等級從 **Proto Asteroid → Neutron Core → Pulsar Engine → Quasar Singularity** 漸進進化，結合重力能量與 UMP 合規的 AdMob 充能機制。
+3. **重力熱力圖、標籤統計與 Google Drive AppData 同步**：透過 `GravityHeatmap`、`TagDistributionCard` 視覺化專注足跡，並提供 5MB 上限防護的 Google Drive 同步與本地 JSON 備份。
+4. **勿擾時段（Quiet Hours）留存通知與原生保障**：以 `RetentionNotificationPlanner` 協調 6 類本地推播與勿擾延後邏輯，同時整合 `AndroidScheduleMode.alarmClock` 與 `wakelock_plus`。
 
 ---
 

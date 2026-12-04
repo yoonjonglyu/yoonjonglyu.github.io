@@ -1,0 +1,81 @@
+---
+title: "Brain — Personal AGI (J.A.R.V.I.S.) ランタイム"
+summary: "XML v2.3.0 並列ツール実行・スマートHITL・安全閉ループRSI・Dolls自律人格・Mission Control Webコクピットを統合したローカルファーストAGIランタイム"
+
+resume:
+  title: "ローカルファースト Personal AGI エージェントハーネス＆マルチチャネルランタイム (ryuis-brain)"
+  role: "個人アーキテクト＆フルスタックシステム開発"
+  period: "2026.04 - 現在"
+  description: >
+    CLIターミナル・Mission Control Webコクピット・24/7メッセンジャー（Telegram・Slack・Discord）を単一コアへ統合した
+    ローカルファースト Personal AGI ランタイム（v2.0.6 / Protocol v2.3.0）です。XML並列ツール実行、5大アーキテクチャ不変原則、
+    サーキットブレーカー付きマルチLLMルーティング、Hardline Blocklist・仮想サンドボックス、SQLite WAL、安全閉ループRSI（RSI-1〜4）、
+    Dolls自律人格サブシステム、汎用リモートデスクトップ制御を構築し、59のテストスイートで検証しました。
+  skills:
+    - TypeScript
+    - Node.js 22+
+    - Google GenAI & OpenAI API
+    - XML Protocol v2.3.0
+    - SQLite WAL
+    - Zod v4
+    - MCP Client
+    - WebSocket / SSE
+    - Docker
+
+highlights:
+  - XMLプロトコル v2.3.0 並列ツール実行、モデル適応4段階エラスティック圧縮、5大アーキテクチャ不変原則の自動検証を実装
+  - スマートHITL（Manual/Auto/Turbo）・迂回不能Hardline Blocklist・仮想サンドボックス・Circuit Breakerルーティングを構築
+  - 安全閉ループ自己改善（RSI-1〜4 ワークツリー改修＋Watchdog自動ロールバック）・Harness²再帰記憶・Dolls自律人格基盤を設計
+  - 24/7 Telegram/Slack/Discordゲートウェイ・Mission Control Webコクピット（SSE・RSI・Dolls・リモートPC制御）＆59テストスイート完成
+
+featured: true
+category: "system"
+thumbnail: "/content/brain.png"
+order: 4
+tags:
+  - Personal-AGI
+  - Agent-Harness
+  - TypeScript
+  - XML-Protocol
+  - HITL-Security
+  - RSI
+  - MCP
+---
+
+## 概要
+
+**Brain (`ryuis-brain`)**は、開発者のローカル環境やメッセンジャー上で24時間稼働し、長期記憶の蓄積・自律判断・安全なツール実行を一元化する **ローカルファースト Personal AGI（J.A.R.V.I.S.）ランタイム** です（`v2.0.6 / Protocol v2.3.0`）。
+
+---
+
+## 解決した課題
+
+1. **JSONツール呼び出しの脆弱性と直列実行の非効率**: 複数行コード編集でのJSONエスケープ崩壊と1ターン1ツールの遅延を解消。
+2. **圧縮によるシステム指示の劣化**: トークン上限到達時も `` `<system>` `` を一切圧縮せずPrefix Cachingと行動一貫性を維持。
+3. **自律性と安全境界の両立**: `Manual`/`Auto`/`Turbo` を切り替えつつ、破壊的コマンドやSSRF・コスト上限は絶対に迂回不可としました。
+4. **自己改善（RSI）と人格維持の安定化**: TCB境界・Gitワークツリー隔離・Watchdog自動復旧、および構造化ゲノムに基づく `Dolls` 人格システムで安全な進化を実現。
+
+---
+
+## アーキテクチャ戦略
+
+1. **マイクロカーネル ＆ XML v2.3.0 並列ハーネス**: `ServiceContainer`・`EventBus`・`PluginLoader` 上に統合コマンド基盤を構築し、`Promise.all` 並列実行・`` `<thinking>` `` 配信・5大不変原則テスト（`invariants.test.ts`）を統合。
+2. **マルチベンダーLLMメッシュ ＆ SQLite WAL**: Google GenAI（Gemma 4 / Gemini）・Anthropic・OpenAI・NVIDIA NIM・Ollamaを `CircuitBreaker` / `TpmPacer` で統合管理し、8種以上のWAL DBで無競合並列処理を実現。
+3. **HITL・Hardline Blocklist・仮想サンドボックス**: `HostJailDriver`/`DockerSandboxDriver` + `EnvSanitizer` で実行環境を保護し、ファジーインデント対応行パッチャーと構文自動チェックを備えています。
+4. **安全閉ループRSI（RSI-1〜4）＆ 脱着型 `Dolls` サブシステム**: 4層TCB境界と `/rsi` ワークツリー提案機構、および `dolls.db` + `IdentityCompiler` による低トークン・ゼロ結合の自律人格レイヤーを搭載。
+5. **Mission Control Webコクピット＆リモートデスクトップ**: Zero-Build SPA（SSE、RSIコンソール、Doll-4ビュー）、UIA Set-of-Mark対応リモートPC操作（`STOP` キルスイッチ付き）、Telegram/Slack/Discord常駐デーモン・MCP Client・`/v1/agent/*` WebSocketバックエンドを提供。
+
+---
+
+## 検証と配布
+
+- **品質検証**: **59の独立テストスイート**（P0セキュリティ監査・不変原則テスト含む）および24シナリオのGolden Evalを通過。
+- **パッケージ配布**: GPL-3.0（Section 7）の下、`ryuis-brain` npm CLI、Docker Compose、ワンラインインストーラーを提供。
+
+---
+
+## リンク
+
+- GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
+- NPM Package: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)
+- **ステータス**: プロダクション v2.0.6 (Brain XML Protocol v2.3.0)

@@ -1,89 +1,86 @@
 ---
 title: "ABILITY: DaoXin (道心)"
-summary: "内なる意志と継続を可視化する体験主導型の修練ルーチントラッカー"
+summary: "話頭・修行録・共鳴呼吸調息と仙侠修行世界観を融合した体験主導の習慣トラッカー (v2.2.0)"
 
 resume:
-  title: "修仙・東洋武術コンセプトの習慣＆ルーチントラッカー"
-  role: "個人開発（フロントエンドおよびネイティブパッケージング）"
-  period: "2026.04"
+  title: "仙侠コンセプト修行ルーティン＆マインドフルネスアプリ (v2.2.0)"
+  role: "個人開発 (React 19 · Capacitor 8 · Local-First)"
+  period: "2026.04 - 現在"
   description: >
-    反復される日常ルーチンを体系的な内面の「修練（Cultivation）」体験へと昇華させたミニマルな生産性プラットフォームです。
-    コア依存型データアーキテクチャ、Pure Vanilla CSS、およびアトミック状態管理を基盤に構築されています。
+    日々のルーティンを東洋哲学の「修養（Cultivation）」体験へと昇華させたハイブリッド生産性＆マインドフルネスアプリです。
+    React 19、Jotai、Vanilla CSS、Capacitor 8 を基盤に、4段階の境界突破、功法・万物閣システム、
+    今日の話頭・140字修行録、呼吸リチュアル、Google Drive AppData バックアップ、ローカルプッシュ通知を統合しました。
   skills:
-    - React
-    - Jotai
-    - Capacitor
-    - CSS (Vanilla)
+    - React 19
     - TypeScript
+    - Jotai
+    - Capacitor 8
+    - Vanilla CSS
+    - Vite 6 (PWA)
+    - Google Drive Sync
+    - Local Notifications
+    - Vitest
 
 highlights:
-  - 継続的なルーチン実践により境界を突破し、怠惰になると凡夫に留まる独自の「修練の世界観」を構築
-  - 多層スケジュールと分析指標を中央の道心コアへ直接マッピングする3元ページレイアウトを実装
-  - ランタイムスタイルオーバーヘッドのないPure Vanilla CSSにより描画効率とシステムの保守性を最適化
-  - Jotaiによるリアクティブなデータストリーム設計で親コンポーネントの再レンダリングなしにモジュール別状態を同期
+  - 1〜78の道心ゲージと4段階の境界突破、功法（Technique）の装着・昇級および万物閣リワードシステムを構築
+  - v2.2.0 今日の話頭（古典24種決定論選定）・140字修行録（印章ハプティクス）・4秒吸気/6秒呼気の共鳴呼吸調息モーダルを追加
+  - isa-util 暗号化 LocalStorage、Google Drive AppData 同期、Capacitor ローカル通知・ハプティクス連携を実装
+  - ゼロランタイムオーバーヘッドの Vanilla CSS と6つの Vitest サービス単体テストスイートで高い安定性を確保
 
 featured: true
 category: "product"
 thumbnail: "/content/daoxin.png"
-order: 4
+order: 5
 tags:
   - React
   - Jotai
   - Capacitor
   - Pure-CSS
+  - PWA
   - Productivity
-  - Immersive-UI
+  - Mindfulness
 ---
 
 ## 概要
 
-**ABILITY DaoXin (道心)**は、単なるスケジュール管理ツールではなく、コードで表現された哲学です。
+**ABILITY: DaoXin (道心)**は、単なるチェックリストではなく、東洋の修行哲学をコードと体験として具現化したプロダクトです。
 
-外部の成果は本質的に不確実であり、時間が経てば消え去るものです。このプロジェクトは「すべてが消え去った後、最後まで残るものは何か？」という問いから始まりました。その答えは、内なる心と折れない意志——すなわち**道心**です。
-
-しかし、人間の意志は本来脆く、意図的な日常行動の反復によってのみ維持され蓄積されます。Project DaoXinは、ユーザーの抽象的な努力と修練をモジュール化・可視化し、精神的成長の具体的な記録へと昇華させる**「体験主導型プロダクト」**です。
+外的な成果は時とともに移ろいますが、日々の意識的な継続は揺るがぬ内面の意志——**道心**を鍛え上げます。**v2.2.0** へ進化した DaoXin は、習慣管理と功法ゲーム化に加え、毎日の古典 **話頭(Hwadu)**・**修行録**・**共鳴呼吸調息リチュアル**を備えた **Local-First ハイブリッドアプリ**として完成度を高めました。
 
 ---
 
-## 課題の定義
+## 解決した課題
 
-従来の習慣トラッカーやスケジューラーが失敗しやすい3つの核心的理由：
-
-1. **無機質で硬直したチェックリスト**: チェックボックスを埋めるだけの作業になり、自己成長が疲弊するノルマと化す。
-2. **没入感あるナラティブの欠如**: 単純な完了チェックには物語や精神的な重みがなく、長期的なモチベーションが減退する。
-3. **断片化されたワークフロー**: 日常の習慣、中期目標、上位カテゴリーが分離し、努力の連続性が途切れる。
+1. **機械的なチェックリスト疲れ**: 無味乾燥なタスク表ではなく、修行の叙事性によって継続の内発的動機を生み出します。
+2. **中断後の復帰摩擦**: ストリーク途切れ時に呼吸調息リチュアルを用意し、焦りなく再び修行へと戻れる心理導線を設計しました。
+3. **オフライン信頼性と軽量描画**: サーバー依存を排した暗号化ローカル保存と Vanilla CSS により、WebView でも軽快な 60fps を維持します。
 
 ---
 
-## アーキテクチャ戦略
+## アーキテクチャ戦略＆主な実装 (v2.2.0)
 
-### 1. 没入型「東洋修練」コンセプト
+### 1. 仙侠修行ゲーミフィケーション (`daoxinService` ・ `techniqueService`)
 
-- **チェックリストを超えた精進**: ルーチンの継続によって内なる「気運（Qi）」を蓄積し、より高位の境地へと突破します。
-- **3元的コアインフラ**:
-  - **Main View**: 中央の道心ステータスと直近の誓いを要約表示
-  - **Category View**: 武道の領域のように努力を分類し、自己統計指標へ換算
-  - **Schedule View**: 短期ルーチンと持続的長期ワークフローを司るコアスケジューラー
+- **道心ゲージ (1〜78) & 4段階境界**: 発心 → 昇華 → 凝心 → 天巧の4境界とともに、気運(Exp)・霊石・連続修行日数を管理します。
+- **功法 & 万物閣**: `exp_boost`、キーワード認識型 `category_boost`、午前8時前特化 `morning_boost`、`gauge_boost` の装着・熟練度昇級および24時間2倍霊薬・ストリーク保護アイテムを提供します。
 
-### 2. コア依存型データ構造
+### 2. マインドフルネス＆水墨画UI (`v2.2.0`)
 
-- すべてのワークフローとネストされたカテゴリを、マスター「道心」コア状態の厳格な従属要素として設計
-- TypeScriptのユニオン型によって単方向データ整合性を担保
+- **今日の話頭 (`hwaduService`)**: 老子・荘子・菜根譚など東洋古典24種の格言を日付ハッシュで毎日1つ決定論的に表示。
+- **日次修行録 (`DailyReflectionCard`)**: その日の話頭に紐づく140字の振り返りを印章ハプティクス演出とともに記録・封印します。
+- **共鳴呼吸調息 (`RecoveryRitualModal`)**: 4秒吸気・6秒呼気とハプティクスを連動させた呼吸ガイドで集中と心を整えます。
+- **水墨画風 SVG アイコン (`InkIcons`)**: 和紙・墨の世界観に調和する独自 SVG アイコンセットを実装。
 
-### 3. ゼロオーバーヘッド Vanilla CSS
+### 3. Local-First 暗号化・Google Drive 同期・ネイティブ機能
 
-- CSS-in-JSランタイムを排除し、純粋な**Vanilla CSS**を採用
-- WebView環境でもコマ落ちのないスムーズな60fpsレンダリングを実現
-
-### 4. Jotaiによるアトミックな状態分離
-
-- グローバル状態を独立した小さなAtomに分割し、不要な再描画を完全に防止
+- `isa-util` 暗号化ストレージ＋JSON エクスポート/インポート＋**Google Drive AppData** クラウドバックアップを完備。
+- `@capacitor/local-notifications`（朝・夕リマインダー、霊薬期限通知）、`@capacitor/haptics`、日英(KO/EN)多言語対応、AdMob + UMP 同意対応、Android ProGuard 難読化、6種の Vitest サービス単体テストを構築しています。
 
 ---
 
 ## リンク
 
-- Web App: [https://yoonjonglyu.github.io/daoxin](https://yoonjonglyu.github.io/daoxin)
+- Web App (PWA): [https://yoonjonglyu.github.io/daoxin](https://yoonjonglyu.github.io/daoxin)
 - Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin](https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin)
 - GitHub: [https://github.com/yoonjonglyu/daoxin](https://github.com/yoonjonglyu/daoxin)
-- **状態**: 安定した本番稼働中 (v2.1.0)
+- **ステータス**: 安定版プロダクション (v2.2.0)

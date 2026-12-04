@@ -1,0 +1,60 @@
+---
+title: 'ryuis-brain'
+description: 'XML並列ツール実行・スマートHITLガードレール・安全閉ループ自己改善(RSI)・Dolls自律人格・24/7マルチゲートウェイを統合したローカルファーストPersonal AGIランタイム'
+period: '2026.04 - 現在'
+version: '2.0.6'
+stack:
+  - TypeScript
+  - Node.js 22+
+  - XML Protocol v2.3.0
+  - Google GenAI & OpenAI API
+  - SQLite WAL
+  - Zod v4
+  - MCP Client
+  - Docker
+repository: 'https://github.com/yoonjonglyu/brain'
+homepage: 'https://www.npmjs.com/package/ryuis-brain'
+tags:
+  - PersonalAGI
+  - AgentHarness
+  - TypeScript
+  - XMLProtocol
+  - HITL
+  - RSI
+  - MCP
+  - LocalFirst
+order: 2
+---
+
+## 背景
+
+従来のLLMチャットはセッションごとに文脈が失われるステートレス構造にとどまり、実務開発や継続的な自律アシスタント業務を安全に任せるには限界がありました。
+
+**`ryuis-brain`**は、CLIターミナル・Mission Control Webコクピット・24/7メッセンジャー（Telegram・Slack・Discord）を単一の **ローカルファースト Personal AGI（J.A.R.V.I.S.）ランタイム** として統合し、長期記憶と厳格な安全ガードレールの下で並列ツール実行を行うオープンソースパッケージです。
+
+## 解決した課題
+
+- **XMLプロトコル v2.3.0 並列実行と5大アーキテクチャ不変原則**: XMLタグ構文によりJSONエスケープ由来のハルシネーションを防ぎ、1ターン内の並列ツール呼び出し（`Promise.all`）とリアルタイム `` `<thinking>` `` ストリーミングに対応。`` `<system>` `` バイト同一性やユーザー入力を失わない4段階エラスティック圧縮、Pull-Firstスキル境界を `tests/core/invariants.test.ts` で自動検証します。
+- **マルチベンダーLLMメッシュ＆高信頼ルーティング**: Google GenAI（Gemma 4・Gemini）、Anthropic、OpenAI、OpenRouter、NVIDIA NIM、ローカルOllamaを `config/models.json` で統合ルーティングし、`CircuitBreaker` と `TpmPacer` でレート制限や障害から自動回復します。
+- **スマートHITL・Hardline Blocklist・仮想サンドボックス**: 4段階リスク判定（`Manual`/`Auto`/`Turbo`）に加え、いかなるモードでも迂回不能な **Hardline Blocklist**・`SSRF Guard`・`RBAC`・`CostLedger` 上限を実装。実行は `HostJailDriver`/`DockerSandboxDriver` と `EnvSanitizer` で隔離され、複数の **SQLite WAL** エンジンがマルチプロセス同時アクセスを支えます。
+- **安全閉ループRSI（RSI-1〜4）・Harness²・Dolls自律人格基盤**: 4層TCB境界（`SelfBoundaryGuard`）、`self` アトミックツール、隔離Gitワークツリーでのパッチ提案（`/rsi`）、`GatewayWatchdog` ロールバックを搭載。さらに Harness² 再帰メモリ、ゼロ依存 **MCP Client**、構造化アイデンティティゲノム（`dolls.db`）を用いた **`Dolls`** 自律人格サブシステム（Zero Core Coupling設計）を備えています。
+
+## 技術的決定
+
+- **マイクロカーネルDIと拡張コア**: `ServiceContainer`・`EventBus`・`PluginLoader` によりCLI/Web/Gateway間で一貫したコマンド処理を実現。
+- **Zero-Build Mission Control SPA＆汎用リモートデスクトップ**: `http://localhost:3199` 上でSSEリアルタイム監視、RSIコンソール、Dollsコクピット、UIA Set-of-MarkベースのリモートPC操作（1タップ `STOP` キルスイッチ付き）を提供。
+- **堅牢なテスト・評価基盤**: 59のサンドボックス統合テストスイートと24シナリオのGolden Eval、クロスプラットフォームインストーラー（`install.sh` / `install.ps1`）を整備しています。
+
+## クイックスタート
+
+```bash
+npm install -g ryuis-brain
+brain init
+brain doctor
+brain serve 3199
+```
+
+## リンク
+
+- GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
+- NPM: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)

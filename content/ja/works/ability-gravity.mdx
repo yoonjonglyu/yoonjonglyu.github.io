@@ -1,26 +1,30 @@
 ---
 title: "ABILITY: Gravity & Time"
-summary: "没入型UXと超能力コンセプトを融合したミニマルな生産性タイマーツール"
+summary: "Melosモノレポ基盤・4種タイマーモード・コア進化・ヒートマップ統計・Quiet Hours通知を備えた超能力コンセプト集中タイマー"
 
 resume:
-  title: "超能力コンセプトの生産性タイマーツール"
-  role: "個人開発（フロントエンドおよびネイティブ連携）"
-  period: "2026.04"
+  title: "超能力コンセプト集中タイマー＆コア進化プラットフォーム"
+  role: "個人開発 (Flutter · Melos · ドメインエンジン設計)"
+  period: "2026.04 - 現在"
   description: >
-    ABILITYシリーズの第1弾。退屈になりがちな集中時間を、没入感のあるUI、画面常時点灯（Wakelock）、
-    および集中データの可視化を通じて超能力を操るような体験へと変革するプレミアムタイマーアプリです。
+    ABILITYシリーズ第1作として、集中時間を重力コアの成長体験へ変換するFlutterマルチパッケージ・モノレポ製品です。
+    純粋Dartドメインエンジン（core・time・timestop・ui）とContractベースUI Mixinを分離し、
+    4種タイマーモード（Classic・Pomodoro・Interval・Deep Focus）、4段階CoreTier進化、重力ヒートマップ、
+    カスタムタグ分析、Google Drive AppData同期、疲労制御型リテンション通知プランナーを統合しました。
   skills:
     - Flutter
-    - Local Notifications
-    - AdMob
+    - Dart (Melos Monorepo)
+    - Provider
     - Wakelock
-    - Statistics (Local Data)
+    - Local Notifications
+    - Google Drive Sync
+    - AdMob (UMP)
 
 highlights:
-  - 重力を制御して時間を拘束するユニークな「超能力コンセプト」UIを実装
-  - 集中の途切れを防ぐため、Wakelockを活用して画面スリープ問題を根本的に解決
-  - OSのバッテリー最適化を回避し、セッション終了を確実に知らせるネイティブアラームシステムを構築
-  - ローカル統計モジュールを通じて集中時間と努力を可視化し、達成感を提供
+  - Flutter/Dart Melosワークスペース（core・time・ui・純粋Dart timestopエンジン）でドメイン層とUI層を完全分離
+  - 4種タイマーモード（Classic・Pomodoro・Interval・Deep Focus）、11プリセット（1〜300分）、BigBang演出＆4段階CoreTier進化を実装
+  - GitHub風重力ヒートマップ（GravityHeatmap）、タグ別集中分析、5MBガード付きGoogle Drive AppData同期＆JSONバックアップを搭載
+  - Quiet Hours自動遅延対応のRetentionNotificationPlanner（6カテゴリ）とAndroidScheduleMode.alarmClock高精度アラームを構築
 
 featured: true
 category: "product"
@@ -28,62 +32,49 @@ thumbnail: "/content/gravity.png"
 order: 1
 tags:
   - Flutter
+  - Melos
+  - Domain-Driven
   - AdMob
   - UX-Design
   - Productivity
-  - Immersive-UI
 ---
 
 ## 概要
 
-**ABILITY: Gravity & Time**は単なる実用タイマーではなく、ポケットの中の「超能力」です。
-従来の無機質で機能重視のタイマーとは異なり、**「集中する行為」そのものを視覚的に報われ、楽しめる体験**にするために誕生しました。
+**ABILITY: Gravity & Time**は、集中の行為そのものを「重力を操り時空コアを進化させる超能力体験」へ変えるミニマル生産性アプリです。
 
-単なるツールを超え、独自のコンセプトと持続的なフィードバックを通じてモチベーションを高める**「体験主導型プロダクト（Experience-Driven Product）」**を目指しています。
-
----
-
-## 課題の定義
-
-生産性ツールのユーザーかつ開発者として感じていた、従来のタイマーにおける3つの根本的な課題：
-
-1. **退屈で静的なUX**: 視覚的な魅力に欠け、集中時間が特別な没入状態ではなく単なる作業のように感じられる。
-2. **画面オフによる不安感**: 標準的なタイマーでは画面が消灯するため、残り時間を確認するためにスマホに触れる必要が生じ、集中が途切れる。
-3. **消え去る努力の記録**: セッション終了後にリセットされ、どれだけ集中できたかという記録や達成感が残らない。
+単体タイマーからスタートし、現在は純粋DartドメインエンジンとUIパッケージを分離した **Melos モノレポ（`momenta` / `v1.1.0+`）** へと進化し、4つの集中モード・4段階コア進化・重力ヒートマップ統計・Google Drive 同期・Quiet Hours 準拠のリテンション通知システムを備えています。
 
 ---
 
-## アーキテクチャ戦略
+## 解決した課題
 
-### 1. 没入型「超能力」コンセプトUI
-
-一般的なダイヤルではなく、**時空コア（Temporal Core）**を中心としたUI設計：
-- 時間を制御し、重力場で拘束するメタファーデザイン
-- 長時間の使用でも目の疲労を軽減し、コアへの集中を促すプレミアムダークテーマ
-
-### 2. 集中の空白を排除（Wakelock）
-
-- セッション進行中の画面消灯を防ぐ`Wakelock`の適用
-- 端末に触れずに視線だけで進捗を即座に把握できる常時表示環境を実現
-
-### 3. ネイティブの信頼性（確実なアラーム）
-
-- `AndroidScheduleMode.alarmClock`に基づくネイティブアラーム連携により、OSの省電力モード下でも100%信頼できる終了通知を保証
-- エネルギーフィールドが安定する感覚を再現した専用サウンドと触覚フィードバック
-
-### 4. 努力の可視化（ローカル統計）
-
-- ローカルファーストの統計モジュールで完了したすべてのセッションを記録・可視化
-- 抽象的な集中の努力を具体的な達成指標とパターンへと変換
+1. **画面消灯とモチベーション低下**: `wakelock_plus` と重力コア演出により、端末に触れることなく集中状態を視覚的に維持。
+2. **多様な集中スタイルと振り返り不足**: Classic / Pomodoro / Interval / Deep Focus の切り替えと、タグ別統計・ヒートマップ可視化を統合。
+3. **通知の確実性と通知疲れの両立**: OS省電力環境でも鳴る終了アラームと、Quiet Hours を尊重するリテンション通知設計を両立。
 
 ---
 
-## 技術的決定
+## アーキテクチャ戦略＆最新機能
 
-- **Flutter & Custom Painting**: 定型的なモバイルアプリの枠を超えた独自インターフェースの実装
-- **Wakelock API**: 常時点灯による途切れない集中体験の担保
-- **Android Native Alarm Manager**: バックグラウンドおよびスリープ状態での確実なアラーム配信
-- **AdMob（リワード広告）**: 集中の妨げにならない「エネルギーチャージ」方式による収益化モデルの導入
+### 1. Melos モノレポと純粋 Dart ドメイン分離 (`core` · `time` · `timestop` · `ui`)
+
+- `AbilityEngine`、`CoreTier`、`EnergyPolicy`、`LevelPolicy`、および純粋 Dart 決定論的時間エンジン（`timestop`）を UI 層から独立。
+- `TimerScreenStateContract` による Mixin 分割と `Provider` コントローラ（`ProgressController`, `SessionController`）で保守性を確保しました。
+
+### 2. 4種の集中モード ＆ 4段階コア進化 (`CoreTier`)
+
+- **Classic**（1〜300分・11プリセット）・**Pomodoro**・**Interval**・**Deep Focus** モードおよび完了時の `BigBangEffect` を搭載。
+- レベル蓄積により **Proto Asteroid (Lv 1–9) → Neutron Core (Lv 10–24) → Pulsar Engine (Lv 25–49) → Quasar Singularity (Lv 50+)** へと進化します。
+
+### 3. 重力ヒートマップ・タグ統計・Google Drive AppData 同期
+
+- `GravityHeatmap`・`TagDistributionCard`・`RecentSessionsCard` で日次パターンとタグ別集中時間を可視化。
+- 5MB上限・30秒タイムアウト保護付きの **Google Drive AppData** バックアップおよびローカル JSON インポート/エクスポートを備えています。
+
+### 4. リテンション通知プランナー ＆ ネイティブ信頼性
+
+- `RetentionNotificationPlanner` により6カテゴリ（エネルギー満タン・連続維持・習慣アンカー・進化直前・週次ログ・復帰通知）のローカル通知を Quiet Hours に配慮して自動スケジューリングします。
 
 ---
 
@@ -91,4 +82,4 @@ tags:
 
 - Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.timer](https://play.google.com/store/apps/details?id=com.yoonjongryu.timer)
 - GitHub: **非公開リポジトリ**
-- **状態**: 安定した本番稼働中 (v1.1.0)
+- **ステータス**: 安定版プロダクション (v1.1.0+)

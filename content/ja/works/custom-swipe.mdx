@@ -1,90 +1,52 @@
 ---
 title: 'Custom Swipe'
-summary: 'UIスタイルの制約を一切排除したフレームワーク非依存のHeadlessスワイプライブラリ'
+summary: 'SSR安全ガード・popstate履歴同期・無限ループを備えた超軽量Headlessマルチフレームワークスワイプエンジン'
 
 resume:
-  title: 'フレームワーク非依存のHeadlessスワイプライブラリ'
-  role: '制作者'
+  title: 'フレームワーク非依存 Headless スワイプモノレポ (v1.3.0 / Core v1.1.0)'
+  role: '作者'
   period: '2024.02 - 現在'
   description: >
-    フレームワークに依存しないアーキテクチャで設計されたオープンソースのHeadlessスワイプライブラリ。
-    UIやスタイルの制約を強制せず、純粋で高パフォーマンスなスワイプロジックのみを提供し、
-    あらゆるデザインシステムへシームレスに統合可能です。
+    フレームワーク非依存コア（swipe-core-provider@1.1.0）に基づくオープンソースのHeadlessスワイプモノレポです。
+    React・Vue 3・Svelte 4・Web Componentsアダプターを提供し、10msポーリング撤廃、SSR完全対応、
+    無限ループ（isInfinite）、Jest単体テスト＆GitHub Actions CIまで刷新しました。
   skills:
     - TypeScript
-    - Headless
-    - Swipe
-    - Library
-    - Multi-Framework
+    - Vanilla DOM
+    - React / Vue / Svelte
+    - Web Components
+    - Jest & CI
 
 highlights:
-  - Headlessアーキテクチャを採用し純粋なスワイプロジックのみを提供。スタイルの衝突なしに自由なUIカスタマイズを実現。
-  - Vanilla DOM APIを活用してコアロジックを設計し、React、Vue、Svelteなど異なる環境間でも一貫した動作を担保。
-  - スワイプの本質的な機能に特化し、不要な機能を排除することで極限まで軽量なバンドルサイズを維持。
+  - Lernaモノレポでコア（swipe-core-provider@1.1.0）とReact（@1.3.0）・Vue 3（@1.1.0）・Svelte・Web Componentsを統合管理
+  - 10msポーリングをpopstateリスナーへ置換してCPU負荷を削減し、Next.js/Nuxt向けSSR安全ガードを全パッケージに実装
+  - 無限ループ（isInfinite）、500msハイブリッド入力デバウンス、Web Componentsバグ修正＆15件のJestテストを構築
 
 featured: false
 category: 'system'
 thumbnail: '/content/swipe.png'
-order: 7
+order: 8
 tags:
   - TypeScript
   - Headless
   - Swipe
-  - Library
   - Multi-Framework
+  - SSR-Safe
 ---
 
-## 背景
+## 概要
 
-**Custom Swipe**は、UIプレゼンテーションスタイルを強制せず、コアとなるスワイプの数値計算メカニクスのみを提供するフレームワーク非依存のHeadlessスワイプライブラリです。
+**Custom Swipe**は、UIスタイルを強制せずスワイプの状態遷移（`SwipeState`）とDOM変換ロジックのみを提供する**超軽量 Headless マルチフレームワークスワイプエンジン**です。
 
-React、Vue、Svelteなどの特定のフレームワークから疎結合に保たれ、低スペック端末でも**軽量なフットプリント**と**予測可能なランタイム動作**を実現することを目標に開発されました。
-
----
-
-## 課題の定義
-
-既存のメジャースワイプライブラリには次のような構造的制約がありました：
-
-- 機能の肥大化による**過大なバンドルサイズ**
-- ライブラリ内蔵のスタイルによる**デザインシステムとの衝突**
-- フレームワーク固有のライフサイクルや状態管理への過度な依存
-- 内部実装の深いリバースエンジニアリングを要する高いカスタマイズのハードル
-
-特に「数学的なスワイプジェスチャーのみが必要で、表示UIは完全に制御したい」開発者にとって選択肢が不足していました。
+2026年10月の刷新リリースにより、Next.js/Nuxt/SvelteKit SSR対応、`popstate` ベースの履歴同期、`isInfinite` 無限ループ、Jest 単体テスト（15ケース）および Node 18/20 GitHub Actions CI を整備しました。
 
 ---
 
-## 解決戦略
+## 主な技術アップデート
 
-### 1. Headless アーキテクチャ
-
-視覚的なUI描画層を完全に排除し、**座標計算、タッチ・ポインターイベント処理、内部状態遷移ルール**のみを公開するようにコアを構築しました。
-
-### 2. DOM中心の非制御パターン
-
-Reactなどの再レンダリングサイクルのオーバーヘッドから完全に独立させるため、コア計算ループは**Vanilla DOM API**を用いてネイティブに実装しました。
-
-- フレームワーク層での高コストな再レンダリングを排除
-- アニメーションやジェスチャーの正確なタイミングウィンドウを確保
-- 異なるフレームワーク間でも完全に一致した動作プロファイルを提供
-
-### 3. Core + Wrapper アーキテクチャ (Monorepo)
-
-モノレポを活用したマルチパッケージ構成を採用：
-- `custom-swipe` (コアエンジン)
-- `react-custom-swipe`
-- `vue-custom-swipe`
-- `svelte-custom-swipe`
-
----
-
-## 主な機能
-
-- スワイプ (Swipe)
-- 無限ループスクロール (Infinite Swipe)
-- カルーセル / スライダー機能
-- フックベースのプログラマブル制御
+1. **10ms ポーリング撤廃と `popstate` 化**: `setInterval` による常時監視をネイティブ `popstate` イベントへ移行し負荷を解消。
+2. **SSR 安全性とメモリリーク対策**: 全ブラウザグローバルに `typeof window !== 'undefined'` ガードを導入し、`target.children[0]` Null保護および Svelte `onDestroy` リスナー解放を実装。
+3. **無限ループ ＆ Web Components 修正**: モジュロ循環 `isInfinite` を全パッケージへ展開し、`` `<custom-swipe ishistory="false">` `` 属性解析バグ等を修正しました。
 
 ---
 
@@ -92,4 +54,4 @@ Reactなどの再レンダリングサイクルのオーバーヘッドから完
 
 - GitHub: [https://github.com/yoonjonglyu/custom-swipe](https://github.com/yoonjonglyu/custom-swipe)
 - NPM: [https://www.npmjs.com/package/custom-swipe](https://www.npmjs.com/package/custom-swipe)
-- Demo: [https://yoonjonglyu.github.io/custom-swipe/](https://yoonjonglyu.github.io/custom-swipe/)
+- Live Demo: [https://yoonjonglyu.github.io/custom-swipe/](https://yoonjonglyu.github.io/custom-swipe/)

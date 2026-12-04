@@ -1,14 +1,16 @@
 ---
 title: 'custom-swipe'
-description: '跨框架、超輕量的通用Headless滑動手勢與走馬燈函式庫'
+description: '具備 SSR 安全防護、popstate 歷史同步、無限循環與 React/Vue/Svelte/Web Components 適配器的極輕量 Headless 滑動 Monorepo'
 period: '2024.02 - 至今'
-version: '1.0.0'
+version: '1.3.0 (Core 1.1.0)'
 stack:
   - TypeScript
-  - JavaScript
+  - Vanilla DOM API
   - React
-  - Vue
-  - Svelte
+  - Vue 3
+  - Svelte 4
+  - Web Components
+  - Lerna & Jest
 repository: 'https://github.com/yoonjonglyu/custom-swipe'
 homepage: 'https://www.npmjs.com/package/custom-swipe'
 tags:
@@ -17,30 +19,33 @@ tags:
   - Swipe
   - Library
   - Multi-Framework
-order: 3
+  - SSR-Safe
+order: 5
 ---
 
 ## 背景
 
-現有主流滑動庫功能龐雜且打包體積過大，在客製化設計時經常與專案原生樣式產生衝突。  
-特別是在低規格硬體或不穩定網路環境下，迫切需要一款**極致輕量的滑動解決方案**。  
-為此，我設計了核心運算完全託管、UI呈現全然交由開發者主導的「Headless」架構套件。
+傳統滑動與輪播套件常因內建樣式衝突、體積龐大或綁定單一框架生命週期，使專案難以客製與最佳化。
 
-## 解決的問題
+**`custom-swipe`** 是採用 Lerna + Yarn Workspaces 建置的 **超輕量 Headless 跨框架滑動 Monorepo**，將 UI 呈現全權交由設計系統掌控，並以純 TypeScript 與 Vanilla DOM API 封裝座標計算、快速滑動判定、狀態機（`SwipeState`）與瀏覽器歷史同步邏輯。
 
-- **消除框架相依：** 將核心手勢運算抽離為非受控、原生DOM操作導向層。使相同邏輯在React、Vue、Svelte等框架中維持絕對一致的執行表現。
-- **打包體積最佳化：** 聚焦於無限滾動與走馬燈等本質滑動能力，達成遠低於傳統套件的極致微型體積。
-- **無約束的UI客製：** 提供程式化Headless Hook方式，不強制任何標籤結構或內聯樣式，使開發者能自由吻合內部設計系統。
+## Monorepo 套件組成
 
-## 技術決策
+- **`swipe-core-provider` (`v1.1.0`)**：平台無關的核心滑動引擎（`SwipeProvider`, `SwipeState`, `OtherEvents`）
+- **`react-custom-swipe` (`v1.3.0`)**：React `useSwipe` Hook 與 `` `<Swipe />` `` 、 `` `<Carousel />` `` 元件
+- **`vue-custom-swipe` (`v1.1.0`)**：Vue 3 `useSwipe` 組合式函式與 `` `<Swipe />` `` 元件
+- **`svelte-custom-swipe` (`v0.1.0`)**：Svelte 4 `useSwipe` 與元件封裝
+- **`custom-swipe` (`v0.1.0`)**：Vanilla JS 與標準 Web Components（`defineSwipe`）
 
-- **Headless Architecture：** 分離視覺展示與手勢運算，極大化可復用性。
-- **TypeScript：** 提供完備型別契約，杜絕複雜手勢事件處理時的執行時期錯誤。
-- **Multi-Package (Monorepo)：** 單一真相來源高效管理React、Vue、Svelte轉接包。
-- **Vanilla DOM API：** 避開虛擬DOM生命週期開銷，保證最高渲染幀率與零延遲互動。
+## 解決的問題（2026.10 最新更新）
+
+- **移除 10ms 輪詢瓶頸（改用 `popstate`）**：將 `isHistory` 模式的 `setInterval(initCb, 10)` 改為瀏覽器原生 `window.addEventListener('popstate')`，大幅降低 CPU 與電量消耗。
+- **完整 SSR 支援與記憶體洩漏修復**：為所有瀏覽器全域物件補齊 `typeof window !== 'undefined'` 防護以支援 Next.js／Nuxt／SvelteKit SSR，並加入 `target.children[0]` 空指標檢查與 Svelte `onDestroy` 監聽器清理。
+- **無限循環（`isInfinite`）與混合輸入支援**：全面支援邊界模數循環切換，並以 500ms 觸控滑鼠合成去抖動機制支援觸控筆電與瀏覽器模擬環境。
+- **修正 Web Components 布林解析與 CI 驗證**：修復 `` `<custom-swipe ishistory="false">` `` 誤判、解除 `isHistory` 與輪播按鈕／指示點互斥限制，並建立 15 項 Jest 單元測試、Node 18/20 GitHub Actions CI 及 5 套 `.agents/skills/` 技能指南。
 
 ## 連結
 
 - GitHub: [https://github.com/yoonjonglyu/custom-swipe](https://github.com/yoonjonglyu/custom-swipe)
 - NPM: [https://www.npmjs.com/package/custom-swipe](https://www.npmjs.com/package/custom-swipe)
-- Demo: [https://yoonjonglyu.github.io/custom-swipe/](https://yoonjonglyu.github.io/custom-swipe/)
+- Live Demo: [https://yoonjonglyu.github.io/custom-swipe/](https://yoonjonglyu.github.io/custom-swipe/)

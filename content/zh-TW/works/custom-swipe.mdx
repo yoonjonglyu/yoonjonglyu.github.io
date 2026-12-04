@@ -1,88 +1,52 @@
 ---
 title: 'Custom Swipe'
-summary: '完全無UI樣式束縛、跨前端框架的通用Headless滑動手勢庫'
+summary: '具備 SSR 防護、popstate 歷史同步與無限循環的超輕量 Headless 跨框架滑動引擎'
 
 resume:
-  title: '跨框架通用Headless滑動手勢庫'
+  title: '跨框架無頭滑動 Monorepo 引擎 (v1.3.0 / Core v1.1.0)'
   role: '作者'
   period: '2024.02 - 至今'
   description: >
-    採用無框架相依架構設計的開源Headless滑動函式庫。
-    不強制任何UI或樣式限制，專注提供高效能核心滑動邏輯，可無縫整合至任何內部設計系統。
+    基於平台無關核心（swipe-core-provider@1.1.0）打造的開源 Headless 滑動函式庫 Monorepo，
+    提供 React、Vue 3、Svelte 4 與 Web Components 適配器，完成 popstate 歷史同步（移除 10ms 輪詢）、
+    完整 SSR 防護、無限循環（isInfinite）、Jest 單元測試與 GitHub Actions CI。
   skills:
     - TypeScript
-    - Headless
-    - Swipe
-    - Library
-    - Multi-Framework
+    - Vanilla DOM
+    - React / Vue / Svelte
+    - Web Components
+    - Jest & CI
 
 highlights:
-  - 導入Headless架構提供純粹滑動運算，賦予開發者完全自訂UI的自由且不產生樣式衝突。
-  - 使用原生Vanilla DOM API設計核心邏輯，確保在React、Vue、Svelte等環境間保持一致行為。
-  - 專注於滑動核心必備機能並屏除冗餘特性，達成極致輕量的打包體積。
+  - 透過 Lerna Monorepo 統一管理核心（swipe-core-provider@1.1.0）與 React（@1.3.0）、Vue 3（@1.1.0）、Svelte 及 Web Components 套件
+  - 以原生 popstate 監聽取代 10ms setInterval 輪詢降低耗電，並全面加入 SSR 全域保護
+  - 新增無限循環（isInfinite）、500ms 觸控滑鼠去抖動、Web Components 布林解析修復及 15 項 Jest 測試
 
 featured: false
 category: 'system'
 thumbnail: '/content/swipe.png'
-order: 7
+order: 8
 tags:
   - TypeScript
   - Headless
   - Swipe
-  - Library
   - Multi-Framework
+  - SSR-Safe
 ---
 
-## 背景
+## 概述
 
-**Custom Swipe** 是一款無框架相依的Headless滑動手勢函式庫，專注於提供底層手勢運算邏輯而不強制綁定任何視覺表現層樣式。
+**Custom Swipe** 以純 TypeScript 與 Vanilla DOM API 封裝滑動狀態機（`SwipeState`）及觸控指標運算，為各大前端框架提供零樣式衝突的極輕量 Headless 滑動核心。
 
-與React、Vue、Svelte等特定框架解耦，並以低階硬體裝置上的**超輕量打包**與**可預期執行時期表現**為目標打造。
-
----
-
-## 問題定義
-
-既有的主流滑動套件往往存在以下結構瓶頸：
-
-- 功能過度擴充導致**打包體積過大**
-- 內建樣式與專案自身的**設計系統產生樣式衝突**
-- 過度依賴特定框架的生命週期與狀態機制
-- 客製化門檻高，需要深入閱讀內部實作
-
-特別是針對「僅需精準手勢運算，但希望完全掌控表現層UI」的開發情境，市場上缺乏理想的輕量解法。
+2026 年 10 月更新（`swipe-core-provider@1.1.0` / `react-custom-swipe@1.3.0`）全面優化了 Next.js/Nuxt/SvelteKit SSR 相容性、歷史紀錄反應式同步、`isInfinite` 無限輪播與 CI 自動測試管線。
 
 ---
 
-## 解決方案
+## 關鍵改進
 
-### 1. Headless 架構
-
-完全剝離視覺UI渲染層，核心僅對外暴露**座標運算、觸控/指標事件處理與內部狀態轉移規則**。
-
-### 2. 以 DOM 為核心的非受控模式
-
-為避免框架層重新渲染的開銷，核心運算迴圈以純 **Vanilla DOM API** 實作：
-- 消除框架層級昂貴的多餘重繪
-- 確保動畫與原始手勢處理的高精準度時間視窗
-- 確保跨框架使用時行為表現完全一致
-
-### 3. Core + Wrapper 架構 (Monorepo)
-
-透過 Monorepo 維護單一真理來源並提供各生態系的轉接套件：
-- `custom-swipe` (核心引擎)
-- `react-custom-swipe`
-- `vue-custom-swipe`
-- `svelte-custom-swipe`
-
----
-
-## 核心功能
-
-- 滑動 (Swipe)
-- 無限滾動循環 (Infinite Swipe)
-- 走馬燈 / 輪播機制 (Carousel / Slider)
-- 基於 Hook 的程式化控制
+1. **淘汰 10ms 輪詢瓶頸**：改用標準 `window.addEventListener('popstate')` 監聽歷史狀態變更。
+2. **SSR 安全防護與記憶體清理**：保護所有瀏覽器全域存取，補全 `target.children[0]` 空值防護與 Svelte `onDestroy` 監聽清理。
+3. **混合輸入支援與 Web Components 修復**：導入 500ms 觸控滑鼠合成去抖動，修正 `` `<custom-swipe ishistory="false">` `` 屬性解析問題。
 
 ---
 
@@ -90,4 +54,4 @@ tags:
 
 - GitHub: [https://github.com/yoonjonglyu/custom-swipe](https://github.com/yoonjonglyu/custom-swipe)
 - NPM: [https://www.npmjs.com/package/custom-swipe](https://www.npmjs.com/package/custom-swipe)
-- Demo: [https://yoonjonglyu.github.io/custom-swipe/](https://yoonjonglyu.github.io/custom-swipe/)
+- Live Demo: [https://yoonjonglyu.github.io/custom-swipe/](https://yoonjonglyu.github.io/custom-swipe/)

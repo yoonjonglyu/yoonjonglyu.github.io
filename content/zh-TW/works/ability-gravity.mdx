@@ -1,26 +1,29 @@
 ---
 title: "ABILITY: Gravity & Time"
-summary: "結合沉浸式體驗與超能力概念的極簡效率計時工具"
+summary: "採用 Melos Monorepo 架構、四大計時模式、核心進化、熱力圖統計與 Quiet Hours 留存通知的超能力概念專注計時器"
 
 resume:
-  title: "超能力概念效率計時工具"
-  role: "個人開發（前端與原生整合）"
-  period: "2026.04"
+  title: "超能力概念專注計時與核心進化平台"
+  role: "獨立開發 (Flutter · Melos · 領域引擎架構)"
+  period: "2026.04 - 至今"
   description: >
-    ABILITY系列的首部作品。一款將枯燥專注時光轉化為超能力般駕馭體驗的進階計時應用，
-    結合沉浸式介面、螢幕常亮（Wakelock）以及專注數據視覺化。
+    ABILITY 系列首款作品，建構於模組化 Flutter/Dart Melos Monorepo（`momenta`）。
+    將純 Dart 領域核心（`core`、`time`、`timestop`、`ui`）與介面徹底解耦，提供 Classic、Pomodoro、Interval、
+    Deep Focus 四大專注模式、四階核心進化（CoreTier）、重力熱力圖、自訂標籤分析、Google Drive AppData 同步與勿擾時段留存通知規劃器。
   skills:
     - Flutter
-    - Local Notifications
-    - AdMob
+    - Dart (Melos Monorepo)
+    - Provider
     - Wakelock
-    - Statistics (Local Data)
+    - Local Notifications
+    - Google Drive Sync
+    - AdMob (UMP)
 
 highlights:
-  - 實現掌控重力以鎖定時間的獨創「超能力概念」UI
-  - 應用Wakelock防止專注期間螢幕休眠，徹底解決流暢感中斷問題
-  - 建立穿透作業系統省電優化的原生鬧鐘系統，確保專注結束提醒不遺漏
-  - 透過本機統計模組將專注成果視覺化，賦予持續前行的成就感
+  - 透過 Flutter/Dart Melos 工作區（core · time · ui · 純 Dart timestop 引擎）將領域模型與 UI 渲染層完全分離
+  - 實作四大計時模式（Classic · Pomodoro · Interval · Deep Focus）、11 種預設時長、BigBang 視覺特效與四階 CoreTier 核心進化
+  - 整合 GitHub 風格重力熱力圖（GravityHeatmap）、自訂專注標籤分布、具 5MB 防護的 Google Drive AppData 同步及本地 JSON 備份還原
+  - 設計支援勿擾時段（Quiet Hours）遞延的 6 類留存通知規劃器，並搭配 Wakelock 與 AndroidScheduleMode.alarmClock 高可靠鬧鐘
 
 featured: true
 category: "product"
@@ -28,58 +31,55 @@ thumbnail: "/content/gravity.png"
 order: 1
 tags:
   - Flutter
+  - Melos
+  - Domain-Driven
   - AdMob
   - UX-Design
   - Productivity
-  - Immersive-UI
 ---
 
 ## 概述
 
-**ABILITY: Gravity & Time** 不僅是一個實用計時器，更是口袋中的「超能力」。
-不同於傳統乾癟且僅以功能為導向的計時工具，本作誕生於讓**「專注這件事本身」**獲得視覺反饋與儀式感的願景。
+**ABILITY: Gravity & Time** 將枯燥的倒數計時重塑為操控重力場、培養時空核心的沉浸式超能力體驗。
 
-超越單純的工具屬性，透過獨特的世界觀與持續反饋，打造一款能驅動動力的**「體驗導向產品（Experience-Driven Product）」**。
+產品從單體計時器演進為架構嚴謹的 **Melos 多套件 Monorepo（`momenta` / `v1.1.0+`）**，結合純 Dart 模擬核心、四大專業計時模式、四階宇宙 **核心進化（`CoreTier`）**、視覺化統計分析以及智慧本地留存推播系統。
 
 ---
 
 ## 問題定義
 
-作為效率工具的使用者兼開發者，我觀察到傳統計時器的三大痛點：
-
-1. **枯燥靜態的UX**：缺乏視覺吸引力，使專注過程淪為一種苦差事而非深度心流狀態。
-2. **螢幕休眠的焦慮**：標準計時器會在過程中關閉螢幕，迫使使用者觸碰手機確認剩餘時間，從而打斷思路。
-3. **努力無跡可尋**：計時結束後記錄隨即重置，無法直觀看見自己堅持的時間與習慣演變。
+1. **螢幕休眠與沉浸感中斷**：透過 `wakelock_plus` 保持重力核心常亮，避免確認剩餘時間時打斷心流。
+2. **單一計時模式與缺乏復盤指標**：需要涵蓋番茄鐘、間歇與深度計數等多元節奏，並提供熱力圖與標籤分布回饋。
+3. **鬧鐘準時率與通知疲勞平衡**：除了突破系統省電限制的準時提醒，也必須尊重使用者的休息與勿擾時段。
 
 ---
 
-## 架構策略
+## 架構策略與核心實作
 
-### 1. 沉浸式「超能力」概念介面
+### 1. Melos 工作區與純 Dart 領域解耦 (`core` · `time` · `timestop` · `ui`)
 
-以**時空核心（Temporal Core）**為核心視覺：
-- 將時間視為可藉由重力場域掌控的能量
-- 採用低對比極簡深灰主題，減少長時間專注時的眼睛疲勞
+- 將 `AbilityEngine`、`CoreTier`、`EnergyPolicy`、`LevelPolicy` 與純 Dart 決定論時間控制引擎（`timestop`）抽離至獨立套件。
+- 介面層以 `TimerScreenStateContract` 搭配多組專責 Mixin（`TimerCoreLogicMixin`、`TimerLifecycleMixin`、`TimerDragMixin`）及 `Provider` 控制器運作。
 
-### 2. 消除專注空隙（Wakelock）
+### 2. 四大專注模式與四階核心進化 (`CoreTier`)
 
-- 導入 `Wakelock` 確保專注場域在整個時段內清晰可見
-- 無需觸碰手機，僅憑視線即可掌握進度
+- 完整支援 **Classic**（1–300 分鐘共 11 種預設）、**Pomodoro**（專注／短休循環）、**Interval**（多組循環）與 **Deep Focus**（正向計時）模式，完成時觸發 `BigBangEffect` 粒子演出。
+- 隨專注等級晉升依序進化：**Proto Asteroid (Lv 1–9) → Neutron Core (Lv 10–24) → Pulsar Engine (Lv 25–49) → Quasar Singularity (Lv 50+)**，並結合重力能量與 UMP 合規的 AdMob 獎勵充能機制。
 
-### 3. 原生級可靠性（確保提醒）
+### 3. 重力熱力圖、自訂標籤分析與雲端同步
 
-- 整合 `AndroidScheduleMode.alarmClock`，即使處於系統省電與休眠狀態，仍能精準發出提醒
-- 設計能量場穩定的專屬音效與觸覺震動回饋
+- **`StatsScreen`**：整合關鍵指標摘要、GitHub 風格 **`GravityHeatmap`**、自訂專注標籤統計（`TagDistributionCard`）與近期專注紀錄。
+- **雙軌備份**：支援具備 5MB 負載上限與 30 秒逾時保護的 **Google Drive AppData** 同步及本地 JSON 檔案匯出入。
 
-### 4. 努力視覺化（本機統計）
+### 4. Quiet Hours 留存通知規劃器與原生穩定性
 
-- 本機優先（Local-First）統計模組，自動記錄所有完成的專注時段
-- 將抽象的專注歷程轉化為具體的成就指標
+- **`RetentionNotificationPlanner`**：管理 6 類本地留存通知（`energyFull`、`streakGuard`、`habitAnchor`、`nearEvolution`、`weeklyReport`、`winback` 3/7/14 日）並自動避開使用者設定的勿擾時段。
+- 結合 `AndroidScheduleMode.alarmClock` 與 `GravityHapticService` 訂製觸覺回饋。
 
 ---
 
 ## 連結
 
 - Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.timer](https://play.google.com/store/apps/details?id=com.yoonjongryu.timer)
-- GitHub: **私有儲存庫**
-- **狀態**: 穩定運作中 (v1.1.0)
+- GitHub: **私人儲存庫**
+- **狀態**：穩定生產版本 (v1.1.0+)

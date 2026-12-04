@@ -1,13 +1,17 @@
 ---
 title: 'ABILITY: DaoXin'
-description: '体験主導型アプリのためのアトミック状態ノード、Vanilla CSS、クロスプラットフォームランタイムのアーキテクチャ分析'
+description: '原子的な Jotai 状態ノード、純粋 Vanilla CSS、Local-First 暗号化、v2.2.0 マインドフルネス基盤のアーキテクチャ分析'
 period: '2026.04 – 現在'
 stack:
-  - React
-  - Jotai
-  - Capacitor
-  - CSS
+  - React 19
   - TypeScript
+  - Vite 6
+  - Jotai
+  - Capacitor 8
+  - Vanilla CSS
+  - Google Drive Sync
+  - Local Notifications
+  - Vitest
 role: '個人開発'
 repository: 'https://github.com/yoonjonglyu/daoxin'
 homepage: 'https://yoonjonglyu.github.io/daoxin'
@@ -16,36 +20,31 @@ tags:
   - Atomic-State
   - Pure-CSS
   - Hybrid-App
+  - Local-First
+  - Mindfulness
 order: 5
 ---
 
-# 🛠️ daoxin: 技術的厳密性とアトミックアーキテクチャ
+# 🛠️ daoxin: 原子的状態設計と Local-First 修行アーキテクチャ (v2.2.0)
 
-**豊かなメタファー構造を備えた軽量クロスプラットフォームアプリのリファレンスモデル**
-
-`daoxin`プロジェクトは、フロントエンドアーキテクチャの根本的な問いに答えるための構造的に厳密なモデルです：*「抽象的な人間の意志と蓄積された継続性を、いかに最も軽量で堅牢なデータ構造で保存できるか？」*
-
-重量級のグローバル状態管理ライブラリを排し、**React**と**Jotai**を用いたボトムアップのアトミック状態管理を採用。スタイリング層では、外部の抽象化オーバーヘッドを排除して**Vanilla CSS**を採用することで予測可能性とパフォーマンスを担保。さらに、**Capacitor**を用いて高効率なクロスプラットフォーム展開を実現しました。
+`daoxin`は、日々の継続的な意思を最も軽量かつ堅牢な **Local-First アーキテクチャ**でモデル化するためのリファレンス実装です。**React 19**・**Jotai**・**Vanilla CSS**・**Vite 6 PWA**・**Capacitor 8** を採用し、単一コードベースから Web PWA と Android ネイティブアプリ双方へ展開しています。
 
 ---
 
-## 技術的挑戦とアーキテクチャ戦略
+## 中核アーキテクチャ (v2.2.0)
 
-### 1. Pure CSS によるゼロオーバーヘッド＆高性能
-水墨画や絹織物の質感、東洋武術の筆致を表現するため、ブラウザ標準のVanilla CSSを採用。WebView環境でもコマ落ちのないスムーズな60fps描画を保証。
-
-### 2. 3画面の状態分離と境界付けられたコンテキスト
-- **Main View (道心コア & スケジュール要約)**: 派生Atomを活用し、内なる「道心」カウンターと要約スケジュールを効率的に結合。
-- **Category View (分類 & 統計)**: ルーチンを流派のように分類し、多次元の統計チャートへと換算。
-- **Schedule View (マルチスケジューラー)**: 短期ルーチンから長期目標までを登録・管理・整理する独立レイアウト。
-
-### 3. コア依存型データ構造（3元的階層）
-下位のすべてのスケジューラーと分類を、単一の真理ソースであるユーザーの内面状態**「道心（DaoXin）」**へと従属。TypeScriptインターフェースにより厳格な単方向データフローを強制。
+1. **Jotai による直交アトム分離**: `daoxin`・`schedule`・`category`・`inventory`・`reflection`・`config`・`activityLog` を独立アトム化し、親ツリーへの不要な再描画を遮断。
+2. **ゼロオーバーヘッド Vanilla CSS ＆ 水墨 SVG (`InkIcons`)**: CSS-in-JS ランタイムを排し、和紙・墨表現と独自 SVG アイコンをネイティブ 60fps で描画。
+3. **純粋サービス層 ＆ v2.2.0 瞑想モジュール**:
+   - `techniqueService`: 功法バフ・昇級・24時間霊薬計算
+   - `hwaduService` & `DailyReflectionCard`: 24種古典話頭の日次決定論選定と140字修行録・印章ハプティクス
+   - `RecoveryRitualModal`: 4秒吸気/6秒呼気の共鳴呼吸ガイド
+4. **暗号化・Google Drive 同期・品質検証**: `isa-util` ローカル暗号化、Google Drive AppData バックアップ、`@capacitor/local-notifications`、ProGuard 難読化、および6つの Vitest サービス単体テストを運用しています。
 
 ---
 
 ## リンク
 
-- **Web App**: [https://yoonjonglyu.github.io/daoxin](https://yoonjonglyu.github.io/daoxin)
+- **Web App (PWA)**: [https://yoonjonglyu.github.io/daoxin](https://yoonjonglyu.github.io/daoxin)
 - **Google Play Store**: [https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin](https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin)
 - **GitHub**: [https://github.com/yoonjonglyu/daoxin](https://github.com/yoonjonglyu/daoxin)

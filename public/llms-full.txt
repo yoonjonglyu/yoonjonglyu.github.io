@@ -43,10 +43,10 @@
 - **URL**: https://yoonjonglyu.github.io/work/seedvault
 
 ### 3.2 ABILITY: Gravity & Time
-- **Category**: SF Productivity & Immersive Focus Timer
+- **Category**: Superpower-Themed Focus Timer & Core Evolution Platform (`v1.1.0+`)
 - **Role**: Solo Mobile Developer
-- **Stack**: Flutter, Dart, Wakelock, Native Alarm Manager.
-- **Concept**: A sci-fi gravitational theme where user focus represents gravitational pull, preventing screen sleep and integrating native background alarms.
+- **Stack**: Flutter, Dart (Melos Monorepo: `core`, `time`, `timestop`, `ui`), Provider, Wakelock, Android Native Alarm Manager, Google Drive AppData Sync, AdMob (UMP).
+- **Concept**: A sci-fi gravitational platform separating pure-Dart domain cores from contract-based Flutter mixins, offering 4 timer modes (Classic, Pomodoro, Interval, Deep Focus), 4 CoreTier evolution stages, GitHub-style Gravity Heatmap & tag analytics, and Quiet-Hours-aware retention notifications.
 - **URL**: https://yoonjonglyu.github.io/work/ability-gravity
 
 ### 3.3 Asharyu Design System (`asharyu-design-token`)
@@ -57,10 +57,10 @@
 - **URL**: https://yoonjonglyu.github.io/work/asharyu-design
 
 ### 3.4 ABILITY: DaoXin (도심)
-- **Category**: Routine Tracker & Cultivation Philosophy Tool
+- **Category**: Cultivation Habit Tracker & Mindfulness Platform (`v2.2.0`)
 - **Role**: Solo Developer
-- **Stack**: React, TypeScript, Jotai, Vanilla CSS, Capacitor.
-- **Concept**: Translates Eastern martial and meditation philosophy into daily atomic habits, proving that complex UIs can remain blazing fast without heavy CSS utility frameworks.
+- **Stack**: React 19, TypeScript, Vite 6 PWA, Jotai, Vanilla CSS, Capacitor 8, Google Drive AppData Sync, Local Notifications & Haptics, Vitest.
+- **Concept**: Translates Eastern Xianxia cultivation philosophy into a Local-First encrypted routine & mindfulness tool featuring 4-stage realm breakthroughs, upgradable cultivation techniques, daily classical Hwadu sayings (24 entries), 140-char sealed reflections, guided 4s/6s resonance breathing rituals, and ink-wash SVG icons.
 - **URL**: https://yoonjonglyu.github.io/work/daoxin
 
 ### 3.5 MemoFlow
@@ -76,6 +76,13 @@
 - **Locales**: English (`en`), Korean (`ko`), Japanese (`ja`), Traditional Chinese (`zh-TW`).
 - **Features**: Client-side instant translation switching without page reloads, 100% static export (`output: 'export'`), full Schema.org structured data, dynamic sitemap, and rich PWA installability.
 - **URL**: https://yoonjonglyu.github.io/
+
+### 3.7 Brain — Personal AGI (J.A.R.V.I.S.) Runtime (`ryuis-brain`)
+- **Category**: Local-First AI Agent Harness & Multi-Channel Autonomous Runtime (`v2.0.6`)
+- **Role**: Solo Architect & Systems Engineer
+- **Stack**: TypeScript, Node.js 22+, Brain XML Protocol v2.3.0, Google GenAI (Gemini/Gemma 4), OpenAI API, SQLite WAL, Zod v4, MCP Client, WebSocket/SSE, Docker.
+- **Concept**: Always-on autonomous runtime across CLI, Mission Control Web Cockpit, and 24/7 messengers (Telegram, Slack, Discord) combining parallel XML tool calling, 5 automated invariants, Smart HITL + unbypassable Hardline Blocklist, virtual sandboxes, closed-loop RSI-1~4, the modular `Dolls` autonomous identity subsystem (`dolls.db`), and UIA Remote Desktop control, verified by 59 hermetic test suites.
+- **URLs**: https://yoonjonglyu.github.io/work/brain | https://yoonjonglyu.github.io/archive/package/ryuis-brain
 
 ---
 

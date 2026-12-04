@@ -1,0 +1,83 @@
+---
+title: "Brain — Personal AGI (J.A.R.V.I.S.) 執行環境"
+summary: "整合 XML v2.3.0 並行工具呼叫、智慧 HITL 護欄、安全閉環自我改進 (RSI)、Dolls 自主人格與 Mission Control 網頁駕駛艙的本地優先 AGI 執行環境"
+
+resume:
+  title: "本地優先 Personal AGI 代理控制骨幹與多通道執行環境 (ryuis-brain)"
+  role: "獨立架構師與全端系統開發"
+  period: "2026.04 - 至今"
+  description: >
+    將 CLI 終端機、Mission Control 網頁駕駛艙與 24/7 即時通訊軟體（Telegram、Slack、Discord）統一於本地優先核心的
+    Personal AGI 執行環境（v2.0.6 / Protocol v2.3.0）。具備 XML 並行工具呼叫、五大不變原則自動化驗證、
+    多供應商熔斷路由、Hardline Blocklist 與虛擬沙盒、SQLite WAL 多資料庫、安全閉環 RSI-1~4、模組化 Dolls 人格子系統與遠端桌面控制，
+    並通過 59 組獨立沙盒測試套件驗證。
+  skills:
+    - TypeScript
+    - Node.js 22+
+    - Google GenAI & OpenAI API
+    - XML Protocol v2.3.0
+    - SQLite WAL
+    - Zod v4
+    - MCP Client
+    - WebSocket / SSE
+    - Docker
+
+highlights:
+  - 實作 XML 協定 v2.3.0 並行工具呼叫、模型感知四階段彈性上下文壓縮與五大架構不變原則自動測試
+  - 建置智慧 HITL（Manual/Auto/Turbo）、不可繞過 Hardline Blocklist、虛擬沙盒（HostJail/Docker）與熔斷路由
+  - 設計安全閉環自我改進（RSI-1~4 隔離 Worktree 補丁＋Watchdog 回滾）、Harness² 遞迴記憶與零耦合 Dolls 自主任格子系統
+  - 完成 24/7 Telegram/Slack/Discord 常駐閘道、Mission Control 駕駛艙（SSE、RSI、Doll-4、遠端桌面）及 59 組測試套件
+
+featured: true
+category: "system"
+thumbnail: "/content/brain.png"
+order: 4
+tags:
+  - Personal-AGI
+  - Agent-Harness
+  - TypeScript
+  - XML-Protocol
+  - HITL-Security
+  - RSI
+  - MCP
+---
+
+## 概述
+
+**Brain (`ryuis-brain`)** 是常駐於本地開發環境與即時通訊軟體中的 **本地優先 Personal AGI（J.A.R.V.I.S.）執行環境**（`v2.0.6 / Protocol v2.3.0`）。
+
+它打破傳統無狀態聊天視窗的限制，將專業職務設定檔（`developer`、`architect`、`reviewer`）、獨立人格層（**Dolls**）、遞迴領域記憶（**Harness²**）、24/7 自主秘書排程與多層安全護欄整合於單一 TypeScript 核心中。
+
+---
+
+## 問題定義
+
+1. **JSON 工具呼叫幻覺與序列瓶頸**：多行程式碼寫入常因 JSON 跳脫字元失敗，且單輪單工具限制拖慢執行效率。
+2. **上下文壓縮破壞護欄**：若系統提示詞隨對話壓縮會導致行為規範失準並破壞 Prefix Caching。
+3. **高度自主與安全控管的矛盾**：全自動執行伴隨系統破壞風險，人工逐項確認又會阻塞背景排程。
+4. **自我修改與人格漂移風險**：代理直接修改自身程式碼或自由覆寫人設文件容易導致核心損壞與人格失真。
+
+---
+
+## 架構策略
+
+1. **微核心架構與 XML v2.3.0 並行控制迴圈**：以 `ServiceContainer`、`EventBus`、`PluginLoader` 貫穿 CLI/Web/Gateway，支援 `Promise.all` 並行工具呼叫與即時 `` `<thinking>` `` 推播，並由 `tests/core/invariants.test.ts` 自動驗證 `` `<system>` `` 位元組不變性與無損壓縮等五大原則。
+2. **多供應商 LLM 網格與 SQLite WAL 高並發**：支援 Google GenAI（Gemma 4 / Gemini）、Anthropic、OpenAI、NVIDIA NIM 與本地 Ollama，結合 `CircuitBreaker` 與 8+ 組 WAL 資料庫實現無鎖並發。
+3. **智慧 HITL、Hardline Blocklist 與虛擬沙盒**：在 `Manual`/`Auto`/`Turbo` 模式之上維持不可繞過的危險指令黑名單、`SSRF Guard`、`RBAC`、`CostLedger` 與 `HostJail`/`Docker` 沙盒隔離。
+4. **安全閉環 RSI（RSI-1~4）與零耦合 Dolls 系統**：結合四層 TCB 邊界、`/rsi` 隔離 Worktree 補丁機制與結構化基因組（`dolls.db` + `IdentityCompiler`），確保在停用 Dolls 時對核心零負擔。
+5. **Mission Control 駕駛艙、遠端桌面與多通道閘道**：提供 SSE 即時遙測、RSI 控制台、Doll-4 視圖、UIA Set-of-Mark 跨應用遠端桌面（含一鍵 `STOP` 急停）、24/7 Telegram/Slack/Discord 閘道與原生 MCP Client。
+
+---
+
+## 驗證與成果
+
+- **測試覆蓋**：通過 **59 組獨立沙盒測試套件**（含 P0 安全審計與架構不變原則檢查）及 24 情境 Golden Eval。
+- **開源發佈**：依據 GPL-3.0（Section 7）授權發佈 `ryuis-brain` npm 全域套件、Docker Compose 與跨平台單行安裝腳本。
+
+---
+
+## 連結
+
+- GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
+- NPM Package: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)
+- **狀態**：生產版本 v2.0.6 (Brain XML Protocol v2.3.0)

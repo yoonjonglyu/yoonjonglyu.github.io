@@ -1,91 +1,91 @@
 ---
 title: "ABILITY: DaoXin (道心)"
-summary: "將內在意志與日常堅持具象化的體驗導向修煉養成追蹤器"
+summary: "融合話頭、修行錄、共鳴呼吸調息與仙俠修養世界觀的體驗導向習慣追蹤器 (v2.2.0)"
 
 resume:
-  title: "修仙東方美學習慣與例行追蹤工具"
-  role: "個人開發（前端與跨平台原生封裝）"
-  period: "2026.04"
+  title: "仙俠修養概念習慣與正念平台 (v2.2.0)"
+  role: "獨立開發 (React 19 · Capacitor 8 · Local-First)"
+  period: "2026.04 - 至今"
   description: >
-    將重複枯燥的日常規律昇華為體系化內在「修煉（Cultivation）」體驗的極簡效率平台。
-    奠基於核心依賴數據架構、原生 Vanilla CSS 與原子級狀態管理。
+    將日常習慣昇華為東方哲學「修養（Cultivation）」體驗的跨平台生產力與正念應用。
+    採用 React 19、Jotai、純 Vanilla CSS 與 Capacitor 8 打造，整合四重境界突破、功法與萬物閣成長體系、
+    每日話頭與 140 字修行錄、共鳴呼吸調息儀式、Google Drive AppData 備份及原生本地推播通知。
   skills:
-    - React
-    - Jotai
-    - Capacitor
-    - CSS (Vanilla)
+    - React 19
     - TypeScript
+    - Jotai
+    - Capacitor 8
+    - Vanilla CSS
+    - Vite 6 (PWA)
+    - Google Drive Sync
+    - Local Notifications
+    - Vitest
 
 highlights:
-  - 建立獨創修仙世界觀：每日持之以恆可突破境界，怠惰則淪為凡夫
-  - 實現三元介面佈局，將多層排程與統計分析直接映射至中央「道心」核心
-  - 採用無執行時期負擔的純 Vanilla CSS，極大化渲染效能與長期維護性
-  - 藉由 Jotai 響應式數據流，在不觸發父元件重新渲染的前提下同步各排程狀態
+  - 建構 1–78 道心量表與四重境界突破，並實作可裝備與進階升級的功法（Technique）及萬物閣獎勵循環
+  - 新增 v2.2.0 每日話頭（24 則古典格言決定論輪替）、140 字修行錄封印（觸覺回饋）及 4秒吸氣/6秒吐氣共鳴呼吸儀式
+  - 整合 isa-util 加密本地儲存、Google Drive AppData 備份還原與 Capacitor 本地推播通知／觸覺回饋
+  - 以零執行期開銷的純 Vanilla CSS 與 6 組 Vitest 服務單元測試套件確保極致流暢與可靠性
 
 featured: true
 category: "product"
 thumbnail: "/content/daoxin.png"
-order: 4
+order: 5
 tags:
   - React
   - Jotai
   - Capacitor
   - Pure-CSS
+  - PWA
   - Productivity
-  - Immersive-UI
+  - Mindfulness
 ---
 
 ## 概述
 
-**ABILITY DaoXin (道心)** 不僅是行事曆或待辦清單，而是化為程式碼的哲學理念。
+**ABILITY: DaoXin (道心)** 不僅是待辦清單，而是將東方修養哲學化為程式碼與互動儀式的心靈工具。
 
-外在追求的成果往往充滿變數且隨時間消散。本專案始於一個深刻的反思：*「當一切外物蒸發時，真正留存的是什麼？」* 答案便是內心的清明與堅定不移的意志——即**道心**。
-
-然而人性的意志本是脆弱的，唯有透過每日自覺行動的重複實踐，方能被鞏固與積累。Project DaoXin 是一款**「體驗導向產品」**，旨在協助使用者將抽象的精進過程模組化與可視化，轉化為心靈成長的實質紀錄。
+外在成果會隨時間消逝，唯有日復一日的自覺實踐能淬鍊出不動搖的內在意志——**道心**。演進至 **v2.2.0** 的 DaoXin，結合功法系統、**每日古典話頭**、**140 字修行錄**與**共鳴呼吸調息儀式**，成為兼顧儀式感與隱私安全的 **Local-First 混合式生產力與正念應用**。
 
 ---
 
 ## 問題定義
 
-傳統習慣追蹤器往往因以下三個痛點而難以持久：
-
-1. **冰冷的勾選清單**：將自律變成沉重的作業，缺乏正念沉浸感。
-2. **缺乏世界觀與敘事**：單純的打勾缺乏內在驅動力與哲學深度。
-3. **流程斷層**：每日微習慣、中期里程碑與整體分類彼此割裂。
-
-本作品以此得出結論：**「將持之以恆的日常轉譯為東方修仙之道。」**
+1. **冰冷清單的倦怠感**：單調的核取方塊難以提供長期內在敘事與精神回饋。
+2. **中斷後的恢復阻力**：傳統連續天數一旦歸零容易讓人氣餒，缺乏重新安頓身心的過渡儀式。
+3. **離線主權與行動端流暢度**：過度依賴雲端與肥大 CSS 執行期套件會降低 WebView 回應速度與資料掌控權。
 
 ---
 
-## 架構策略
+## 架構策略與核心實作 (v2.2.0)
 
-### 1. 沉浸式東方美學概念
+### 1. 仙俠修養成長體系 (`daoxinService` · `techniqueService`)
 
-- **超越清單的精進**：規律的累積可凝聚體內「氣運（Qi）」，突破現有境界；中斷實踐則返璞為「凡夫」。
-- **三元核心結構**：
-  - **主視圖**：呈現道心核心運轉狀態與即時心念
-  - **範疇視圖**：如各門功法般分類個人努力並轉化為專屬數據
-  - **排程視圖**：統籌短期例行工作與長遠架構的排程引擎
+- **道心量表 (1–78) 與四重境界**：由發心 → 昇華 → 凝心 → 天巧循序突破，累積氣運、靈石與連續修煉紀錄。
+- **功法與萬物閣**：支援裝備與進階升層（Tier-Up）的各類功法（`exp_boost`、智慧關鍵字匹配 `category_boost`、晨間 8 點前加成 `morning_boost`、`gauge_boost`）以及 24 小時雙倍靈藥與守護道具。
 
-### 2. 核心依賴數據結構
+### 2. 正念儀式與水墨視覺 (`v2.2.0`)
 
-- 所有工作流均被設計為隸屬於最上層「道心」核心狀態的直屬分支
-- 運用 TypeScript 聯集型別維護單向數據完整性
+- **今日話頭 (`hwaduService`)**：依日期雜湊決定論呈現 24 則道德經、莊子、菜根譚等雙語經典格言。
+- **每日修行錄 (`DailyReflectionCard`)**：撰寫與今日話頭相呼應的 140 字心得並以印章觸覺回饋封印保存。
+- **共鳴呼吸調息 (`RecoveryRitualModal`)**：引導 4 秒吸氣、6 秒吐氣搭配觸覺節奏，幫助使用者平緩復原或隨時靜心。
+- **訂製水墨 SVG 圖示 (`InkIcons`)**：契合水墨紙張質感與東方排版美學的自繪向量圖示系統。
 
-### 3. 零額外負擔的 Vanilla CSS
+### 3. Local-First 加密儲存與原生能力
 
-- 捨棄 CSS-in-JS 執行時期編譯，全面使用純 CSS
-- 確保在 Hybrid WebView 容器中穩定維持流暢 60fps
+- 以 `isa-util` 加密保護本地資料，並支援 JSON 匯出入及 **Google Drive AppData** 雲端備份還原。
+- 串接 `@capacitor/local-notifications`（早晚精進提醒與靈藥到期通知）、`@capacitor/haptics`、KO/EN 雙語切換、AdMob + UMP 隱私同意機制與 Android ProGuard 混淆加固。
 
-### 4. Jotai 原子狀態隔離
+### 4. 純 Vanilla CSS · Jotai 原子狀態 · 單元測試
 
-- 透過獨立 Atom 隔離全域狀態，避免跨元件無謂重繪
+- 完全捨棄執行期 CSS-in-JS，確保混合式 WebView 保持穩定 60fps 渲染。
+- 透過 Jotai 拆分正交狀態節點，並針對 `daoxinService`、`scheduleService`、`techniqueService`、`hwaduService`、`notificationService`、`hapticsService` 建置 **Vitest** 單元測試。
 
 ---
 
 ## 連結
 
-- Web App: [https://yoonjonglyu.github.io/daoxin](https://yoonjonglyu.github.io/daoxin)
+- Web App (PWA): [https://yoonjonglyu.github.io/daoxin](https://yoonjonglyu.github.io/daoxin)
 - Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin](https://play.google.com/store/apps/details?id=com.yoonjongryu.daoxin)
 - GitHub: [https://github.com/yoonjonglyu/daoxin](https://github.com/yoonjonglyu/daoxin)
-- **狀態**: 穩定運作中 (v2.1.0)
+- **狀態**：穩定生產版本 (v2.2.0)

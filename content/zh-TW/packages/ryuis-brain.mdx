@@ -1,0 +1,60 @@
+---
+title: 'ryuis-brain'
+description: '整合 XML 並行工具呼叫、智慧 HITL 護欄、安全閉環自我改進 (RSI)、Dolls 自主人格與 24/7 多通道閘道的本地優先 Personal AGI 執行環境'
+period: '2026.04 - 至今'
+version: '2.0.6'
+stack:
+  - TypeScript
+  - Node.js 22+
+  - XML Protocol v2.3.0
+  - Google GenAI & OpenAI API
+  - SQLite WAL
+  - Zod v4
+  - MCP Client
+  - Docker
+repository: 'https://github.com/yoonjonglyu/brain'
+homepage: 'https://www.npmjs.com/package/ryuis-brain'
+tags:
+  - PersonalAGI
+  - AgentHarness
+  - TypeScript
+  - XMLProtocol
+  - HITL
+  - RSI
+  - MCP
+  - LocalFirst
+order: 2
+---
+
+## 背景
+
+傳統 LLM 對話介面屬於無狀態聊天視窗，缺乏長期記憶與可控的本地執行護欄，難以勝任持續性的軟體開發、維運或全天候個人助理任務。
+
+**`ryuis-brain`** 將終端機 CLI、Mission Control 網頁駕駛艙與 24/7 即時通訊軟體（Telegram、Slack、Discord）整合成一套可攜式 **本地優先 Personal AGI（J.A.R.V.I.S.）執行環境**，在嚴格安全邊界內持續累積經驗並並行執行工具。
+
+## 解決的問題
+
+- **XML 協定 v2.3.0 並行工具呼叫與五大不變原則**：透過結構化 XML 標籤徹底消除 JSON 跳脫字元幻覺，支援單輪多工具並行執行（`Promise.all`）與即時 `` `<thinking>` `` 串流；並透過自動化測試驗證 `` `<system>` `` 位元組不變性、無損 4 階段彈性上下文壓縮與 Pull-First 技能邊界。
+- **多供應商 LLM 網格與韌性路由**：透過 `config/models.json` 統一調度 Google GenAI（Gemma 4、Gemini）、Anthropic、OpenAI、OpenRouter、NVIDIA NIM 與自動偵測的本地 Ollama，結合熔斷器（`CircuitBreaker`）與 `TpmPacer` 防止 429 中斷。
+- **智慧 HITL、Hardline Blocklist 與虛擬沙盒**：提供四級風險分層與 `Manual`/`Auto`/`Turbo` 模式，並以不可繞過的 **Hardline Blocklist**、`SSRF Guard`、`RBAC` 與 `CostLedger` 費用上限防護；透過 `HostJailDriver`/`DockerSandboxDriver` 隔離執行環境，並以多組 **SQLite WAL** 資料庫確保高並發鎖無衝突。
+- **安全閉環自我改進（RSI-1~4）、Harness² 與 Dolls 自主人格**：具備四層 TCB 邊界守衛（`SelfBoundaryGuard`）、`self` 原生工具、隔離 Git Worktree 補丁引擎（`/rsi`）與 `GatewayWatchdog` 自動回滾；同時內建 Harness² 遞迴領域記憶、無外部依賴 **MCP Client** 以及基於結構化基因組（`dolls.db`）的模組化 **`Dolls`** 自主人格子系統。
+
+## 技術決策
+
+- **微核心依賴注入架構**：以 `ServiceContainer`、`EventBus` 與動態 `PluginLoader` 串接 CLI、Web 與通訊閘道。
+- **零建置 Mission Control 駕駛艙與跨應用遠端桌面**：於 `http://localhost:3199` 提供 SSE 即時遙測、RSI 控制台、Dolls 介面及結合 UIA Set-of-Mark 與一鍵 `STOP` 急停的跨應用遠端桌面控制。
+- **完備隔離驗證**：涵蓋 59 組沙盒測試套件、24 情境 Golden Eval，並提供獨立可執行檔（`brain`、`brain-gateway`）與跨平台安裝腳本。
+
+## 快速開始
+
+```bash
+npm install -g ryuis-brain
+brain init
+brain doctor
+brain serve 3199
+```
+
+## 連結
+
+- GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
+- NPM: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)

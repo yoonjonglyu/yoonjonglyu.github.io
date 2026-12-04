@@ -1,0 +1,68 @@
+---
+title: 'ryuis-brain'
+description: 'Local-first Personal AGI (J.A.R.V.I.S.) runtime & CLI featuring XML v2.3.0 parallel tool calling, Smart HITL guardrails, safe closed-loop RSI, Dolls identity subsystem, and 24/7 multi-channel gateways'
+period: '2026.04 - Present'
+version: '2.0.6'
+stack:
+  - TypeScript
+  - Node.js 22+
+  - XML Protocol v2.3.0
+  - Google GenAI & OpenAI API
+  - SQLite WAL
+  - Zod v4
+  - MCP Client
+  - Docker
+repository: 'https://github.com/yoonjonglyu/brain'
+homepage: 'https://www.npmjs.com/package/ryuis-brain'
+tags:
+  - PersonalAGI
+  - AgentHarness
+  - TypeScript
+  - XMLProtocol
+  - HITL
+  - RSI
+  - MCP
+  - LocalFirst
+order: 2
+---
+
+## Background
+
+Conventional LLM interfaces remain stateless chat windows that reset context after every session, making them unsuitable for reliable software engineering, system operations, or 24/7 assistant workflows.
+
+**`ryuis-brain`** bridges CLI terminals, a Mission Control Web Cockpit, and 24/7 messengers (Telegram, Slack, Discord) into a portable **local-first Personal AGI (J.A.R.V.I.S.) runtime** — accumulating long-term structured memory while safely executing parallel tools behind strict, auditable guardrails.
+
+## Problem Solved
+
+- **XML Protocol v2.3.0 Parallel Tool Calling & 5 Architectural Invariants**: Eliminates JSON escaping hallucinations via structured XML tags, supporting single-turn parallel tool batches (`Promise.all`) and live `` `<thinking>` `` broadcasts. Automated invariant tests (`tests/core/invariants.test.ts`) verify byte-identical `` `<system>` `` prompt stability (for prefix caching), lossless user-input 4-stage elastic compaction, and Pull-First skill hydration.
+- **Multi-Vendor LLM Mesh & Resilient Routing**: Routes declaratively across Google GenAI (Gemma 4, Gemini), Anthropic, OpenAI, OpenRouter, NVIDIA NIM, and auto-detected local Ollama via `config/models.json`, backed by `CircuitBreaker`, `TpmPacer`, and model-aware context budgeting.
+- **Smart HITL, Hardline Blocklist & Virtual Sandbox Security**: Enforces 4-tier risk classification (`Manual` / `Auto` / `Turbo`) alongside an unbypassable **Hardline Blocklist**, `SSRF Guard`, sender `RBAC`, and `CostLedger` USD caps. Execution is isolated via `HostJailDriver` / `DockerSandboxDriver` with `EnvSanitizer`, while 8+ **SQLite WAL** engines sustain lock-free multi-process concurrency.
+- **Safe Closed-Loop RSI (RSI-1~4), Harness² & Modular Dolls Identity**: Features a 4-tier TCB boundary (`SelfBoundaryGuard`), the 12th atomic tool `self`, isolated Git worktree patch proposals (`/rsi`), and HITL `GatewayWatchdog` rollbacks. Pairs Harness² recursive domain learning (`domain_library.db`) and a zero-dependency **MCP Client** (`stdio`/`HTTP`) with the **Dolls** autonomous identity subsystem (`dolls.db` + deterministic `IdentityCompiler`) designed under strict Zero Core Coupling.
+
+## Technical Decisions
+
+- **Microkernel DI & Extensible Core**: Built around an IoC `ServiceContainer`, `EventBus`, generic `Registry`, and manifest-validated `PluginLoader` shared uniformly across CLI, Web, and Gateway daemons.
+- **Zero-Build Mission Control Cockpit & App-Agnostic Computer Use**: Serves an integrated SPA (`http://localhost:3199`) with live SSE telemetry, Bento mission controls, RSI Console, Dolls Cockpit, and multimodal Remote Desktop automation (UIA Set-of-Mark, DPI-normalized coordinates, Window Scope Lock, 1-tap `STOP` kill-switch).
+- **Enterprise Agent Backend (`/v1/agent/*`)**: Provides multi-tenant auth (`bk_live_...`), async SQLite WAL job queues, native RFC 6455 WebSocket gateways, and OpenTelemetry/Langfuse tracing.
+- **Hermetic Quality Verification**: Backed by 59 sandboxed test suites, a 24-scenario Golden Eval harness, standalone binaries (`brain`, `brain-gateway`), and cross-platform installers (`install.sh`, `install.ps1`).
+
+## Quick Start
+
+```bash
+# 1. Install globally
+npm install -g ryuis-brain
+
+# 2. Interactive onboarding wizard & diagnostics
+brain init
+brain doctor
+
+# 3. Launch Mission Control Web Cockpit & multi-channel gateway
+brain serve 3199
+brain gateway setup
+brain gateway start
+```
+
+## Links
+
+- GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
+- NPM: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)

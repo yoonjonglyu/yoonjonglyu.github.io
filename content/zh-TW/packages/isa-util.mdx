@@ -1,39 +1,40 @@
 ---
 title: 'isa-util'
-description: '全面且型別安全的 TypeScript 輕量輔助工具函式庫'
+description: '零執行期依賴、11 組子路徑匯出與 71 組 Jest 測試驗證的 TypeScript 通用工具函式庫'
 period: '2023.01 - 至今'
-version: '1.0.27'
+version: '1.1.1'
 stack:
   - TypeScript
+  - Web Crypto API
+  - IndexedDB
   - Jest
   - Babel
+  - GitHub Actions
 repository: 'https://github.com/yoonjonglyu/util-helper'
 homepage: 'https://www.npmjs.com/package/isa-util'
 tags:
   - TypeScript
   - Utility
-  - Library
+  - ZeroDependency
+  - TreeShakeable
   - Jest
-order: 3
+order: 6
 ---
 
 ## 背景
 
-在多個前端開發專案中，日期格式化、欄位驗證、數值解析、加密運算等重複模組往往每次都得重新撰寫，造成維護成本攀升與模組破碎化。  
-為根除此低效現象，我建構了統一的中心化函式庫，確保系統級程式碼一致性並極大化優化邏輯的復用價值。
+針對前端與 Node.js 開發中反覆出現的資料格式化、型別驗證、非同步排程、Web Crypto 加解密與 IndexedDB 儲存操作，**`isa-util` (`v1.1.1`)** 建立了一套零外部依賴（`dependencies: {}`）且支援 Tree-shaking（`sideEffects: false`）的統一 TypeScript 工具套件，共劃分 11 個子路徑入口。
 
-## 解決的問題
+## 解決的問題 (v1.1.0 – v1.1.1)
 
-- **強制絕對型別安全：** 以精確嚴謹的TypeScript型別取代JavaScript常見的不確定引數與寬鬆回傳型別，杜絕執行時期錯誤並提供流暢提示。
-- **領域驅動模組化：** 依單一職責拆分為獨立領域（日期、數值、驗證、儲存、非同步、加密），支援按需匯入不打包多餘程式碼。
-- **邊界測試與高可靠度：** 透過Jest建構覆蓋複雜邊界條件的單元測試套件，大幅提升生產環境穩定性。
-
-## 技術決策
-
-- **TypeScript：** 建立嚴謹合約介面，於編譯期攔截潛在瑕疵。
-- **Babel Pipeline：** 配置轉譯管線以保障舊版瀏覽器與各式Node.js環境的向下相容性。
-- **Jest Test Runner：** 建立零摩擦快速測試循環，實踐高覆蓋率評估。
-- **NPM Package 生態發佈：** 透過NPM Registry提供隨插即用的現代化模組。
+- **11 組子路徑匯出與 28+ 新增工具函式**：
+  - `isa-util/array`：`chunk`, `unique`, `groupBy`, `shuffle`（不可變 Fisher-Yates）, `range`
+  - `isa-util/object`：`pick`, `omit`, `deepClone`（`WeakMap` 循環參照與內建物件支援）, `deepMerge`（阻斷原型鏈污染）
+  - `isa-util/api`：`retry`（指數退避）, `timeout`, `pMap`（並發限流）, `once`, 支援 `AbortSignal` 的 `sleep`, `JobQueue`, `FlushQueue`, 宣告式表驅動 `getPlatform`
+  - `isa-util/format` · `/dom` · `/storage` · `/typecheck` · `/security`：`formatBytes`, `mask`, `truncate`, `kebabCase`, `escapeHtml`, `copyToClipboard`, `scrollToTop`, `isInViewport`, `lockScroll`, `cookie`, `sessionStorage`, `idb`, `isEmpty`, `isEmail`, `isUrl`, AES-256-GCM + PBKDF2 加密組件
+- **安全性強化（CWE-338）與跨執行期相容性**：
+  - 將 `generatePassword()` 替換為密碼學安全亂數 CSPRNG（`crypto.getRandomValues`）、升級 `generateSalt()` 為 32 位元十六進位格式，補齊 `loadCDN` 競態防護、`download` 路徑淨化與 Node 18 `webcrypto` 回退機制（`v1.1.1`）。
+- **自動化測試與 AI 代理技能**：透過 `jsdom` 與 `fake-indexeddb` 驗證 **71 組測試套件共 271 項測試 100% 通過**，搭配 GitHub Actions CI 與內附 `skills/isa-util/SKILL.md` 代理技能指南。
 
 ## 連結
 

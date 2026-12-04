@@ -1,27 +1,30 @@
 ---
 title: "ABILITY: Gravity & Time"
-summary: "Superpower-Themed Minimal Productivity Tool with Immersive UX"
+summary: "Superpower-themed focus timer built on a Flutter Melos monorepo with 4 timer modes, CoreTier evolution, heatmap stats, and Quiet-Hours retention notifications"
 
 resume:
-  title: "Superpower-Themed Productivity Tool"
-  role: "Solo Developer (Frontend & Native Integration)"
-  period: "2026.04"
+  title: "Superpower Focus Timer & Core Evolution Platform"
+  role: "Solo Developer (Flutter · Melos · Domain Architecture)"
+  period: "2026.04 - Present"
   description: >
-    The first installment of the ABILITY series. A premium productivity timer 
-    that transforms boring focus sessions into a superpower-like experience 
-    through immersive UI, persistent display, and focus visualization.
+    The flagship title of the ABILITY series, engineered as a modular Flutter/Dart Melos monorepo (`momenta`).
+    Separates pure-Dart domain engines (`core`, `time`, `timestop`, `ui`) from contract-based Flutter UI mixins,
+    delivering 4 timer modes (Classic, Pomodoro, Interval, Deep Focus), 4 CoreTier evolution stages,
+    a GitHub-style Gravity Heatmap, custom tag analytics, Google Drive AppData sync, and a Quiet-Hours retention planner.
   skills:
     - Flutter
-    - Local Notifications
-    - AdMob
+    - Dart (Melos Monorepo)
+    - Provider
     - Wakelock
-    - Statistics (Local Data)
+    - Local Notifications
+    - Google Drive Sync
+    - AdMob (UMP)
 
 highlights:
-  - Developed a "Superpower Concept" UI where users control time like a gravitational force.
-  - Solved the "Screen-Off" issue by implementing a WakeupLock to keep focus status visible.
-  - Built a persistent notification system ensuring the "End of Session" is never missed.
-  - Visualized focus effort through a statistics module to provide a sense of achievement.
+  - Decoupled pure-Dart domain logic (core, time, ui, deterministic timestop engine) via a Melos multi-package workspace
+  - Implemented 4 timer modes (Classic, Pomodoro, Interval, Deep Focus), 11 presets (1–300m), BigBang completion effects, and 4 CoreTier evolution stages
+  - Built a GitHub-style Gravity Heatmap, custom tag distribution cards, 5MB-guarded Google Drive AppData sync, and local JSON backup/restore
+  - Engineered a fatigue-controlled RetentionNotificationPlanner (6 categories + Quiet Hours) alongside Wakelock and AndroidScheduleMode.alarmClock
 
 featured: true
 category: "product"
@@ -29,80 +32,50 @@ thumbnail: "/content/gravity.png"
 order: 1
 tags:
   - Flutter
+  - Melos
+  - Domain-Driven
   - AdMob
   - UX-Design
   - Productivity
-  - Immersive-UI
 ---
 
 ## Overview
 
-**ABILITY: Gravity & Time** is not just a utility; it’s a "Superpower" in your pocket.
-While existing timers are often dry and utilitarian, this project was born from a desire to make the **act of focusing** more engaging and visually rewarding.
+**ABILITY: Gravity & Time** transforms solitary focus sessions into an interactive superpower experience centered around cultivating and evolving a gravitational Temporal Core.
 
-The focus was on moving away from "just a tool" to an **"Experience-Driven Product"** that keeps the user motivated through its unique concept and persistent feedback.
+Evolving from a standalone focus timer into the modular **`momenta` Melos monorepo workspace (`v1.1.0+`)**, the product unifies pure-Dart simulation engines, four specialized focus modes, four cosmic **Core Evolution Tiers (`CoreTier`)**, rich visual analytics (**Gravity Heatmap & Tag Distribution**), cloud/local backup pipelines, and a fatigue-controlled local retention notification engine.
 
 ---
 
 ## Problem Statement
 
-As a developer and user of productivity tools, I found three major frustrations with existing timers:
-
-1. **Boring & Static UX**: Most timers are visually uninspiring, making the period of concentration feel like a chore rather than a specialized "state."
-2. **The "Black Screen" Anxiety**: Standard timers allow the screen to turn off, forcing users to manually check how much time is left—breaking their flow and focus.
-3. **Ghost Efforts**: Once a timer ends, the effort vanishes. There is no visual record of how long I endured or how my focus patterns evolved.
+1. **Passive & Fragile Focus Flow**: Standard timers suffer from screen timeouts, zero visual narrative, and frustrating interruptions whenever users check remaining time.
+2. **One-Size-Fits-All Timing Constraints**: Deep work requires switching fluidly among Classic countdowns, Pomodoro cycles, Interval sets, and open-ended Deep Focus with tag-level analytics.
+3. **Notification Reliability vs Alert Fatigue**: Completion alerts must bypass OS battery throttling while retention reminders must respect user Quiet Hours.
 
 ---
 
-## Architectural Strategy
+## Architectural Strategy & Key Upgrades
 
-### 1. Immersive "Superpower" Concept
+### 1. Melos Workspace & Pure-Dart Domain Separation
 
-Instead of a standard dial, the UI centers around a **Temporal Core**:
+- **`packages/core` & `packages/timestop`**: Isolates `AbilityEngine`, `CoreTier`, `EnergyPolicy`, `LevelPolicy`, `PowerCalculator`, and deterministic `TimeEngine`/`TimeStopManager` primitives from Flutter UI dependencies.
+- **Contract-Driven Flutter Mixins**: Coordinates `TimerScreenStateContract` across `TimerCoreLogicMixin`, `TimerLifecycleMixin`, and `TimerDragMixin`, paired with `Provider` state controllers (`ProgressController`, `SessionController`).
 
-- **Concept Over Physics**: The "Gravity" theme is a metaphor for the user's "Ability" to hold and control time.
-- **Visual Engagement**: Every interaction is designed to make the user feel like they are "deploying a field" rather than just setting a clock.
-- **Deep Grey Aesthetic**: A premium dark theme that keeps the focus on the core and reduces eye strain during long sessions.
+### 2. Four Focus Modes & Cosmic Core Evolution (`CoreTier`)
 
-### 2. Eliminating the Focus Gap (WakeupLock)
+- **Multi-Mode Timer**: Supports **Classic** (11 presets from 1m to 300m), **Pomodoro** (focus/short-break cycles), **Interval** (multi-set pacing), and **Deep Focus** (count-up), culminating in a `BigBangEffect` particle burst.
+- **4-Stage Core Evolution**: Advances from **Proto Asteroid (Lv 1–9) → Neutron Core (Lv 10–24) → Pulsar Engine (Lv 25–49) → Quasar Singularity (Lv 50+)**, governed by `GravityEnergy` mechanics and UMP-compliant AdMob rewarded recharges.
 
-To solve the frustration of screens turning off mid-session:
+### 3. Gravity Heatmap, Tag Analytics & Backup Pipelines
 
-- **Persistent Visibility**: Integrated `Wakelock` to keep the gravity field visible throughout the session.
-- **Real-time Feedback**: Users can instantly see their progress at a glance, eliminating the need to touch the phone and risk distraction.
+- **Rich Visual Analytics (`StatsScreen`)**: Displays core KPI summaries, a GitHub-style **`GravityHeatmap`**, custom focus tags (`TagSelectorBar`, `TagDistributionCard`), and recent session logs.
+- **Dual Backup System**: Combines **Google Drive AppData Sync** (enforcing a 5MB payload cap and 30s timeout) with portable local JSON backup/restore (`file_picker`, `share_plus`).
 
-### 3. Native Reliability (The Unmissable Alert)
+### 4. Fatigue-Controlled Retention Planner & Native Hardening
 
-A timer's primary job is to tell you when it's over, regardless of app state:
-
-- **Native Alarm Integration**: Used `AndroidScheduleMode.alarmClock` to ensure the "Gravity Stabilized" alert cuts through OS-level battery optimizations.
-- **Sound & Haptics**: Designed custom feedback patterns that mimic the stabilization of a high-energy field.
-
-### 4. Visualizing Effort (Statistics)
-
-To turn "sessions" into "growth," I implemented a local-first statistics module:
-
-- **Proof of Ability**: Every completed session is logged and visualized.
-- **Pattern Analysis**: Users can see their focus trends, transforming abstract effort into a concrete sense of achievement.
-
----
-
-## Technical Decisions
-
-- **Flutter & Custom Painting** Used to create a unique UI that doesn't feel like a standard mobile app.
-- **WakeupLock API** Critical for the "Always-On" focus experience.
-- **Android Native Alarm Manager** Chosen to guarantee 100% notification reliability.
-- **AdMob (Rewarded Ads)** Integrated as an "Energy Recharge" mechanic to fund development
-
----
-
-## Outcomes and Learnings
-
-- **Concept-Driven UX**: Proven that a strong metaphor (Superpower) can make a routine task (Timing) much more enjoyable.
-- **Practical Utility**: By solving the "Screen-Off" and "Lack of History" problems, the app became a daily-driver tool rather than a one-time experiment.
-- **Sustainable Solo-Dev Model**: Successfully balanced premium UX with a monetization strategy that respects the user's focus state.
-
-**ABILITY: Gravity** is a deliberate departure from "boring" productivity. It proves that by addressing small frustrations like screen timeouts and lack of statistics, we can create a tool that users actually _want_ to use.
+- **`RetentionNotificationPlanner`**: Schedules 6 typed local notification channels (`energyFull`, `streakGuard`, `habitAnchor`, `nearEvolution`, `weeklyReport`, `winback` Day 3/7/14) with automatic **Quiet Hours** deferral.
+- **Precision & Immersion**: Pairs `wakelock_plus`, `AndroidScheduleMode.alarmClock`, and custom haptic patterns via `GravityHapticService`.
 
 ---
 
@@ -110,6 +83,4 @@ To turn "sessions" into "growth," I implemented a local-first statistics module:
 
 - Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.timer](https://play.google.com/store/apps/details?id=com.yoonjongryu.timer)
 - GitHub: **Private Repository**
-- **Status**: Stable Production (v1.1.0)
-
----
+- **Status**: Stable Production (v1.1.0+)
