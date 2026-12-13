@@ -92,7 +92,8 @@ export default function PrivacyPolicyDaoxinPage() {
     <div style={styles.container}>
       <h1 style={styles.title}>Privacy Policy for DaoXin</h1>
       <p style={styles.lastUpdated}>
-        Last Updated: October 26, 2026 | Effective Date: October 26, 2026 (Previous: May 24, 2026)
+        Last Updated: December 13, 2026 | Effective Date: December 13, 2026 (Previous: October 26,
+        2026)
       </p>
 
       <p style={styles.text}>
@@ -247,16 +248,24 @@ export default function PrivacyPolicyDaoxinPage() {
         </li>
       </ul>
 
-      {/* 5. App Permissions */}
-      <h2 style={styles.heading}>5. App Permissions</h2>
+      {/* 5. App Permissions & Local Notifications */}
+      <h2 style={styles.heading}>5. App Permissions &amp; Local Notifications</h2>
       <p style={styles.text}>
         To ensure optimal functionality and immersion, <strong>DaoXin</strong> may request the
-        following permissions on your device:
+        following permissions on your device only upon your explicit action:
       </p>
       <ul style={styles.list}>
         <li style={styles.listItem}>
-          <strong>Notifications (Optional):</strong> Used to deliver timely reminders for your daily
-          cultivation tasks and to notify you of major progress milestones.
+          <strong>
+            Notifications / Local Reminders (<code>POST_NOTIFICATIONS</code> — Optional):
+          </strong>{' '}
+          Used strictly to schedule and display <strong>100% on-device local notifications</strong>{' '}
+          (such as morning/evening daily cultivation reminders and active elixir/boost expiration
+          alerts). All notification schedules are processed locally on your device—
+          <strong>DaoXin</strong> does not operate remote push servers, use Firebase Cloud
+          Messaging (FCM), or collect device push notification tokens. You can modify or revoke
+          notification permissions at any time within the App settings or your device&apos;s OS
+          settings.
         </li>
         <li style={styles.listItem}>
           <strong>Storage / File Access (Optional):</strong> Used exclusively via the system file

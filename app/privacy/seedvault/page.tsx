@@ -76,7 +76,7 @@ export default function PrivacyPolicySeedVaultPage() {
     <div style={styles.container}>
       <h1 style={styles.title}>Privacy Policy for SeedVault</h1>
       <p style={styles.meta}>
-        Last Updated: October 26, 2026 | Effective Date: October 26, 2026
+        Last Updated: December 13, 2026 | Effective Date: December 13, 2026
       </p>
 
       <p style={styles.text}>
@@ -134,33 +134,49 @@ export default function PrivacyPolicySeedVaultPage() {
         </ul>
       </section>
 
-      {/* 3. Device Permissions */}
+      {/* 3. Device Permissions & Offline Storage */}
       <section>
-        <h2 style={styles.heading}>3. Device Permissions</h2>
+        <h2 style={styles.heading}>3. Device Permissions &amp; Offline Storage</h2>
         <p style={styles.text}>
           To provide core utility features, SeedVault may request the following permissions on your
           device only upon your explicit action:
         </p>
         <ul style={styles.list}>
           <li style={styles.listItem}>
-            <strong>Camera Permission (Optional):</strong> Required solely to scan QR codes
-            containing Encrypted JSON payloads or plaintext secrets. The camera feed is processed
-            locally in volatile memory (RAM) in real time and is never recorded, saved to persistent
-            storage, or transmitted over any network.
+            <strong>Camera Permission (CAMERA — Optional):</strong> Used solely for offline QR
+            code scanning (such as Encrypted JSON payloads or plaintext secrets). No media is
+            uploaded, recorded, saved to persistent storage, or retained; the camera feed is
+            processed locally in volatile memory (RAM) in real time.
+          </li>
+          <li style={styles.listItem}>
+            <strong>
+              Biometric Permission (USE_BIOMETRIC / USE_FINGERPRINT — Optional):
+            </strong>{' '}
+            Used solely for optional local vault unlock and always falls back to your Master
+            Password.
           </li>
           <li style={styles.listItem}>
             <strong>Storage / File Access Permission (Optional):</strong> Used exclusively via your
             operating system&apos;s native file picker to export Encrypted JSON backup files or
             import existing vault backups from your local file system.
           </li>
+          <li style={styles.listItem}>
+            <strong>Offline Storage &amp; Cloud Backup Exclusion (allowBackup=false):</strong> App
+            data is excluded from cloud auto-backup and device-to-device transfer (
+            <code>allowBackup=false</code>). Because SeedVault is zero-knowledge and offline-only,
+            lost Master Passwords or backup files cannot be recovered by the developer.
+          </li>
         </ul>
       </section>
 
-      {/* 4. Cryptographic Security */}
+      {/* 4. Cryptographic Security & Biometric Authentication */}
       <section>
-        <h2 style={styles.heading}>4. Cryptographic Security Standards</h2>
+        <h2 style={styles.heading}>
+          4. Cryptographic Security &amp; Biometric Authentication
+        </h2>
         <p style={styles.text}>
-          SeedVault employs industry-standard cryptographic primitives to secure your data at rest:
+          SeedVault employs industry-standard cryptographic primitives and OS hardware enclaves to
+          secure your data at rest:
         </p>
         <ul style={styles.list}>
           <li style={styles.listItem}>
@@ -171,6 +187,14 @@ export default function PrivacyPolicySeedVaultPage() {
           <li style={styles.listItem}>
             <strong>Isolated Execution:</strong> All key derivation, encryption, and decryption
             operations execute strictly within your device&apos;s isolated memory.
+          </li>
+          <li style={styles.listItem}>
+            <strong>Biometric Authentication (Android BiometricPrompt):</strong> SeedVault offers
+            optional biometric unlock powered by Android <code>BiometricPrompt</code>. All biometric
+            verification occurs strictly on-device within the OS secure hardware enclave (Android
+            Keystore/TEE). SeedVault never accesses, collects, stores, or transmits raw biometric
+            data or templates. Hardware-protected unlock credentials remain solely on your device
+            and are immediately deleted when biometric unlock is disabled or the vault is wiped.
           </li>
         </ul>
       </section>
@@ -275,8 +299,8 @@ export default function PrivacyPolicySeedVaultPage() {
 
       <footer style={styles.footer}>
         <p style={{ margin: '4px 0' }}>
-          <strong>Addendum:</strong> This Privacy Policy is effective globally as of October 26,
-          2026 (Previous version: September 17, 2026).
+          <strong>Addendum:</strong> This Privacy Policy is effective globally as of December 13,
+          2026 (Previous version: October 26, 2026).
         </p>
         <p style={{ margin: '4px 0' }}>© 2026 RyuisLabs. All rights reserved.</p>
       </footer>
