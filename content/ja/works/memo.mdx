@@ -1,24 +1,30 @@
 ---
 title: 'MemoFlow'
-summary: 'コンポーネント駆動型、オフラインファーストPWAメモアプリケーション'
+summary: '6種テトリスブロック・IndexedDB永続化・ブロック単位LWW Google Driveスマート同期・ロールバックスナップショットを備えた揮発性PWAプランナー (v2.0.8)'
 
 resume:
-  title: 'コンポーネント駆動型 PWAメモアプリ'
-  role: '個人開発（フロントエンド）'
-  period: '2023.01'
+  title: 'ブロック型オフライン優先・揮発性 PWA プランナー (v2.0.8)'
+  role: '個人開発 (React · Electron · Capacitor · Monorepo)'
+  period: '2023.01 - 現在'
   description: >
-    Storybookを用いたコンポーネント駆動開発（CDD）により、スケーラブルなUIアーキテクチャと
-    オフラインファーストUXを検証するために設計された軽量メモ＆プランナーアプリです。
+    Storybookベースのコンポーネント駆動開発（CDD）検証から発展し、Android（Capacitor 8）・Windows（Electron 23）・Web PWAへ展開した
+    ローカルファースト揮発性プランナーです。IndexedDB（memoflow_db）永続化、6種ブロック（Memo/Todo/Note/Draft/Focus Timer/Counter）、
+    HOLDスロット・サイズ回転、TTL自動失効、30日ゴミ箱＆Undo、Google Driveブロック単位LWWスマート同期と5段階ロールバックスナップショット、
+    および再利用ライブラリ `isa-react-memo@1.0.0` を実装しています。
   skills:
+    - React 18
     - TypeScript
-    - Storybook
-    - PWA
-    - CDD
+    - IndexedDB
+    - Storybook 8
+    - PWA (Workbox)
+    - Capacitor 8 & Electron 23
+    - Tailwind CSS 4
 
 highlights:
-  - Storybookを主要な開発環境として活用したコンポーネント駆動開発（CDD）ワークフローを確立・検証。
-  - Service WorkerによるキャッシュとLocalStorageを活用した完全オフライン対応PWAを構築。
-  - 小規模なプロダクトであっても明確に分離されたUIアーキテクチャと状態モデリングが有効であることを実証。
+  - 6種テトリスブロック（Focus Timer・Counter追加）・HOLDスロット・1x1/2x1/1行回転・日次FlowLogコンボを構築 (v2.0.8)
+  - IndexedDB（memoflow_db）主ストレージ移行、v1→v2無損失自動マイグレーション、TTL自動失効、30日ゴミ箱＆Undoを導入
+  - サーバー不要のブロック単位LWW Google Driveスマート同期（Tombstone伝播・Diffプレビュー・自動5スナップショット）を実装
+  - pnpm + LernaモノレポでWeb PWA・Android・Windowsと独立パッケージ `isa-react-memo@1.0.0` を統合管理
 
 featured: true
 category: 'product'
@@ -26,49 +32,27 @@ thumbnail: '/content/memo.png'
 order: 6
 tags:
   - TypeScript
-  - Storybook
+  - React
+  - IndexedDB
   - PWA
-  - CDD
-  - LocalStorage
+  - Storybook
+  - Offline-First
+  - Electron
 ---
 
 ## 概要
 
-**Memo**は、ログインやバックエンド、ネットワーク接続を必要とせず、即座に起動して使える軽量かつ揮発性の高いメモ＆プランナーアプリです。
+**MemoFlow (`v2.0.8`)**は、素早く記録し、完了したら迷わず消せる**ローカルファースト・テトリスブロック型揮発性プランナー**です。
 
-機能の多さではなく、**「UIアーキテクチャの妥当性を検証する実験」**として構築されました：
-- コンポーネント駆動開発は小規模ツールを超えてスケールできるか？
-- Storybookは単なるカタログではなく真の開発環境として機能するか？
-- 余分な複雑性を持ち込まずにどこまで堅牢なプロダクトを作れるか？
+Web PWA・Android（**Capacitor 8**）・Windows（**Electron 23**）に対応し、v2.0.8では **6種ブロック**・**IndexedDB(`memoflow_db`)**・**ブロック単位 LWW Google Drive スマート同期**・再利用可能パッケージ **`isa-react-memo@1.0.0`** へと大幅に進化しました。
 
 ---
 
-## 課題の定義
+## v2.0.8 主な強化ポイント
 
-複数のフロントエンド開発を通じて直面した構造的課題：
-- ビジネスロジックと密結合したUIコンポーネント
-- ページ主導の開発によるコンポーネント再利用の制限
-- 空状態や長文などのUIエッジケース処理の遅れ
-- 小さなプロダクトに対する過度なアーキテクチャ設計
-
-仮説はシンプルでした：
-> 「小さなプロダクトであっても、明確に分離されたクリーンなUIアーキテクチャを持つ価値がある。」
-
----
-
-## アーキテクチャ戦略
-
-### 1. コンポーネント駆動開発 (CDD)
-
-ページを直接作るのではなく、Storybook上で各UIパーツ（入力欄、ボタン、カード）を隔離された状態で設計・実装・検証。空状態やオーバーフローなどのエッジケースをあらかじめストーリーとして定義しました。
-
-### 2. 揮発性プランナーのUX
-
-長期的な知識の蓄積ツールではなく、「素早く作成し、簡単に削除できる」短期的な思考の整理に最適化。階層構造を持たないフラットなレイアウトを採用しました。
-
-### 3. オフラインファースト PWA
-
-Service WorkerによるアセットキャッシュとLocalStorageによるデータ永続化により、電波の届かない環境でも完全なCRUD操作を保証しました。
+1. **6種テトリスブロック ＆ 揮発UX**: `Memo` / `Todo` / `Note` / `Draft` に加え `Focus Timer`（Web Audioチャイム＆通知）・`Counter` を追加。`HOLD SLOT`、密度レイアウト内での回転（`1×1`・`2×1`・`1行`）、`TTL` 自動失効、30日ゴミ箱＆`Undo`、`Ctrl/Cmd+K`・`#tag` 検索、日次 `FlowLog` コンボ、`Light`/`Dark`/`Tetris` テーマを搭載。
+2. **`IndexedDB` ＆ LWW スマート同期**: `memoflow_db` へのv1無損失移行と、個人Google Drive上でのLast-Write-Winsマージ＋Diffプレビュー＋自動5スナップショット保護を実現。
+3. **モノレポ分離**: `pnpm` Workspace + `Lerna 6` 上で `memo-flow@2.0.8` と `isa-react-memo@1.0.0` を公開・運用しています。
 
 ---
 

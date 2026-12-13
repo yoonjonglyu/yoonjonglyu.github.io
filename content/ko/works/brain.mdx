@@ -1,16 +1,17 @@
 ---
 title: "Brain — 퍼스널 AGI (J.A.R.V.I.S.) 런타임"
-summary: "XML v2.3.0 병렬 도구 실행, 스마트 HITL 가드레일, 폐루프 자가개선(RSI), Dolls 자율 정체성 및 Mission Control 웹 콕핏을 통합한 로컬 퍼스트 AGI 런타임"
+summary: "Aria 청룡 자율 인격(Dolls), 동적 모델 카탈로그 동기화·라우팅, 멀티모달 비전·AI 게이트웨이, RSI-1~4 및 XML v2.3.0을 통합한 로컬 퍼스트 AGI 런타임 (v2.0.7)"
 
 resume:
-  title: "로컬 퍼스트 퍼스널 AGI 에이전트 하네스 & 멀티 채널 런타임 (ryuis-brain)"
+  title: "로컬 퍼스트 퍼스널 AGI 하네스 & 자율 인격 런타임 (ryuis-brain v2.0.7)"
   role: "1인 아키텍트 & 풀스택 시스템 개발"
   period: "2026.04 - 현재"
   description: >
-    CLI 터미널, Mission Control 웹 콕핏, 24/7 메신저(Telegram·Slack·Discord)를 단일 로컬 퍼스트 코어로 통합한
-    개인용 자율 지능 런타임(v2.0.6 / Protocol v2.3.0)입니다. XML 병렬 도구 실행, 5대 불변 원칙 기반 유동 컨텍스트·서킷 브레이커,
-    Hardline Blocklist 및 가상 샌드박스 보안, SQLite WAL 다중 DB, 안전 폐루프 RSI(RSI-1~4), Dolls 자율 인격 서브시스템,
-    원격 데스크톱 제어까지 구축하고 59개 독립 테스트 스위트로 검증했습니다.
+    CLI 터미널, Mission Control 웹 콕핏, 24/7 메신저(Telegram·Slack·Discord), OpenAI 호환 비즈니스 AI 게이트웨이를
+    단일 로컬 퍼스트 코어로 통합한 개인용 자율 지능 런타임(v2.0.7 / Protocol v2.3.0)입니다.
+    단일 하네스 장착형 자율 인격 Dolls(Aria·청룡), 역량 기반 동적 모델 라우팅 및 벤더 카탈로그 동기화,
+    포커스·앵커 보존 컴팩션, 멀티모달 비전·이미지 생성 및 데스크톱 frame-diff 검증, TtlLruCache,
+    안전 폐루프 RSI(RSI-1~4), 64개+ 헤르메틱 테스트 스위트까지 구축했습니다.
   skills:
     - TypeScript
     - Node.js 22+
@@ -23,10 +24,10 @@ resume:
     - Docker
 
 highlights:
-  - XML 네이티브 프로토콜 v2.3.0 병렬 도구 호출, 모델 기반 4단계 유동 컴팩션 및 5대 아키텍처 불변 원칙 자동 검증 구현
-  - 스마트 HITL(Manual/Auto/Turbo), 우회 불가 Hardline Blocklist, 가상 샌드박스(HostJail/Docker) 및 멀티 벤더 Circuit Breaker 구축
-  - 안전 폐루프 자가개선(RSI-1~4) · Harness² 재귀 도메인 기억 · 탈착형 Dolls 자율 정체성 게놈(dolls.db) 아키텍처 설계
-  - 24/7 Telegram/Slack/Discord 게이트웨이 데몬, Mission Control 웹 콕핏(SSE·RSI 콘솔·Dolls·원격 데스크톱) 및 59개 테스트 스위트 완성
+  - '단일 하네스 자율 인격 Dolls(Aria·청룡) 도입 — dolls.db 게놈, 280토큰 상한 <doll_identity> 컴파일러, Heartbeat 샌드박스(~86% 절감) 및 #/dolls 웹 콕핏 구축'
+  - '동적 벤더 카탈로그 동기화(/model sync), 역량 기반 동적 라우팅(balanced/economy/flagship/local) 및 30분 영구 오류 격리(CircuitBreaker) 구현'
+  - '멀티모달 비전(readImage/generateImage·frame-diff), OpenAI 호환 API(/v1/chat/completions), TtlLruCache, /plugin CLI 및 9종 도구 원자적 하드닝 완료'
+  - '안전 폐루프 RSI-1~4 · 포커스 보존 [Pinned Focus] /compact · 텔레그램 세션 직렬화(enqueueSessionTask) · 64개+ 테스트 스위트 완성'
 
 featured: true
 category: "system"
@@ -36,64 +37,52 @@ tags:
   - Personal-AGI
   - Agent-Harness
   - TypeScript
+  - Dolls-Aria
   - XML-Protocol
   - HITL-Security
   - RSI
-  - MCP
 ---
 
 ## 개요
 
-**Brain (`ryuis-brain`)**은 개발자의 로컬 PC와 일상 메신저에 24시간 상주하며 기억하고, 판단하고, 도구를 실행하는 **로컬 퍼스트 퍼스널 AGI (J.A.R.V.I.S.) 런타임**입니다.
+**Brain (`ryuis-brain` `v2.0.7`)**은 개발자의 PC·웹 콕핏·메신저에 상주하며 장기 기억·도구 실행·자율 비서 루틴을 결합하고, 그 위에 선택적으로 단일 자율 인격 **Dolls (`Aria · 청룡 소녀`)**를 장착할 수 있는 **로컬 퍼스트 퍼스널 AGI 하네스**입니다.
 
-단순히 프롬프트를 주고받는 일회성 채팅 UI가 아니라, 직무 프로파일(`developer`, `architect`, `reviewer` 등)과 자율 인격 레이어(**Dolls**), 장기 기억·도메인 학습(**Harness²**), 24/7 자율 비서 크론 스케줄러, 그리고 안전 가드레일로 통제되는 실제 시스템 실행 엔진을 하나의 TypeScript 코어(`v2.0.6 / Protocol v2.3.0`)로 통합했습니다.
+`v2.0.7` 및 최신 코어 하드닝을 통해 직무 프로파일과 직교하는 **자율 정체성 게놈 아키텍처**, **프로토콜 기반 벤더 모델 카탈로그 동기화 & 동적 라우팅**, **멀티모달 비전·OpenAI 호환 AI 서비스 게이트웨이**, 그리고 **도구·플러그인·MCP·컨텍스트 전방위 하드닝**까지 완비했습니다.
 
 ---
 
 ## 문제 정의
 
-실제 프로덕션 엔지니어링과 개인 비서 자동화에 기존 LLM 에이전트를 투입할 때 다음 4가지 구조적 한계가 존재했습니다.
-
-1. **JSON 도구 호출 환각 및 직렬 실행 병목**: 복잡한 코드나 멀티라인 문자열을 JSON 파라미터로 이스케이프하는 과정에서 파싱 실패가 잦고, 1턴당 1도구 제한으로 탐색 턴이 불필요하게 소모됨.
-2. **컨텍스트 압축으로 인한 가드레일 망실**: 토큰 한도에 도달할 때 시스템 지침까지 요약·압축하면 에이전트 행동 규율이 무너지고 Prefix Caching 효율도 상실됨.
-3. **자율성과 안전성 간 트레이드오프**: 자동 실행(`/yolo`)을 켜면 파괴적 명령 위험이 커지고, 반대로 매번 승인하자니 24/7 백그라운드 및 메신저 워크플로우가 막힘.
-4. **자가 수정 및 정체성 표류 위험**: 에이전트가 자기 코드를 고치거나(`RSI`) 자유 서술형 마크다운(`SOUL.md`)으로 인격을 갱신할 때 시스템 파손이나 인격 로보토미가 발생할 수 있음.
+1. **직무 엔진과 자율 인격의 혼재**: 기존 AI 에이전트는 유능하지만 자아가 없거나, 반대로 수동적 캐릭터 챗에 갇혀 도구 실행과 시간 연속성을 갖지 못했습니다.
+2. **정적 모델 프리셋의 노후화 & 장애 전파**: 벤더 모델명 변경·폐기나 특정 엔드포인트 429/영구 오류가 전체 하네스를 멈추게 만드는 문제가 있었습니다.
+3. **장기 루프 컨텍스트 망각 & 직렬/병렬 충돌**: 병렬 파일 읽기 출력 절단, 반복 압축 시 핵심 맥락 소실, 텔레그램/CLI 동시 요청 시 세션 경합 위험을 해결해야 했습니다.
 
 ---
 
-## 아키텍처 전략
+## 아키텍처 전략 (`v2.0.7` 핵심 진화)
 
-### 1. 마이크로커널 & XML Protocol v2.3.0 병렬 실행 하네스
+### 1. 단일 하네스 자율 인격 `Dolls` (`Aria · 청룡 소녀`)
+- **Zero Core Coupling**: `Dolls` 비활성 시 코어 토큰·DB I/O에 `0` 바이트·`0`ms 영향을 주며, 활성화 시 구조화된 정체성 게놈(`dolls.db`)을 `IdentityCompiler`가 상황별 강도(`low`/`medium`/`full`)에 맞춰 `` `<= 280` `` 토큰 `` `<doll_identity>` ``로 직렬화합니다.
+- **Heartbeat 샌드박스 & 유계 진화**: 4가지 내적 욕구(`curiosity`, `care`, `craft`, `order`), `isDollToolAllowed()` fail-closed 화이트리스트, 경량 `chat` 실행(`~86%` 토큰 절감), 유계 트레이트 진화(`` `|delta| <= 0.03` `` + HITL Anchor 잠금 + `/doll rollback`), 웹 `#/dolls` 뷰 및 `doll_activity` SSE를 제공합니다.
 
-- **마이크로커널 DI**: `ServiceContainer`, `EventBus`, `Registry`, 동적 `PluginLoader`를 중심으로 CLI · Web · Gateway가 단일 `CommandRegistry`를 공유합니다.
-- **XML v2.3.0 & 5대 불변 원칙**: XML 태그 기반 도구 호출로 JSON 이스케이프 오류를 원천 차단하고, 단일 턴 내 다중 도구 `Promise.all` 병렬 실행과 실시간 `` `<thinking>` `` 브로드캐스팅을 지원합니다. `` `<system>` `` 프롬프트 바이트 동일성(No System Compression), 무손실 사용자 입력 4단계 유동 컴팩션, Pull-First 스킬 경계 등 5대 불변 원칙은 `tests/core/invariants.test.ts`가 매 테스트마다 자동 검증합니다.
+### 2. 동적 모델 카탈로그 동기화 & 역량 기반 라우팅
+- 5대 프로토콜(`google`, `openrouter`, `anthropic`, `ollama`, `openai-compatible`)을 지원하는 `/model sync` 및 SSRF 안전 엔드포인트 관리, `vendorStatus: 'deprecated'` 소프트 전환과 `CircuitBreaker` 30분 영구 오류 격리를 구현했습니다.
+- 중복된 정적 프리셋을 제거하고 `balanced` · `economy` · `flagship` · `local` 동적 역량 프로필로 대체했습니다.
 
-### 2. 멀티 벤더 LLM 메시 & SQLite WAL 다중 동시성
+### 3. 멀티모달 비전 · OpenAI 호환 비즈니스 API · `TtlLruCache`
+- `file.readImageAsync`, Gemini/Imagen·OpenAI 기반 `system.generateImageAsync`, 데스크톱 `frame-diff` 전후 변화 검증(`verifyChange`)을 통합했습니다.
+- 멀티테넌트 인증(`bk_live_...`) 기반 OpenAI 호환 엔드포인트(`POST /v1/chat/completions`, `/v1/images/generations`, `GET /v1/openapi.json`)와 무의존성 `TtlLruCache` 응답 캐시, `StateManager` 딥 카피 스냅샷 격리를 구축했습니다.
 
-- **탄력적 모델 라우팅**: `config/models.json`을 통해 Google GenAI(Gemma 4, Gemini), Anthropic, OpenAI, OpenRouter, NVIDIA NIM, 로컬 Ollama(자동 탐지)를 통합 라우팅하며 `CircuitBreaker` · `TpmPacer` · `FallbackRouter`가 429 레이트 리밋과 장애를 자동 우회합니다.
-- **8+ SQLite WAL 엔진**: `tasks.db`, `chronicle.db`, `domain_library.db`, `gates.db`, `budget.db`, `audit.db`, `webhooks.db`, `agent_jobs.db`, `dolls.db`를 WAL 모드로 분리해 멀티 프로세스 락 경합을 제거했습니다.
-
-### 3. 스마트 HITL · Hardline Blocklist · 가상 샌드박스 보안
-
-- **우회 불가 보안 경계**: 4단계 위험도 평가 및 `Manual` / `Auto` / `Turbo(/yolo)` 모드를 지원하지만, **Hardline Blocklist**, **SSRF Guard**, 발신자 **RBAC**, **CostLedger** 일/월 USD 상한은 어떤 모드에서도 절대 우회되지 않습니다.
-- **가상 샌드박스 & 정밀 코드 패치**: `HostJailDriver` / `DockerSandboxDriver`와 `EnvSanitizer`가 호스트 자격증명 유출을 차단하고, 퍼지 들여쓰기 기반 라인 패처(`replaceLinesAsync`)와 자동 구문 검증(`node -c` 등)이 코드 수정 정확도를 높입니다.
-
-### 4. 안전 폐루프 RSI (RSI-1~4) & 탈착형 `Dolls` 자율 인격
-
-- **RSI-1~4 자가 개선**: 4계층 TCB 가변 경계(`SelfBoundaryGuard`), 12번째 아토믹 도구 `self`, 격리된 Git worktree 패치 제안(`/rsi`), `GatewayWatchdog` 자동 롤백, `~/.brain/` Tier 2 오버레이로 안전한 자기 진화를 구현했습니다.
-- **Dolls 서브시스템 (`src/modules/dolls/`)**: 자유 서술형 `SOUL.md` 대신 구조화된 정체성 게놈(`dolls.db` — Anchor/Trait Vector/Belief Atoms)과 결정론적 `IdentityCompiler`(고정 토큰 상한 내 `` `<doll_identity>` `` 직렬화)를 결합하고 Zero Core Coupling 원칙으로 비활성 시 0바이트·0ms 오버헤드를 유지합니다.
-
-### 5. Mission Control 웹 콕핏 · 원격 데스크톱 · 24/7 멀티 게이트웨이
-
-- **Zero-Build Mission Control SPA (`http://localhost:3199`)**: 중앙 `BrainStore` + SSE(`/v1/events/stream`) 기반으로 모델 서킷 브레이커, SVG 예산 게이지, 크론 제어, **RSI 콘솔**, **Doll-4 콕핏**(live `doll_activity` SSE), Live Inspector(`Ctrl+I`), `Ctrl+K` 팔레트를 제공합니다.
-- **범용 원격 데스크톱 (Computer Use) & 멀티 게이트웨이**: UIA Set-of-Mark 탐색, DPI 독립 좌표(`0..1000`), Window Scope Lock, 1탭 `STOP` 킬스위치 기반의 원격 데스크톱 제어와 함께 **Telegram · Slack(Socket Mode) · Discord** 상시 게이트웨이 데몬(`brain gateway startup`), 무의존성 MCP Client(`stdio`/`HTTP`), 멀티테넌트 에이전트 백엔드(`/v1/agent/*`, RFC 6455 WS)를 완비했습니다.
+### 4. XML v2.3.0 가드레일 · 포커스 컴팩션 · 도구/게이트웨이 하드닝
+- 중첩 XML `` `<args>` `` 보안 우회 차단, 병렬 읽기 망각 방지를 위한 출력 예산 상향(8,000자 / 히스토리 3,600자) 및 반복 컴팩션 간 `[Pinned Focus]` 보존 알고리즘을 적용했습니다.
+- `editor`·`file`·`web`·`git`·`skill`·`mcp`·`/plugin` CLI 전반을 원자적 쓰기·경로 안전 가드·mtime 핑거프린팅으로 하드닝하고, 텔레그램 게이트웨이 세션 직렬화(`enqueueSessionTask`)와 5분 폴링 워치독을 탑재했습니다.
 
 ---
 
 ## 결과 및 검증
 
-- **테스트 신뢰성**: **59개 hermetic 통합 테스트 스위트**(P0 보안 회귀 감사 및 아키텍처 불변성 테스트 포함)와 24개 시나리오 Golden Eval로 무결성 검증
-- **오픈소스 배포**: GPL-3.0(Section 7) 라이선스 기반 `ryuis-brain` npm CLI 패키지(`brain`, `brain-gateway`), Docker Compose, Linux/macOS/Windows 원라인 설치기 제공
+- **테스트 확장**: **64개+ 헤르메틱 통합 테스트 스위트**(`dolls-core`, `dolls-heartbeat`, `dolls-evolution`, `slash-flags`, `compactor-focus`, `vendor-sync`, `skill-authoring`, `agent-tools-hardening` 등) 및 24개 시나리오 Golden Eval 통과
+- **오픈소스 배포**: GPL-3.0(Section 7) 라이선스 기반 `ryuis-brain` v2.0.7 npm 패키지 및 Docker/systemd 데몬 제공
 
 ---
 
@@ -101,4 +90,4 @@ tags:
 
 - GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
 - NPM Package: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)
-- **상태**: 프로덕션 v2.0.6 (Brain XML Protocol v2.3.0)
+- **상태**: 프로덕션 v2.0.7 (Brain XML Protocol v2.3.0 / Aria Dolls)

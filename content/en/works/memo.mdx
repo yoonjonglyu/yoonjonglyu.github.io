@@ -1,24 +1,31 @@
 ---
 title: 'MemoFlow'
-summary: 'Component-Driven, Offline-First PWA Memo Application'
+summary: 'A local-first Tetris-block volatile planner PWA featuring 6 block types, IndexedDB persistence, block-level LWW Google Drive sync, and rollback snapshots (v2.0.8)'
 
 resume:
-  title: 'Component-Driven PWA Memo App'
-  role: 'Solo Developer (Frontend)'
-  period: '2023.01'
+  title: 'Block-Based Offline-First Volatile PWA Planner (v2.0.8)'
+  role: 'Solo Developer (React · Electron · Capacitor · Monorepo)'
+  period: '2023.01 - Present'
   description: >
-    A lightweight memo and planner application designed to validate scalable UI architecture
-    and offline-first UX using Component-Driven Development with Storybook.
+    Evolved from a Component-Driven Development (Storybook) experiment into a cross-platform local-first volatile planner
+    across Android (Capacitor 8), Windows (Electron 23), and Web PWA. Features IndexedDB (`memoflow_db`) primary storage,
+    6 Tetris-inspired block types (Memo, Todo, Note, Draft, Focus Timer, Counter), HOLD slot & layout rotation,
+    auto-expire TTL, 30-day Trash with Undo, block-level LWW Google Drive Smart Sync with Diff preview & 5 rollback snapshots,
+    and a standalone React library (`isa-react-memo@1.0.0`).
   skills:
+    - React 18
     - TypeScript
-    - Storybook
-    - PWA
-    - CDD
+    - IndexedDB
+    - Storybook 8
+    - PWA (Workbox)
+    - Capacitor 8 & Electron 23
+    - Tailwind CSS 4
 
 highlights:
-  - Designed and validated a Component-Driven Development workflow using Storybook as a primary development environment.
-  - Built a fully offline-capable PWA with Service Worker–based caching and local-first data persistence.
-  - Proven that even small-scale products benefit from clearly separated UI architecture and state modeling.
+  - Built 6 Tetris block types (Memo, Todo, Note, Draft, Focus Timer, Counter), HOLD slot, rotation (1x1/2x1/Compact), and daily FlowLog clear combos (v2.0.8)
+  - Migrated primary persistence to IndexedDB (`memoflow_db`) with lossless v1-to-v2 migration, auto-expire TTL, 30-day Trash, and Undo toast
+  - Engineered serverless block-level Last-Write-Wins (LWW) Google Drive Smart Sync with tombstone propagation, Diff preview, and 5 local rollback snapshots
+  - Unified Web PWA, Android (Capacitor 8), Windows (Electron 23), and extracted React library `isa-react-memo@1.0.0` in a pnpm + Lerna monorepo
 
 featured: true
 category: 'product'
@@ -26,160 +33,36 @@ thumbnail: '/content/memo.png'
 order: 6
 tags:
   - TypeScript
-  - Storybook
+  - React
+  - IndexedDB
   - PWA
-  - CDD
-  - LocalStorage
+  - Storybook
+  - Offline-First
+  - Electron
 ---
 
 ## Overview
 
-**Memo** is a lightweight, volatile memo and planner application designed to work instantly
-without login, backend services, or network dependency.
+**MemoFlow (`v2.0.8`)** is a **local-first volatile planner** engineered for rapid capture, execution, and guilt-free clearing without backend lock-in.
 
-This project was not primarily about feature richness.
-Instead, it was built as a **practical experiment to validate UI architecture**:
-
-- Can Component-Driven Development scale beyond toy examples?
-- Can Storybook function as a true development environment rather than just a showcase?
-- How far can a small product go without introducing unnecessary architectural complexity?
-
-Memo serves as a deliberately small but structurally rigorous product to answer these questions.
+Starting as a strict Storybook-driven UI architecture experiment, `v2.0.8` matures into a complete cross-platform system spanning Web PWA, Android (**Capacitor 8**), Windows Desktop (**Electron 23**), and a standalone reusable React package (`isa-react-memo@1.0.0`).
 
 ---
 
-## Problem Statement
+## Key Upgrades (`v2.0.6` → `v2.0.8`)
 
-Through multiple frontend projects, I repeatedly encountered the same structural issues:
+### 1. Six Tetris Block Types & Volatile Flow UX
+- **6 Block Types**: `Memo`, `Todo` (with `Clear Block` at 100% completion), `Note` (structured headings), `Draft` (long-form + character counter), **`Focus Timer`** (5m/10m/25m presets + Web Audio arcade chime & notifications), and **`Counter`** (tally/habit tracker with target).
+- **HOLD Slot & Dense Grid Rotation**: Pin active items in the top `HOLD SLOT` and rotate blocks between `Normal (1×1)`, `Wide (2×1)`, and `1-Line Compact` within `grid-flow-dense`.
+- **TTL Auto-Expire, Undo & 30-Day Trash**: Supports block expiration (`Today`, `24h`, `7d`, `∞`), instant `Undo` recovery toasts, `Ctrl/Cmd + K` search, automatic `#tag` filters, `FlowLog` daily combo ranks (`READY` → `T-SPIN MASTER`), and `Light` / `Dark` / `Tetris` presets.
 
-- UI components tightly coupled with business logic
-- Page-driven development limiting component reusability
-- UI edge cases (empty states, long content) handled too late
-- Over-engineering small products with heavyweight architecture
+### 2. `IndexedDB` Storage & Block-Level LWW Smart Sync
+- **`IndexedDB` (`memoflow_db`) Repository**: Migrated primary persistence from plain `localStorage` to `IndexedDB` with automatic lossless v1-to-v2 schema migration and `localStorage`/Filesystem fallbacks.
+- **Block-Level Google Drive Sync (LWW)**: Synchronizes blocks and `FlowLog` using personal Google Drive (`MemoFlow/backup.json`) with Last-Write-Wins resolution, tombstone propagation, a pre-sync **Diff preview**, and up to **5 automatic local rollback snapshots**.
+- **Flexible Export/Import**: Exports to `JSON` (v2 schema), `Markdown`, and `HTML`, supporting backward-compatible v1 and v2 JSON restore.
 
-The hypothesis behind Memo was simple:
-
-> “Even small products deserve a clean, well-separated UI architecture.”
-
-This project exists to test that hypothesis under real usage conditions.
-
----
-
-## Architectural Strategy
-
-### 1. Component-Driven Development (CDD)
-
-The entire development process was designed around **Storybook-first development**.
-
-Instead of building pages first:
-- UI components were designed, implemented, and validated in isolation
-- Memo items, input fields, buttons, and layouts were treated as independent units
-- Edge cases such as empty states, long text, and overflow scenarios were predefined as stories
-
-This approach resulted in:
-- UI validation independent of application state
-- Reduced complexity when composing pages
-- Faster iteration cycles with predictable visual outcomes
-
-Storybook functioned not as documentation after the fact,
-but as the **primary UI development environment**.
-
----
-
-### 2. Type-Safe UI and Data Modeling
-
-Although Memo is a small application, its data model was designed with extensibility in mind.
-
-- Unified memo item interfaces
-- Explicit typing for component props and state
-- Compile-time detection of UI-state mismatches
-
-TypeScript allowed architectural decisions to surface early,
-preventing silent UI regressions as features evolved.
-
----
-
-### 3. Volatile Planner Concept
-
-Memo intentionally avoids becoming a long-term knowledge repository.
-
-Instead, it focuses on:
-- Quick creation
-- Easy deletion
-- Minimal structural overhead
-
-There are no deep hierarchies, folders, or complex relationships.
-The UX is optimized for **short-term thinking and immediate disposal**.
-
-This constraint directly influenced UI decisions:
-- Flat structures over nested layouts
-- Immediate actions over configuration-heavy flows
-- Fewer abstractions, but clearer intent
-
----
-
-### 4. Offline-First PWA Architecture
-
-Memo was designed to work identically regardless of network availability.
-
-- Service Worker–based caching
-- Local-first data persistence using LocalStorage
-- Full CRUD functionality without connectivity
-
-Rather than treating offline support as an enhancement,
-it was considered a **baseline architectural requirement**.
-
-The `Download` action does not export files.
-Instead, it guides users toward:
-- PWA installation
-- Mobile app distribution entry points
-
-This reinforces the “app-like” experience without server dependency.
-
----
-
-## Technical Decisions
-
-- **TypeScript**  
-  Ensures predictable UI-state boundaries and scalable component contracts.
-
-- **Storybook**  
-  Enables isolated UI validation, documentation, and design verification
-  without coupling to application logic.
-
-- **PWA**  
-  Provides native-like UX while maintaining a web-first architecture.
-
-- **TypeScript**  
-  Used to explicitly define memo data models and state boundaries,  
-  ensuring long-term maintainability as features scale.
-
-- **Tailwind CSS**  
-  Selected to minimize runtime CSS overhead  
-  and to enable rapid UI iteration with a utility-first approach.
-
-
-- **Capacitor**  
-  Preferred over React Native Expo due to architectural simplicity  
-  and its alignment with a web-first application philosophy.
-
-- **LocalStorage**  
-  Chosen for immediacy and simplicity in a serverless context.
-
-Each choice favors **clarity and intent** over abstraction density.
-
----
-
-## Outcomes and Learnings
-
-- Successfully validated CDD as a viable approach for real products
-- Established a reusable pattern for UI-first architecture
-- Demonstrated that architectural discipline does not require large-scale applications
-- Provided a foundation for future UI systems and design system work
-
-Memo is not a feature-heavy application.
-It is a **deliberate architectural experiment**,
-proving that thoughtful UI structure scales down as effectively as it scales up.
+### 3. Monorepo & `isa-react-memo@1.0.0`
+- Organizes `memo-flow@2.0.8` and the extracted standalone package **`isa-react-memo@1.0.0`** via `pnpm` Workspace + `Lerna 6`.
 
 ---
 
@@ -188,3 +71,4 @@ proving that thoughtful UI structure scales down as effectively as it scales up.
 - Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.memo](https://play.google.com/store/apps/details?id=com.yoonjongryu.memo)
 - Web: [https://yoonjonglyu.github.io/memo/](https://yoonjonglyu.github.io/memo/)
 - GitHub: [https://github.com/yoonjonglyu/memo](https://github.com/yoonjonglyu/memo)
+- **Status**: Production v2.0.8 (`isa-react-memo` v1.0.0)

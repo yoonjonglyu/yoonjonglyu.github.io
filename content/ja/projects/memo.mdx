@@ -1,60 +1,46 @@
 ---
 title: 'MemoFlow'
-description: '軽量な個人のメモ取りのために設計されたオフラインファーストの揮発性プランナーPWA'
-period: '2023.01 – 2025.01 (v2 リニューアル)'
+description: 'IndexedDB永続化・ブロック単位LWW Google Drive同期・6種テトリスブロック・isa-react-memoを備えたv2.0.8プランナー'
+period: '2023.01 – 現在 (v2.0.8)'
 stack:
   - TypeScript
-  - React
-  - Tailwind CSS
-  - PWA
-  - Capacitor
-role: 'フロントエンド開発者'
+  - React 18
+  - IndexedDB
+  - Recoil
+  - Tailwind CSS 4
+  - PWA (Workbox)
+  - Capacitor 8 & Electron 23
+role: '個人開発'
 repository: 'https://github.com/yoonjonglyu/memo'
 homepage: 'https://yoonjonglyu.github.io/memo/'
 tags:
   - Productivity
   - Offline-First
+  - IndexedDB
+  - LWW-Sync
   - PWA
-  - Personal-Tool
+  - Monorepo
 order: 3
 ---
 
-# 📝 MemoFlow
+# 📝 MemoFlow (`v2.0.8`)
 
-**オフラインファーストの揮発性プランナー**
+**IndexedDB ローカルファースト ＆ ブロック単位 LWW スマート同期を備えた揮発性プランナー**
 
-MemoFlowは、**「メモとは素早く書き、躊躇なく消すためのものである」**という前提に基づいて設計された個人向け生産性ツールです。
-
-メモを長期的な資産として位置づけるのではなく、**「今この瞬間の思考を整理するための短期的な補助ツール」**と定義しています。
-
-- Notionほど重くなく、
-- Obsidianほど構造が深くなく、
-- 付箋のように即座に手軽に使えるツールを目指しました。
+`MemoFlow` は **v2.0.8** において、**`IndexedDB`（`memoflow_db`）リポジトリとv1無損失自動移行**、**Google Drive ブロック単位 Last-Write-Wins（LWW）スマート同期＋5段階ロールバックスナップショット**、**6種テトリスブロック**、そして独立 React パッケージ **`isa-react-memo@1.0.0`** を統合したマルチプラットフォーム・モノレポへと進化しました（Web PWA・Android Capacitor 8・Windows Electron 23）。
 
 ---
 
-## プロジェクトの背景 — 「軽さ」の探求
+## v2.0.8 アーキテクチャ要点
 
-Notionを使用する中で感じた2つの根本的な不満から始まりました：
-
-1. **データ所有権**: 短期的な思考の断片であっても常に外部サーバーに依存してしまう問題。
-2. **構造的オーバーヘッド**: 付箋レベルの些細なメモであってもページ、リンク、階層の決定を迫られ、「書く行為」よりも「どう整理するか」の認知コストが上回ってしまう問題。
-
-必要なのは網羅的なナレッジベースではなく、ブラウザやスマホから即座にアクセスでき、使い捨てを前提とした**「最小のメモツール」**でした。
-
----
-
-## 解決した課題
-
-- **機能過多による執筆疲労の軽減**: Memo / Todo / Note / Draft の4分類により、書き始める前の迷いを排除。
-- **学習コストゼロのUX**: フローティングボタンから即座に入力開始。説明不要の直感操作を実現。
-- **ネットワーク依存の排除**: LocalStorageとService Workerキャッシュにより、オフラインでもオンラインと完全に同一の使い勝手を保証。
-- **マルチプラットフォーム展開**: 単一のWebコードベースからCapacitorを用いてAndroidアプリとしても配信。
+1. **`IndexedDB` (`memoflow_db`) & リポジトリ抽象化**: `LocalStorage`・`Memory` フォールバック付きで大容量・高速永続化を実現。
+2. **ブロック単位 LWW 同期 ＆ Diff プレビュー**: 個人 Google Drive（`MemoFlow/backup.json`）を使いサーバーレスで端末間マージ（Tombstone 伝播＋自動5スナップショット保護）。
+3. **6種ブロック・HOLD・TTL・日次コンボ**: `Focus Timer`・`Counter` を追加し、`HOLD SLOT`・`1×1`/`2×1`/`1行`回転・`TTL`失効・30日ゴミ箱・`Ctrl/Cmd+K`検索・`FlowLog`ランクを備えています。
 
 ---
 
 ## リンク
 
-- Web: [https://yoonjonglyu.github.io/memo/](https://yoonjonglyu.github.io/memo/)
-- Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.memo](https://play.google.com/store/apps/details?id=com.yoonjongryu.memo)
-- GitHub: [https://github.com/yoonjonglyu/memo](https://github.com/yoonjonglyu/memo)
+- **Web App**: [https://yoonjonglyu.github.io/memo/](https://yoonjonglyu.github.io/memo/)
+- **Google Play Store**: [https://play.google.com/store/apps/details?id=com.yoonjongryu.memo](https://play.google.com/store/apps/details?id=com.yoonjongryu.memo)
+- **GitHub**: [https://github.com/yoonjonglyu/memo](https://github.com/yoonjonglyu/memo)

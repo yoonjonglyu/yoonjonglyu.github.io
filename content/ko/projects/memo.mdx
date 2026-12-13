@@ -1,88 +1,52 @@
 ---
 title: 'MemoFlow'
-description: '가벼운 개인 메모와 단기 일정 관리를 위해 설계된 오프라인 우선(Offline-First) 휘발성 플래너 PWA'
-period: '2023.01 – 2025.01 (v2 Renewal)'
+description: 'IndexedDB 로컬 저장소, 블록 단위 LWW Google Drive 동기화, 6종 테트리스 블록 및 isa-react-memo 라이브러리를 갖춘 v2.0.8 플래너'
+period: '2023.01 – 현재 (v2.0.8)'
 stack:
   - TypeScript
-  - React
-  - Tailwind CSS
-  - PWA
-  - Capacitor
+  - React 18
+  - IndexedDB
+  - Recoil
+  - Tailwind CSS 4
+  - PWA (Workbox)
+  - Capacitor 8 & Electron 23
 role: '1인 개발'
 repository: 'https://github.com/yoonjonglyu/memo'
 homepage: 'https://yoonjonglyu.github.io/memo/'
 tags:
   - Productivity
   - Offline-First
+  - IndexedDB
+  - LWW-Sync
   - PWA
-  - Personal-Tool
+  - Monorepo
 order: 3
 ---
 
-# 📝 MemoFlow
+# 📝 MemoFlow (`v2.0.8`)
 
-**오프라인 퍼스트 기반 휘발성 플래너**
+**IndexedDB 로컬 퍼스트 & 블록 단위 LWW 스마트 동기화를 결합한 테트리스형 휘발성 플래너**
 
-MemoFlow는 **“메모란 빠르게 기록하고 주저 없이 지우기 위한 것이다”**라는 직관적인 전제 아래 설계된 개인 생산성 도구입니다.
-
-기록을 영구히 보관해야 할 자산으로 다루기보다, **“지금 이 순간의 생각을 정돈하기 위한 단기적인 보조 도구”**로 정의했습니다.
-
-- 노션처럼 무겁지 않고,
-- 옵시디안처럼 구조가 깊지 않으며,
-- 포스트잇처럼 부담 없이 즉시 떼어 쓸 수 있는 도구를 지향합니다.
+MemoFlow는 **“메모란 빠르게 기록하고, 완수하며, 주저 없이 비우는 것이다”**라는 철학에서 출발해, `v2.0.8`에 이르러 **Repository 추상화(`IndexedDB` + v1→v2 무손실 마이그레이션)**, **블록 단위 Last-Write-Wins(LWW) Google Drive 스마트 동기화**, **6종 테트리스 블록**, 그리고 독립 React 라이브러리 **`isa-react-memo@1.0.0`**을 갖춘 모노레포 프로젝트로 진화했습니다.
 
 ---
 
-## 프로젝트 배경 — “가벼움”에 대한 갈증
+## 주요 아키텍처 및 `v2.0.8` 업그레이드
 
-노션(Notion)을 사용하며 느꼈던 두 가지 본질적인 불편함에서 시작되었습니다:
+### 1. Local-First `IndexedDB` Repository & 무손실 마이그레이션
+- `BlockRepository` 추상화 아래 `IndexedDB`(`memoflow_db`), `LocalStorage`, `Memory` 어댑터를 분리했습니다.
+- 기존 `v1` 배열 형식 데이터를 자동으로 `v2` 스키마(`BlockRegistry`)로 무손실 마이그레이션합니다.
 
-### 1. 데이터 주권에 대한 의문
-아무리 사소한 생각의 파편이라도 항상 외부 서버에 저장되는 구조에 대한 거부감. 지극히 개인적인 메모조차 제3자의 인프라에 의존해야 하는 구조가 불필요하게 느껴졌습니다.
+### 2. 블록 단위 LWW 스마트 동기화 & 로컬 롤백 스냅샷
+- **Serverless Google Drive Sync (LWW)**: `MemoFlow/backup.json`을 대상으로 블록 단위 Last-Write-Wins 병합, Tombstone 삭제 전파, 동기화 전 **Diff 프리뷰**를 제공합니다.
+- **Snapshot Service**: 스마트 동기화 · 강제 다운로드 · JSON 가져오기 실행 직전에 최대 **5개의 자동 로컬 스냅샷**을 저장하여 오프라인에서도 언제든 이전 상태로 롤백할 수 있습니다.
 
-### 2. 과도한 구조적 오버헤드
-포스트잇 한 장 수준의 메모조차 페이지 생성, 링크 연결, 계층 구조 설정을 요구하는 UX의 피로감. “어떻게 분류할 것인가”에 드는 인지 비용이 기록하는 행위 자체를 압도했습니다.
+### 3. 6종 테트리스 블록 · HOLD · TTL · 일일 콤보
+- `Memo`, `Todo`, `Note`, `Draft`에 더해 **`Focus Timer`**(5/10/25분 프리셋 + Web Audio 차임 + 알림)와 **`Counter`** 블록을 신설했습니다.
+- **`HOLD SLOT`**, `Normal(1×1)`/`Wide(2×1)`/`1-Line Compact` 회전(`grid-flow-dense`), **`TTL` 자동 만료**, **`Undo` 토스트 & 30일 휴지통**, `Ctrl/Cmd+K` 및 `#tag` 필터, `FlowLog` 일일 콤보·테트리스 랭크(`READY` → `T-SPIN MASTER`), `Light` / `Dark` / `Tetris` 테마를 지원합니다.
 
-필요했던 것은 거창한 지식 관리 시스템이 아니라, 브라우저나 스마트폰에서 즉시 열어 바로 쓰고 버릴 수 있는 **“가장 작은 메모 도구”**였습니다.
-
----
-
-## 해결한 문제
-
-### 기능 과부하로 인한 작성 피로도 해소
-→ **Memo / Todo / Note / Draft의 명확한 의도 분리**  
-단일 메모 형태 대신 목적별로 유형을 분리하여, 글을 쓰기 전에 구조를 고민할 필요 없이 즉각 작성을 시작할 수 있도록 유도했습니다.
-
-### 학습 비용 제로 UX
-→ **플로팅 액션 버튼 + 즉각적인 작성 인터랙션**  
-설명서를 읽지 않아도 첫 실행 직후 바로 타이핑할 수 있는 직관적인 조작감을 완성했습니다.
-
-### 네트워크 의존성 원천 차단
-→ **LocalStorage + Service Worker 캐싱**  
-네트워크 연결 유무와 상관없이 동일하게 동작하며, 오프라인과 온라인 상태의 사용자 경험 차이를 완전히 없앴습니다.
-
-### 단일 코드베이스 기반 멀티플랫폼 확장
-→ **웹 표준 아키텍처 + Capacitor**  
-웹 기반 단일 코드베이스를 유지하면서 Capacitor를 활용해 Android 네이티브 앱으로 원활하게 패키징 및 배포했습니다.
-
----
-
-## 기술적 선택 근거
-
-- **TypeScript**: 메모 데이터 모델과 상태 경계를 명확히 규정하여 장기적 유지보수성 확보
-- **Storybook**: 비즈니스 로직과 결합되지 않은 상태에서 UI를 독립적으로 검증하고 문서화
-- **React**: 컴포넌트 조합을 통해 메모 유형별 UI를 예측 가능하게 구성
-- **Tailwind CSS**: 런타임 스타일 오버헤드를 배제하고 유틸리티 우선 방식으로 빠른 UI 이터레이션 달성
-- **PWA**: 웹 표준 기술을 통해 별도 설치 없이도 네이티브 앱에 준하는 접근성과 오프라인 구동력 제공
-- **Capacitor**: 가벼운 하이브리드 브릿지로 웹 코드를 Android 스토어 생태계로 직결
-- **LocalStorage**: 서버리스 환경에서 지연 없는 즉각적 반응성 확보
-
----
-
-## 결과 및 의의
-
-MemoFlow는 **“모든 것을 영구히 보존해야 한다”는 강박에서 벗어나고자 한 시도**입니다.  
-지금 당장 필요한 것만 남기고 나머지는 자연스럽게 비워내는 도구로서 자리 잡았습니다.
+### 4. 멀티 플랫폼 & `isa-react-memo@1.0.0` 패키지 분리
+- `pnpm` Workspace + `Lerna 6` 모노레포에서 Web(Webpack 5 + Workbox PWA), Android(Capacitor 8), Windows(Electron 23 / Forge 6) 앱(`memo-flow@2.0.8`)과 함께 6종 블록·LWW 유틸을 외부에서 재사용할 수 있는 **`isa-react-memo@1.0.0`** 패키지를 분리·구축했습니다.
 
 ---
 

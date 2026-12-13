@@ -1,61 +1,46 @@
 ---
 title: 'MemoFlow'
-description: '專為輕量個人即時記事設計的離線優先、即寫即逝型排程 PWA'
-period: '2023.01 – 2025.01 (v2 改版)'
+description: '整合 IndexedDB 儲存、區塊級 LWW Google Drive 同步、6 種俄羅斯方塊筆記與 isa-react-memo 套件的 v2.0.8 規劃工具'
+period: '2023.01 – 至今 (v2.0.8)'
 stack:
   - TypeScript
-  - React
-  - Tailwind CSS
-  - PWA
-  - Capacitor
-role: '前端工程師'
+  - React 18
+  - IndexedDB
+  - Recoil
+  - Tailwind CSS 4
+  - PWA (Workbox)
+  - Capacitor 8 & Electron 23
+role: '獨立開發'
 repository: 'https://github.com/yoonjonglyu/memo'
 homepage: 'https://yoonjonglyu.github.io/memo/'
 tags:
   - Productivity
   - Offline-First
+  - IndexedDB
+  - LWW-Sync
   - PWA
-  - Personal-Tool
+  - Monorepo
 order: 3
 ---
 
-# 📝 MemoFlow
+# 📝 MemoFlow (`v2.0.8`)
 
-**離線優先、即寫即逝型排程工具**
+**結合 IndexedDB 本地優先與區塊級 LWW 智慧同步的俄羅斯方塊筆記規劃工具**
 
-MemoFlow 是一款基於直覺假設打造的個人效率工具：  
-**「筆記本該是隨手快速寫下、無需猶豫隨時能刪除的輔助。」**
-
-不將筆記定位為需永久典藏的龐大資產，而是定義為**「整理當下心智思緒的暫存工具」**。
-
-- 不像 Notion 那般沉重，
-- 不像 Obsidian 那般層層巢狀結構，
-- 追求如便利貼般隨手撕取的極致輕巧。
+在 `v2.0.8` 版本中，**MemoFlow** 演進為支援 Web PWA、Android（Capacitor 8）與 Windows（Electron 23）的完整 Monorepo，提供 `IndexedDB`（`memoflow_db`）與 v1 無損遷移、Google Drive 區塊級 **Last-Write-Wins（LWW）** 智慧同步、**5 份本地回滾快照**、6 種方塊（含 `Focus Timer` 與 `Counter`），以及獨立 React 元件套件 **`isa-react-memo@1.0.0`**。
 
 ---
 
-## 專案緣起 — 對「輕盈感」的追求
+## v2.0.8 架構重點
 
-源於在 Notion 中記錄瑣碎事項時的兩大痛點：
-
-1. **數據所有權**：即使是短暫的私密想法也被迫仰賴外部伺服器。
-2. **結構化負擔**：即便是一兩行即時備忘，也得決定頁面、連結、層級分類，使「思考如何紀錄」的認知成本超越了紀錄行為本身。
-
-我所需要的不是龐大的知識管理庫，而是可在任何瀏覽器或裝置瞬間開啟、專為即用即拋設計的**「最小化記事工具」**。
-
----
-
-## 解決的痛點
-
-- **降低過度功能導致的書寫疲勞**：透過 Memo / Todo / Note / Draft 四大分類，免去寫作前的格式猶豫。
-- **零學習門檻 UX**：懸浮按鈕直接進入輸入，直覺肌肉記憶導向。
-- **徹底擺脫網路依賴**：藉由 LocalStorage 與 Service Worker 快取，離線與在線體驗完全一致。
-- **跨平台多端適配**：以單一 Web 程式碼為基底，透過 Capacitor 無縫發佈為 Android 原生應用。
+1. **`IndexedDB` 儲存抽象層**：支援自動 v1→v2 無損結構遷移與離線回退。
+2. **區塊級 LWW 智慧同步與差異預覽**：透過個人 Google Drive（`MemoFlow/backup.json`）進行無伺服器跨裝置合併，並在寫入前預覽差異與保存回滾快照。
+3. **6 種方塊與極速排程體驗**：支援 `HOLD` 暫存、版面旋轉（`1×1`/`2×1`/單行）、`TTL` 到期、`Undo` 與 30 天回收桶、`Ctrl/Cmd+K` 搜尋、`FlowLog` 連擊等級與三種視覺主題。
 
 ---
 
 ## 連結
 
-- Web: [https://yoonjonglyu.github.io/memo/](https://yoonjonglyu.github.io/memo/)
-- Google Play Store: [https://play.google.com/store/apps/details?id=com.yoonjongryu.memo](https://play.google.com/store/apps/details?id=com.yoonjongryu.memo)
-- GitHub: [https://github.com/yoonjonglyu/memo](https://github.com/yoonjonglyu/memo)
+- **Web App**：[https://yoonjonglyu.github.io/memo/](https://yoonjonglyu.github.io/memo/)
+- **Google Play Store**：[https://play.google.com/store/apps/details?id=com.yoonjongryu.memo](https://play.google.com/store/apps/details?id=com.yoonjongryu.memo)
+- **GitHub**：[https://github.com/yoonjonglyu/memo](https://github.com/yoonjonglyu/memo)

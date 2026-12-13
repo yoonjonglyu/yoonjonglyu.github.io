@@ -1,23 +1,30 @@
 ---
 title: 'MemoFlow'
-summary: '元件驅動、離線優先的 PWA 便條記事應用'
+summary: '整合 6 種俄羅斯方塊筆記、IndexedDB 儲存、區塊級 LWW Google Drive 智慧同步與自動回滾快照的揮發性 PWA 規劃工具 (v2.0.8)'
 
 resume:
-  title: '元件驅動 PWA 筆記應用'
-  role: '個人開發（前端）'
-  period: '2023.01'
+  title: '區塊導向離線優先揮發性 PWA 規劃工具 (v2.0.8)'
+  role: '獨立開發 (React · Electron · Capacitor · Monorepo)'
+  period: '2023.01 - 至今'
   description: >
-    為驗證可擴展 UI 架構與離線優先 UX，結合 Storybook 元件驅動開發（CDD）打造的輕量備忘與排程工具。
+    從 Storybook 元件驅動開發（CDD）實驗演進為支援 Web PWA、Android（Capacitor 8）與 Windows（Electron 23）的
+    跨平台本地優先規劃工具。於 v2.0.8 完成 IndexedDB（memoflow_db）儲存遷移、6 種方塊（Memo/Todo/Note/Draft/Focus Timer/Counter）、
+    HOLD 插槽與尺寸旋轉、TTL 自動過期、30 天回收桶與 Undo、Google Drive 區塊級 LWW 同步＋差異預覽與 5 份回滾快照，
+    並抽離獨立 React 套件 `isa-react-memo@1.0.0`。
   skills:
+    - React 18
     - TypeScript
-    - Storybook
-    - PWA
-    - CDD
+    - IndexedDB
+    - Storybook 8
+    - PWA (Workbox)
+    - Capacitor 8 & Electron 23
+    - Tailwind CSS 4
 
 highlights:
-  - 以 Storybook 為主要開發環境，確立並實踐元件驅動開發（CDD）工作流。
-  - 結合 Service Worker 快取與 LocalStorage 本機儲存，實現完全離線可用的 PWA。
-  - 驗證即使是小規模輕量產品，也能從清晰分工的 UI 架構與狀態模型中獲益。
+  - 實作 6 種俄羅斯方塊類型（新增 Focus Timer 與 Counter）、HOLD 暫存格、1x1/2x1/單行旋轉及每日 FlowLog 清除連擊 (v2.0.8)
+  - 升級 IndexedDB（memoflow_db）主儲存並支援 v1→v2 無損自動遷移、TTL 自動到期、30 天回收桶與 Undo 復原提示
+  - 建置無後端區塊級 Last-Write-Wins（LWW）Google Drive 智慧同步，支援 Tombstone 傳播、同步前 Diff 預覽與 5 組本地快照回滾
+  - 以 pnpm + Lerna Monorepo 統一維運跨平台應用與可重用 React 套件 `isa-react-memo@1.0.0`
 
 featured: true
 category: 'product'
@@ -25,49 +32,27 @@ thumbnail: '/content/memo.png'
 order: 6
 tags:
   - TypeScript
-  - Storybook
+  - React
+  - IndexedDB
   - PWA
-  - CDD
-  - LocalStorage
+  - Storybook
+  - Offline-First
+  - Electron
 ---
 
 ## 概述
 
-**Memo** 是一款輕量且易於即時記錄的便籤與排程應用，無需登入、後端或網路連線即可瞬間開啟使用。
+**MemoFlow (`v2.0.8`)** 是為快速記錄、完成即清空而生的**本地優先俄羅斯方塊型揮發性規劃工具**。
 
-本專案著眼於**驗證 UI 架構可行性的實踐性實驗**：
-- 元件驅動開發能否在精巧工具中展現擴展性？
-- Storybook 能否作為核心開發環境而非僅僅是元件展示冊？
-- 如何在不引入多餘複雜度的前提下打造堅固的產品？
+在 `v2.0.8` 版本中，專案已進化為支援 Web PWA、Android（**Capacitor 8**）與 Windows 桌面（**Electron 23**）的完整 Monorepo，並將核心區塊與同步引擎抽離為獨立套件 **`isa-react-memo@1.0.0`**。
 
 ---
 
-## 問題定義
+## v2.0.8 重點升級
 
-多次前端開發中經常面臨的結構問題：
-- UI 元件與業務邏輯過度耦合
-- 頁面主導開發限制了元件的跨介面復用
-- 空白狀態或過長內容等邊界狀況未能及早處理
-- 對小規模工具過度架構化
-
-核心假設十分明確：
-> 「即使是小巧的工具，也值得擁有清晰分明的乾淨 UI 架構。」
-
----
-
-## 架構策略
-
-### 1. 元件驅動開發 (CDD)
-
-並非先拼湊完整頁面，而是在 Storybook 隔離環境中逐一定義、實作與驗證輸入框、按鈕與卡片，將極端案例化為故事規範。
-
-### 2. 即時短暫記錄理念
-
-並非追求長遠知識庫管理，而是專注於「快速建立、即時清理」的輕量思維整理，採無巢狀結構的扁平設計。
-
-### 3. 離線優先 PWA
-
-透過 Service Worker 與 LocalStorage，確保在無網路訊號環境下仍具備完整 CRUD 操作能力。
+1. **6 種俄羅斯方塊與極速流體驗**：在 `Memo` / `Todo` / `Note` / `Draft` 之外新增 **`Focus Timer`**（專注計時＋Web Audio 音效與通知）與 **`Counter`**（目標計數器）；支援置頂 `HOLD SLOT`、版面旋轉（`1×1` / `2×1` / `單行緊湊`）、`TTL` 自動過期、`Ctrl/Cmd+K` 搜尋與 `#tag` 篩選，以及 `Light` / `Dark` / `Tetris` 霓虹主題。
+2. **`IndexedDB` 與區塊級 LWW 智慧同步**：透過 `memoflow_db` 儲存並相容舊版 v1 自動遷移；搭配個人 Google Drive 的 Last-Write-Wins 合併、差異預覽與 5 次自動本地回滾快照保護資料安全。
+3. **跨平台 Monorepo**：以 `pnpm` Workspace + `Lerna 6` 協同發佈 `memo-flow@2.0.8` 與 `isa-react-memo@1.0.0`。
 
 ---
 

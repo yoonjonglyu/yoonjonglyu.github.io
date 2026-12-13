@@ -1,16 +1,16 @@
 ---
 title: "Brain — Personal AGI (J.A.R.V.I.S.) ランタイム"
-summary: "XML v2.3.0 並列ツール実行・スマートHITL・安全閉ループRSI・Dolls自律人格・Mission Control Webコクピットを統合したローカルファーストAGIランタイム"
+summary: "Aria青龍自律人格(Dolls)・動的ベンダー同期/ルーティング・マルチモーダルAIゲートウェイ・RSI-1〜4・XML v2.3.0統合AGIランタイム (v2.0.7)"
 
 resume:
-  title: "ローカルファースト Personal AGI エージェントハーネス＆マルチチャネルランタイム (ryuis-brain)"
+  title: "ローカルファースト Personal AGI ハーネス＆自律人格ランタイム (ryuis-brain v2.0.7)"
   role: "個人アーキテクト＆フルスタックシステム開発"
   period: "2026.04 - 現在"
   description: >
-    CLIターミナル・Mission Control Webコクピット・24/7メッセンジャー（Telegram・Slack・Discord）を単一コアへ統合した
-    ローカルファースト Personal AGI ランタイム（v2.0.6 / Protocol v2.3.0）です。XML並列ツール実行、5大アーキテクチャ不変原則、
-    サーキットブレーカー付きマルチLLMルーティング、Hardline Blocklist・仮想サンドボックス、SQLite WAL、安全閉ループRSI（RSI-1〜4）、
-    Dolls自律人格サブシステム、汎用リモートデスクトップ制御を構築し、59のテストスイートで検証しました。
+    CLI・Mission Control Webコクピット・24/7メッセンジャー・OpenAI互換ビジネスAIゲートウェイを統合した
+    Personal AGI ランタイム（v2.0.7 / Protocol v2.3.0）です。単一ハーネス自律人格 `Dolls`（Aria・青龍）、
+    5プロトコル対応 `/model sync`＆能力ベース動的ルーティング、フォーカスメモリ保持圧縮、画像生成・デスクトップ `frame-diff` 検証、
+    `TtlLruCache`、安全閉ループ RSI-1〜4、64以上の統合テストスイートを構築しました。
   skills:
     - TypeScript
     - Node.js 22+
@@ -23,10 +23,10 @@ resume:
     - Docker
 
 highlights:
-  - XMLプロトコル v2.3.0 並列ツール実行、モデル適応4段階エラスティック圧縮、5大アーキテクチャ不変原則の自動検証を実装
-  - スマートHITL（Manual/Auto/Turbo）・迂回不能Hardline Blocklist・仮想サンドボックス・Circuit Breakerルーティングを構築
-  - 安全閉ループ自己改善（RSI-1〜4 ワークツリー改修＋Watchdog自動ロールバック）・Harness²再帰記憶・Dolls自律人格基盤を設計
-  - 24/7 Telegram/Slack/Discordゲートウェイ・Mission Control Webコクピット（SSE・RSI・Dolls・リモートPC制御）＆59テストスイート完成
+  - '単一ハーネス自律人格 Dolls（Aria・青龍）導入 — dolls.db ゲノム、<= 280 トークンコンパイラ、Heartbeat サンドボックス（約86%削減）＆ #/dolls ビュー構築'
+  - '5プロトコル動的ベンダー同期（/model sync）・能力ベースルーティング（balanced/economy/flagship/local）・30分永久エラー隔離を実装'
+  - 'マルチモーダル（readImage/generateImage・frame-diff）、OpenAI互換API（/v1/chat/completions）、TtlLruCache、/plugin CLI ＆ 全ツール堅牢化を完了'
+  - '安全閉ループ RSI-1〜4・[Pinned Focus] /compact・Telegram 直列化キュー（enqueueSessionTask）・64+ テストスイート達成'
 
 featured: true
 category: "system"
@@ -36,41 +36,24 @@ tags:
   - Personal-AGI
   - Agent-Harness
   - TypeScript
+  - Dolls-Aria
   - XML-Protocol
   - HITL-Security
   - RSI
-  - MCP
 ---
 
 ## 概要
 
-**Brain (`ryuis-brain`)**は、開発者のローカル環境やメッセンジャー上で24時間稼働し、長期記憶の蓄積・自律判断・安全なツール実行を一元化する **ローカルファースト Personal AGI（J.A.R.V.I.S.）ランタイム** です（`v2.0.6 / Protocol v2.3.0`）。
+**Brain (`ryuis-brain` `v2.0.7`)**は、ターミナル・Webコクピット・メッセンジャーに常駐し、さらに任意で単一の自律人格 **Dolls（`Aria · 青龍`）** をZero Core Couplingで搭載できる **ローカルファースト Personal AGI ハーネス** です。
 
 ---
 
-## 解決した課題
+## v2.0.7 ＆ 最新ハードニング要点
 
-1. **JSONツール呼び出しの脆弱性と直列実行の非効率**: 複数行コード編集でのJSONエスケープ崩壊と1ターン1ツールの遅延を解消。
-2. **圧縮によるシステム指示の劣化**: トークン上限到達時も `` `<system>` `` を一切圧縮せずPrefix Cachingと行動一貫性を維持。
-3. **自律性と安全境界の両立**: `Manual`/`Auto`/`Turbo` を切り替えつつ、破壊的コマンドやSSRF・コスト上限は絶対に迂回不可としました。
-4. **自己改善（RSI）と人格維持の安定化**: TCB境界・Gitワークツリー隔離・Watchdog自動復旧、および構造化ゲノムに基づく `Dolls` 人格システムで安全な進化を実現。
-
----
-
-## アーキテクチャ戦略
-
-1. **マイクロカーネル ＆ XML v2.3.0 並列ハーネス**: `ServiceContainer`・`EventBus`・`PluginLoader` 上に統合コマンド基盤を構築し、`Promise.all` 並列実行・`` `<thinking>` `` 配信・5大不変原則テスト（`invariants.test.ts`）を統合。
-2. **マルチベンダーLLMメッシュ ＆ SQLite WAL**: Google GenAI（Gemma 4 / Gemini）・Anthropic・OpenAI・NVIDIA NIM・Ollamaを `CircuitBreaker` / `TpmPacer` で統合管理し、8種以上のWAL DBで無競合並列処理を実現。
-3. **HITL・Hardline Blocklist・仮想サンドボックス**: `HostJailDriver`/`DockerSandboxDriver` + `EnvSanitizer` で実行環境を保護し、ファジーインデント対応行パッチャーと構文自動チェックを備えています。
-4. **安全閉ループRSI（RSI-1〜4）＆ 脱着型 `Dolls` サブシステム**: 4層TCB境界と `/rsi` ワークツリー提案機構、および `dolls.db` + `IdentityCompiler` による低トークン・ゼロ結合の自律人格レイヤーを搭載。
-5. **Mission Control Webコクピット＆リモートデスクトップ**: Zero-Build SPA（SSE、RSIコンソール、Doll-4ビュー）、UIA Set-of-Mark対応リモートPC操作（`STOP` キルスイッチ付き）、Telegram/Slack/Discord常駐デーモン・MCP Client・`/v1/agent/*` WebSocketバックエンドを提供。
-
----
-
-## 検証と配布
-
-- **品質検証**: **59の独立テストスイート**（P0セキュリティ監査・不変原則テスト含む）および24シナリオのGolden Evalを通過。
-- **パッケージ配布**: GPL-3.0（Section 7）の下、`ryuis-brain` npm CLI、Docker Compose、ワンラインインストーラーを提供。
+1. **単一ハーネス自律人格 `Dolls`（`Aria`）**: `dolls.db`（Anchor / Trait Vector / Belief Atoms）を `` `<= 280` `` トークンで決定論的コンパイル。`dollAllowedTools` fail-closed サンドボックス、軽量 Heartbeat（約86%削減）、`/doll rollback`、Web `#/dolls` とライブ `doll_activity` SSE を統合。
+2. **動的モデル同期 ＆ 能力ベースルーティング**: 5プロトコル対応 `/model sync`、SSRF防御、動的戦略（`balanced` / `economy` / `flagship` / `local`）、`CircuitBreaker` 30分永久エラー隔離を実装。
+3. **マルチモーダル ＆ OpenAI互換ゲートウェイ**: `file.readImageAsync`・`system.generateImageAsync`・デスクトップ `frame-diff` 検証・`POST /v1/chat/completions`・`TtlLruCache`・`StateManager` スナップショット分離を構築。
+4. **コンテキスト保持 ＆ ツール/通信堅牢化**: 出力予算拡張（8,000字）＋`[Pinned Focus]` `/compact`、9種コアツールのアトミック書込・境界ガード、Telegram 直列キュー（`enqueueSessionTask`）を備え、**64以上の統合テストスイート**を通過しています。
 
 ---
 
@@ -78,4 +61,4 @@ tags:
 
 - GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
 - NPM Package: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)
-- **ステータス**: プロダクション v2.0.6 (Brain XML Protocol v2.3.0)
+- **ステータス**: プロダクション v2.0.7 (Brain XML Protocol v2.3.0 / Aria Dolls)

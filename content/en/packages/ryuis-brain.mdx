@@ -1,8 +1,8 @@
 ---
 title: 'ryuis-brain'
-description: 'Local-first Personal AGI (J.A.R.V.I.S.) runtime & CLI featuring XML v2.3.0 parallel tool calling, Smart HITL guardrails, safe closed-loop RSI, Dolls identity subsystem, and 24/7 multi-channel gateways'
+description: 'Local-first Personal AGI harness (v2.0.7) featuring Aria Azure Dragon autonomous Dolls identity, dynamic vendor catalog sync & routing, multimodal vision API, RSI, and XML v2.3.0'
 period: '2026.04 - Present'
-version: '2.0.6'
+version: '2.0.7'
 stack:
   - TypeScript
   - Node.js 22+
@@ -21,45 +21,36 @@ tags:
   - XMLProtocol
   - HITL
   - RSI
+  - Dolls
   - MCP
-  - LocalFirst
 order: 2
 ---
 
 ## Background
 
-Conventional LLM interfaces remain stateless chat windows that reset context after every session, making them unsuitable for reliable software engineering, system operations, or 24/7 assistant workflows.
+Conventional LLM tools remain stateless chat wrappers that reset context every turn, lacking persistent memory, guarded autonomy, and multi-channel execution.
 
-**`ryuis-brain`** bridges CLI terminals, a Mission Control Web Cockpit, and 24/7 messengers (Telegram, Slack, Discord) into a portable **local-first Personal AGI (J.A.R.V.I.S.) runtime** — accumulating long-term structured memory while safely executing parallel tools behind strict, auditable guardrails.
+**`ryuis-brain` (`v2.0.7`)** unifies a CLI REPL, Mission Control Web Cockpit, 24/7 messengers (Telegram, Slack, Discord), and an OpenAI-compatible Business AI Service API inside a portable **local-first Personal AGI harness & autonomous identity (`Aria · Azure Dragon`) runtime**.
 
-## Problem Solved
+## Problem Solved (v2.0.7 & Recent Upgrades)
 
-- **XML Protocol v2.3.0 Parallel Tool Calling & 5 Architectural Invariants**: Eliminates JSON escaping hallucinations via structured XML tags, supporting single-turn parallel tool batches (`Promise.all`) and live `` `<thinking>` `` broadcasts. Automated invariant tests (`tests/core/invariants.test.ts`) verify byte-identical `` `<system>` `` prompt stability (for prefix caching), lossless user-input 4-stage elastic compaction, and Pull-First skill hydration.
-- **Multi-Vendor LLM Mesh & Resilient Routing**: Routes declaratively across Google GenAI (Gemma 4, Gemini), Anthropic, OpenAI, OpenRouter, NVIDIA NIM, and auto-detected local Ollama via `config/models.json`, backed by `CircuitBreaker`, `TpmPacer`, and model-aware context budgeting.
-- **Smart HITL, Hardline Blocklist & Virtual Sandbox Security**: Enforces 4-tier risk classification (`Manual` / `Auto` / `Turbo`) alongside an unbypassable **Hardline Blocklist**, `SSRF Guard`, sender `RBAC`, and `CostLedger` USD caps. Execution is isolated via `HostJailDriver` / `DockerSandboxDriver` with `EnvSanitizer`, while 8+ **SQLite WAL** engines sustain lock-free multi-process concurrency.
-- **Safe Closed-Loop RSI (RSI-1~4), Harness² & Modular Dolls Identity**: Features a 4-tier TCB boundary (`SelfBoundaryGuard`), the 12th atomic tool `self`, isolated Git worktree patch proposals (`/rsi`), and HITL `GatewayWatchdog` rollbacks. Pairs Harness² recursive domain learning (`domain_library.db`) and a zero-dependency **MCP Client** (`stdio`/`HTTP`) with the **Dolls** autonomous identity subsystem (`dolls.db` + deterministic `IdentityCompiler`) designed under strict Zero Core Coupling.
+- **Single-Harness Autonomous `Dolls` Identity (`Aria · Azure Dragon`)**: Decouples a persistent identity genome (`dolls.db`) and deterministic `<= 280`-token `` `<doll_identity>` `` compiler from work profiles under strict Zero Core Coupling (`0` overhead unmounted). Adds 4 pluggable drives (`curiosity`, `care`, `craft`, `order`), fail-closed `dollAllowedTools` Heartbeat sandbox (`chat` lightweight execution saving `~86%` tokens), bounded evolution (`|delta| <= 0.03` + `/doll rollback`), `#/dolls` Web Cockpit view, and live `doll_activity` SSE telemetry.
+- **Dynamic Model Catalog Sync & Capability Routing**: Replaces static model presets with 5-protocol vendor discovery (`/model sync` across `google`, `openrouter`, `anthropic`, `ollama`, `openai-compatible` with SSRF checks and soft-deprecation), live capability profiles (`balanced`, `economy`, `flagship`, `local`), 30-min permanent error quarantine (`CircuitBreaker`), and live Ollama dynamic fallback hops.
+- **XML v2.3.0 Parallel Tools & Focus-Preserving Compaction**: Combines parallel tool calls (`Promise.all`) and nested-`` `<args>` `` security guardrails with raised output budgets (`8000` chars inline / `3600` chars history) and `[Pinned Focus]` compaction preservation.
+- **Multimodal Vision, OpenAI API Gateway, `TtlLruCache` & Cross-Tool Hardening**: Adds `file.readImageAsync`, `system.generateImageAsync`, Desktop `frame-diff` action verification (`verifyChange`), OpenAI-compatible routes (`POST /v1/chat/completions`, `/v1/images/generations`, `GET /v1/openapi.json`), zero-dependency `TtlLruCache` + `StateManager` snapshot isolation, `/plugin` CLI + MCP governance, Telegram per-session serialization (`enqueueSessionTask`), and hardened across-the-board file/editor/git/web tools.
 
 ## Technical Decisions
 
-- **Microkernel DI & Extensible Core**: Built around an IoC `ServiceContainer`, `EventBus`, generic `Registry`, and manifest-validated `PluginLoader` shared uniformly across CLI, Web, and Gateway daemons.
-- **Zero-Build Mission Control Cockpit & App-Agnostic Computer Use**: Serves an integrated SPA (`http://localhost:3199`) with live SSE telemetry, Bento mission controls, RSI Console, Dolls Cockpit, and multimodal Remote Desktop automation (UIA Set-of-Mark, DPI-normalized coordinates, Window Scope Lock, 1-tap `STOP` kill-switch).
-- **Enterprise Agent Backend (`/v1/agent/*`)**: Provides multi-tenant auth (`bk_live_...`), async SQLite WAL job queues, native RFC 6455 WebSocket gateways, and OpenTelemetry/Langfuse tracing.
-- **Hermetic Quality Verification**: Backed by 59 sandboxed test suites, a 24-scenario Golden Eval harness, standalone binaries (`brain`, `brain-gateway`), and cross-platform installers (`install.sh`, `install.ps1`).
+- **Closed-Loop RSI (RSI-1~4) & Defense-in-Depth**: Combines 4-tier TCB boundaries (`SelfBoundaryGuard`), `self` atomic tool, isolated Git worktree patches (`/rsi`), `GatewayWatchdog` rollback, unbypassable Hardline Blocklist, virtual sandboxes (`HostJail` / `Docker`), and 8+ SQLite WAL engines.
+- **Hermetic Verification**: Expanded from 59 to **64+ hermetic test suites** (`dolls-core`, `dolls-heartbeat`, `dolls-evolution`, `slash-flags`, `compactor-focus`, `vendor-sync`, `skill-authoring`, `agent-tools-hardening`) alongside the 24-scenario Golden Eval.
 
 ## Quick Start
 
 ```bash
-# 1. Install globally
 npm install -g ryuis-brain
-
-# 2. Interactive onboarding wizard & diagnostics
-brain init
-brain doctor
-
-# 3. Launch Mission Control Web Cockpit & multi-channel gateway
-brain serve 3199
-brain gateway setup
-brain gateway start
+brain init && brain doctor
+brain serve 3199          # Mission Control + #/dolls + OpenAI-compat API
+brain gateway setup       # Telegram / Slack / Discord 24/7 Gateway
 ```
 
 ## Links

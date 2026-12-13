@@ -1,105 +1,55 @@
 ---
 title: 'SeedVault'
-description: 'An on-device zero-knowledge encrypted vault mobile app born from spinning off the cryptographic core of a discontinued crypto wallet project to overcome regulatory barriers'
-period: '2026.01 – 2026.09'
+description: 'On-device zero-knowledge vault v1.0.4 with crypto-agile PQC-ready @seedvault/crypto-core v0.2.0, key rotation, BiometricPrompt, and FLAG_SECURE hardening'
+period: '2026.01 – Present (v1.0.4)'
 stack:
   - React 19
   - TypeScript
-  - Vite
+  - Vite 8
   - Capacitor 8
   - Jotai
   - Argon2id
   - AES-256-GCM
+  - Android BiometricPrompt
 role: 'Solo Architect & Developer (Spin-off & Mobile Launch)'
 repository: 'https://github.com/yoonjonglyu/seedwallet'
 homepage: 'https://play.google.com/store/apps/details?id=com.ryuislabs.seedvault'
 tags:
   - Mobile-Security
   - Zero-Knowledge
+  - Crypto-Agile
   - Argon2id
   - AES-256-GCM
-  - Capacitor
+  - Biometric
   - Google-Play
-  - Offline-First
 order: 2
 ---
 
-# 🔐 SeedVault: On-Device Zero-Knowledge Security Vault
+# 🔐 SeedVault (`v1.0.4`): Crypto-Agile On-Device Security Vault
 
-> *"Never trust a remote server. Trust only mathematics and your physical device."*  
-> *"When regulatory hurdles halted the wallet project, we extracted its cryptographic heart and published it to the world."*
+> *"Never trust a remote server. Trust only mathematics and your physical device."*
 
-**SeedVault** is an **on-device, zero-knowledge security vault mobile application** engineered to isolate and protect cryptocurrency mnemonic seed phrases, private keys, and sensitive credentials entirely offline on the user's hardware.
-
-Originating as a response to complex Virtual Asset Service Provider (VASP) regulatory barriers that halted the parent `SeedWallet` project, all network and transaction modules were excised. The pure **local cryptographic vault core** was spun off and successfully **published on the Google Play Store**.
+**SeedVault (`v1.0.4`)** is the production **offline zero-knowledge vault** spun off from `SeedWallet` to avoid VASP custodial hurdles and published on Google Play (`com.ryuislabs.seedvault`).
 
 ---
 
-## Project Background & Strategic Pivot
+## `v1.0.4` Security Hardening & `@seedvault/crypto-core v0.2.0`
 
-### 1. The Regulatory Obstacle of SeedWallet
-The initiative originally started as **SeedWallet**, an ambitious multi-chain crypto wallet. However, it encountered significant non-technical barriers:
-- Stringent global licensing and financial compliance regulations (VASP requirements)
-- Prohibitive legal and security audit overhead for custodial systems
-- Unsustainable regulatory compliance liability for a solo indie developer
+### 1. Crypto-Agile & PQC-Ready Engine (`@seedvault/crypto-core v0.2.0`)
+- **Crypto-Agile Envelopes**: Extends `EncryptedSeedEnvelope` with `KeyWrapAlgorithm`/`HashAlgorithm` negotiation and legacy inspection (`isEnvelopeKdfLegacy`, `getEnvelopeSecurityLevel`).
+- **Unified Argon2id & SHA-384/512**: Standardizes per-item password derivation onto WASM **Argon2id** (`hash-wasm`) and adds `sha384`/`sha512` digest helpers.
+- **Master Key Slot Rotation (`rotateMasterKeySlot`)**: Enables safe master password rotation without full ciphertext re-encryption.
 
-### 2. Redefining Value: From Wallet to Standalone Vault
-Instead of abandoning the cryptographic foundations, focus was realigned onto the core thesis: "Empower users with the safest, trustless on-device mechanism to guard their private keys."
-- Excised all external RPC/node communication and internet permissions
-- Decoupled the cryptographic core into an independent package (`@seedvault/crypto-core`)
-- Pivoted into **SeedVault**, a zero-liability, 100% offline mobile utility published directly to Google Play
+### 2. Hardware Biometrics & Multi-Layer Runtime Defense (`v1.0.4`)
+- **Hardware Enclave Biometric Unlock (`useBiometric`)**: Powered by Android `BiometricPrompt` inside Android Keystore/TEE with Master Password fallback; hardware credentials are wiped immediately upon disable or vault reset.
+- **OS & App Hardening**: Enforces vault session lock, route guards, brute-force rate limiting, production CSP, auto-clearing `secureClipboard`, share cache cleanup, strict `validateSeedEnvelope` restore validation, Android **`FLAG_SECURE`** (blocking screenshots/recordings), and **`allowBackup=false`** (`backup_rules.xml`, `data_extraction_rules.xml`).
 
----
-
-## Core Security Architecture
-
-```
-[ Master Password ]
-        │
-        ▼ (hash-wasm: Argon2id KDF)
-[ 256-bit High-Entropy Key ]
-        │
-        ├── (AES-256-GCM Encryption) ──► [ Encrypted Seed Envelope ]
-        │                                  ├── Salt & Nonce/IV
-        │                                  ├── Ciphertext
-        │                                  └── Auth Tag
-        │
-        └── (Biometric Hardware Binding) ──► [ Capacitor Secure Storage ]
-```
-
-### 1. Argon2id Key Derivation Function (KDF)
-- Implements WebAssembly-powered **Argon2id** (`hash-wasm`) to resist GPU/ASIC brute-force cracking
-- Tunes memory cost, iteration counts, and concurrency parameters to deliver robust defense within mobile hardware thermal envelopes
-
-### 2. AES-256-GCM Authenticated Envelope Encryption
-- Employs **AES-256-GCM** to ensure both confidentiality and tamper-proof data integrity
-- The `EncryptedSeedEnvelope` specification safely bundles ciphertext alongside unique salts, IVs, and authentication tags
-
-### 3. Absolute Zero-Knowledge & Local-First Philosophy
-- **No Backend**: Data theft or server database breaches are architecturally impossible
-- **Hardware Keystore Integration**: Couples Capacitor Native Biometric and Secure Storage plugins to enable swift fingerprint/Face ID unlock while keeping master secrets locked in hardware
-
-### 4. Air-Gapped QR Backup & Restoration
-- Employs an offline physical backup pipeline allowing users to export encrypted vaults without network connectivity
-- Compresses envelopes via Zlib (`pako`), encodes them into dense QR codes (`qrcode`), and supports direct restoration via camera scanning (`jsqr`)
+### 3. Dry-Run Verification & Air-Gapped QR Pipeline
+- Adds secret editing, per-item password management, **dry-run backup verification**, online/unsaved-backup alerts, and Zlib (`pako`) + QR (`qrcode`/`jsqr`) offline migration.
 
 ---
 
-## Tech Stack & Architecture
+## Links
 
-| Layer | Technologies | Role & Highlights |
-| :--- | :--- | :--- |
-| **Frontend** | React 19, TypeScript, Vite | React Compiler optimizations and rapid build pipelines |
-| **Mobile Runtime** | Capacitor 8 | Native bridge for hardware biometrics and secure storage |
-| **Crypto Engine** | `hash-wasm`, WebCrypto API | High-performance WASM Argon2id and AES-256-GCM primitives |
-| **State Management** | Jotai | Atomic state primitives managing runtime security states |
-| **Biometrics & Storage** | `@capgo/capacitor-native-biometric`, `capacitor-secure-storage-plugin` | Hardware-level secure enclave integration |
-| **Design System** | `asharyu-design-token` | Minimalist engineering dark aesthetic |
-
----
-
-## Key Milestones & Links
-
-- **Google Play Release**: [`com.ryuislabs.seedvault`](https://play.google.com/store/apps/details?id=com.ryuislabs.seedvault)
-- **Turning Regulatory Risk into a Shipped Product**: Overcame a deadlocked development cycle by distilling core value into a polished, compliant utility
-- **Full-Cycle Solo Development**: Executed the complete lifecycle from cryptographic design and WASM implementation to mobile store release
+- **Google Play Store**: [`com.ryuislabs.seedvault`](https://play.google.com/store/apps/details?id=com.ryuislabs.seedvault)
+- **GitHub**: [https://github.com/yoonjonglyu/seedwallet](https://github.com/yoonjonglyu/seedwallet)
