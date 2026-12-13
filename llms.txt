@@ -16,23 +16,23 @@
 ## Featured Works (Career & Production Apps)
 - [ABILITY: Gravity & Time](https://yoonjonglyu.github.io/work/ability-gravity): Superpower-themed focus timer built on a Flutter Melos monorepo (`momenta`) with 4 timer modes, CoreTier evolution, Gravity Heatmap stats, Google Drive sync, and Quiet-Hours retention notifications.
 - [Asharyu Design System](https://yoonjonglyu.github.io/work/asharyu-design): Cross-framework design token system and atomic web component library published on npm (`asharyu-design-token`).
-- [SeedVault](https://yoonjonglyu.github.io/work/seedvault): On-device zero-knowledge security vault mobile app built with Argon2id + AES-256-GCM, released on Google Play (`com.ryuislabs.seedvault`).
-- [Brain — Personal AGI Runtime](https://yoonjonglyu.github.io/work/brain): Local-first Personal AGI runtime (`v2.0.6` / XML Protocol `v2.3.0`) featuring parallel tool calling, Smart HITL guardrails, closed-loop RSI-1~4, Dolls autonomous identity, and Mission Control Web Cockpit.
+- [SeedVault](https://yoonjonglyu.github.io/work/seedvault): On-device zero-knowledge security vault (`v1.0.4`) with crypto-agile PQC-ready `@seedvault/crypto-core@0.2.0` (Argon2id + AES-256-GCM + `rotateMasterKeySlot`), Android BiometricPrompt unlock, `FLAG_SECURE`, and `allowBackup=false`, released on Google Play (`com.ryuislabs.seedvault`).
+- [Brain — Personal AGI Runtime](https://yoonjonglyu.github.io/work/brain): Local-first Personal AGI harness (`v2.0.7` / XML Protocol `v2.3.0`) featuring `Aria` autonomous Dolls identity, dynamic vendor catalog sync & capability routing, multimodal OpenAI-compat gateway, RSI-1~4, and 64+ hermetic test suites.
 - [ABILITY: DaoXin](https://yoonjonglyu.github.io/work/daoxin): Eastern cultivation philosophy routine & mindfulness tracker (`v2.2.0`) featuring upgradable techniques, 24 classical Hwadu sayings, 140-char sealed reflections, breathing recovery rituals, Google Drive backup, and Capacitor 8 notifications.
-- [MemoFlow](https://yoonjonglyu.github.io/work/memo): Component-Driven PWA planner app designed for volatile, offline-first thought organization.
+- [MemoFlow](https://yoonjonglyu.github.io/work/memo): Tetris-block local-first volatile planner PWA (`v2.0.8`) with 6 block types, IndexedDB persistence, block-level LWW Google Drive sync, 5 rollback snapshots, and standalone `isa-react-memo@1.0.0`.
 - [ISA Archive](https://yoonjonglyu.github.io/work/isa-archive): Next.js 16 and Contentlayer2 static portfolio platform with 4-locale client-side translation.
 - [Custom Swipe](https://yoonjonglyu.github.io/work/custom-swipe): Ultra-lightweight headless multi-framework swipe monorepo (`v1.3.0` / `swipe-core-provider@1.1.0`) with SSR safety, `popstate` history sync, and React/Vue/Svelte/Web Component adapters.
 - [ISA Util](https://yoonjonglyu.github.io/work/isa-util): Zero-dependency, tree-shakeable TypeScript utility suite (`v1.1.1`) across 11 subpath exports with CSPRNG hardening and 271 Jest tests.
 
 ## Projects & Research
-- [SeedVault](https://yoonjonglyu.github.io/archive/project/seedvault): Deep dive into the cryptographic envelope architecture and regulatory-to-product pivot from SeedWallet.
+- [SeedVault](https://yoonjonglyu.github.io/archive/project/seedvault): Deep dive into `v1.0.4` crypto-agile `@seedvault/crypto-core@0.2.0` (Argon2id, key rotation, SHA-384/512), hardware BiometricPrompt TEE unlock, `FLAG_SECURE`, and VASP-to-product pivot.
 - [RyuisLabs Platform](https://yoonjonglyu.github.io/archive/project/ryuislabs): Engineering platform for on-device AI vision and deep-tech indie products (`RYUis : STATUS`).
 - [Jeonju Ryu Clan Digital Archive](https://yoonjonglyu.github.io/archive/project/jjryuarchive): Digital historical genealogy archive powered by Next.js 16 and Tailwind CSS 4.
-- [MemoFlow Project](https://yoonjonglyu.github.io/archive/project/memo): Technical analysis on offline-first state synchrony and PWA service worker caching.
+- [MemoFlow Project](https://yoonjonglyu.github.io/archive/project/memo): Technical analysis of `v2.0.8` IndexedDB repository, block-level LWW Smart Sync, rollback snapshots, and `isa-react-memo@1.0.0`.
 
 ## Open Source Packages
 - [asharyu-design-token](https://yoonjonglyu.github.io/archive/package/asharyu-design): Core color, typography, and spacing tokens for engineering UIs.
-- [ryuis-brain](https://yoonjonglyu.github.io/archive/package/ryuis-brain): Local-first Personal AGI (`J.A.R.V.I.S.`) agent harness & CLI runtime with XML v2.3.0 parallel execution, HITL & Hardline Blocklist security, closed-loop RSI, Dolls identity, and 24/7 multi-channel gateways.
+- [ryuis-brain](https://yoonjonglyu.github.io/archive/package/ryuis-brain): Local-first Personal AGI (`v2.0.7`) agent harness & CLI runtime with `Aria` Dolls autonomous identity, `/model sync` capability routing, multimodal OpenAI-compat API, HITL & Hardline Blocklist security, closed-loop RSI, and 24/7 gateways.
 - [ryuis-gamecore](https://yoonjonglyu.github.io/archive/package/ryuis-gamecore): Zero-dependency, headless deterministic ECS game state & simulation engine with CommandBus, FixedStepRunner, combat/stat pipelines, delta-sync, rollback reconciliation, and HMAC save integrity.
 - [isa-auth](https://yoonjonglyu.github.io/archive/package/isa-auth): Unified, framework-agnostic authentication suite supporting 11 providers (OAuth, Web3 SIWE, World ID, Passkey), RBAC guards, BFF server (`isa-auth-server`), and MCP server (`isa-auth-mcp`).
 - [custom-swipe](https://yoonjonglyu.github.io/archive/package/custom-swipe): Headless multi-framework swipe monorepo (`swipe-core-provider@1.1.0`, `react-custom-swipe@1.3.0`) with SSR safety, `popstate` history sync, and `isInfinite` looping.

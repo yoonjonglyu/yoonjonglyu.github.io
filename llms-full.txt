@@ -35,11 +35,11 @@
 
 ## 3. Detailed Product & Works Catalog
 
-### 3.1 SeedVault (Google Play: `com.ryuislabs.seedvault`)
-- **Category**: Mobile Security & Cryptographic Vault
+### 3.1 SeedVault (Google Play: `com.ryuislabs.seedvault`, `v1.0.4`)
+- **Category**: Mobile Security & Crypto-Agile Cryptographic Vault
 - **Role**: Solo Architect & Full-Stack Developer
-- **Stack**: React 19, TypeScript, Vite, Capacitor 8, Jotai, `@seedvault/crypto-core` (Argon2id, AES-256-GCM), pako, qrcode.
-- **Background**: Originally part of a broader crypto wallet project (`SeedWallet`). When faced with virtual asset provider (VASP) regulatory hurdles, the transaction and networking layers were discarded, and the core cryptographic vault mechanism was extracted and launched independently on Google Play.
+- **Stack**: React 19, TypeScript, Vite 8, Capacitor 8, Jotai, `@seedvault/crypto-core` (`v0.2.0`: crypto-agile envelopes, Argon2id, AES-256-GCM, `rotateMasterKeySlot`, SHA-384/512), pako, qrcode, Android BiometricPrompt (TEE).
+- **Background**: Originally part of a broader crypto wallet project (`SeedWallet`). When faced with VASP regulatory hurdles, networking and transaction layers were discarded, and the cryptographic vault core was launched on Google Play. Upgraded in `v1.0.4` with PQC-ready crypto-agile key rotation, Android BiometricPrompt hardware unlock, session locks, rate limiting, production CSP, `secureClipboard`, `FLAG_SECURE`, and `allowBackup=false`.
 - **URL**: https://yoonjonglyu.github.io/work/seedvault
 
 ### 3.2 ABILITY: Gravity & Time
@@ -63,11 +63,11 @@
 - **Concept**: Translates Eastern Xianxia cultivation philosophy into a Local-First encrypted routine & mindfulness tool featuring 4-stage realm breakthroughs, upgradable cultivation techniques, daily classical Hwadu sayings (24 entries), 140-char sealed reflections, guided 4s/6s resonance breathing rituals, and ink-wash SVG icons.
 - **URL**: https://yoonjonglyu.github.io/work/daoxin
 
-### 3.5 MemoFlow
-- **Category**: Volatile PWA Thought Planner
-- **Role**: Frontend Developer
-- **Stack**: React, TypeScript, Storybook, Tailwind CSS, PWA Service Worker.
-- **Concept**: Validates that offline-first ephemeral notes with zero login requirements yield the highest UX velocity for immediate brainstorming.
+### 3.5 MemoFlow (`v2.0.8` / `isa-react-memo@1.0.0`)
+- **Category**: Tetris-Block Local-First Volatile Planner (Web PWA / Android Capacitor 8 / Windows Electron 23)
+- **Role**: Solo Developer
+- **Stack**: React 18, TypeScript, IndexedDB (`memoflow_db`), Recoil, Tailwind CSS 4, Storybook 8, Workbox PWA, Capacitor 8, Electron 23.
+- **Concept**: Evolved into a 6-block Tetris workflow (`Memo`, `Todo`, `Note`, `Draft`, `Focus Timer`, `Counter`) with `HOLD` slot, dense rotation (`1x1`/`2x1`/`Compact`), auto-expire `TTL`, 30-day Trash + Undo, `FlowLog` daily clear combos, serverless block-level LWW Google Drive Smart Sync with Diff preview & 5 local rollback snapshots, and extracted `isa-react-memo@1.0.0` library.
 - **URL**: https://yoonjonglyu.github.io/work/memo
 
 ### 3.6 ISA Archive (This Platform)
@@ -77,11 +77,11 @@
 - **Features**: Client-side instant translation switching without page reloads, 100% static export (`output: 'export'`), full Schema.org structured data, dynamic sitemap, and rich PWA installability.
 - **URL**: https://yoonjonglyu.github.io/
 
-### 3.7 Brain — Personal AGI (J.A.R.V.I.S.) Runtime (`ryuis-brain`)
-- **Category**: Local-First AI Agent Harness & Multi-Channel Autonomous Runtime (`v2.0.6`)
+### 3.7 Brain — Personal AGI (J.A.R.V.I.S.) Runtime (`ryuis-brain`, `v2.0.7`)
+- **Category**: Local-First AI Agent Harness, Autonomous Dolls Runtime & OpenAI-Compat Gateway
 - **Role**: Solo Architect & Systems Engineer
 - **Stack**: TypeScript, Node.js 22+, Brain XML Protocol v2.3.0, Google GenAI (Gemini/Gemma 4), OpenAI API, SQLite WAL, Zod v4, MCP Client, WebSocket/SSE, Docker.
-- **Concept**: Always-on autonomous runtime across CLI, Mission Control Web Cockpit, and 24/7 messengers (Telegram, Slack, Discord) combining parallel XML tool calling, 5 automated invariants, Smart HITL + unbypassable Hardline Blocklist, virtual sandboxes, closed-loop RSI-1~4, the modular `Dolls` autonomous identity subsystem (`dolls.db`), and UIA Remote Desktop control, verified by 59 hermetic test suites.
+- **Concept**: Always-on runtime across CLI, Mission Control Web Cockpit (`#/dolls`, RSI Console, Live Inspector), 24/7 messengers (Telegram, Slack, Discord), and OpenAI-compatible Business AI endpoints (`/v1/chat/completions`, `/v1/images/generations`). Pairs `Aria` (Azure Dragon) single-harness autonomous Dolls (`dolls.db` genome, `<= 280` tok `<doll_identity>`, fail-closed Heartbeat sandbox), dynamic vendor catalog sync (`/model sync`) & capability routing, focus-preserving `[Pinned Focus]` compaction, desktop `frame-diff` verification, `TtlLruCache`, closed-loop RSI-1~4, and 64+ hermetic test suites.
 - **URLs**: https://yoonjonglyu.github.io/work/brain | https://yoonjonglyu.github.io/archive/package/ryuis-brain
 
 ---
