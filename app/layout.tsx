@@ -7,6 +7,7 @@ import StyledComponentsRegistry from '../provider/style/GlobalCSS';
 import BasicLayout from '../components/layouts/BasicLayout';
 import ConfigureStore from '../store';
 import PwaRegister from '../components/PwaRegister';
+import { chunkRecoveryScript } from '../lib/chunk-recovery';
 
 export const metadata = generateMeta({
   title: 'Frontend & Mobile Security Engineer',
@@ -45,6 +46,7 @@ export default function RootLayout({
     // 1. html 태그에 직접 배경색 주입: 헤드에서 끊겨도 흰 화면 방지
     <html lang='en' style={{ backgroundColor: '#0b0e14' }}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: chunkRecoveryScript }} />
         <link rel='preconnect' href='https://fonts.googleapis.com' />
         <link
           rel='preconnect'
@@ -175,36 +177,9 @@ export default function RootLayout({
           position: 'relative',
           minHeight: '100vh',
         }}>
-        {/* 2. 정적 레이어: z-index를 -1로 내려서 기본 배경처럼 작동하게 함 */}
-        <div
-          aria-hidden='true'
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: -1,
-            color: '#ffffff',
-            textAlign: 'center',
-            pointerEvents: 'none', // 클릭 방해 방지
-          }}>
-          <p
-            style={{
-              fontSize: '1.2rem',
-              fontWeight: 500,
-              marginBottom: '8px',
-            }}>
-            Loading resources...
-          </p>
-          <p style={{ fontSize: '0.9rem', opacity: 0.6 }}>
-            If the screen stays blank, please try refreshing.
-          </p>
-        </div>
+        <aside id="isa-recovery" hidden role="alert" style={{position:'fixed', zIndex: 100000, left: 16, right: 16, bottom: 16, padding: 16, borderRadius: 8, background: '#1e202c', color: '#fff'}}>
+          Some resources failed to load. Reconnect and <a href="/" style={{color:'#fff', textDecoration:'underline'}}>open the archive again</a>, or reload this page.
+        </aside>
 
         <PwaRegister />
         <StyledComponentsRegistry>

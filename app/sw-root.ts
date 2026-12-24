@@ -1,55 +1,90 @@
-import { type PrecacheEntry, Serwist, NetworkFirst, StaleWhileRevalidate } from 'serwist';
+import { type PrecacheEntry, Serwist, NetworkOnly } from 'serwist';
+import { belongsToBuild, ownedLegacyCaches, pageCachePrefix } from './sw-policy';
 
 declare const self: ServiceWorkerGlobalScope & {
   __SW_MANIFEST: (string | PrecacheEntry)[] | undefined;
 };
 
+const entries = self.__SW_MANIFEST ?? [];
+const manifestUrls = entries.map(entry => typeof entry === 'string' ? entry : entry.url);
+const buildSignature = JSON.stringify(entries.map(entry => typeof entry === 'string' ? entry : [entry.url, entry.revision]).sort());
+const pageCacheName = crypto.subtle.digest('SHA-256', new TextEncoder().encode(buildSignature))
+  .then(buffer => pageCachePrefix + Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, '0')).join(''));
+
 const serwist = new Serwist({
-  precacheEntries: self.__SW_MANIFEST,
-  skipWaiting: true,
-  clientsClaim: true,
-  cacheId: 'isa-root-archive',
-  // [추가] 내비게이션 프리로드 비활성화 (경로 충돌 방지)
-  navigationPreload: false, 
+  precacheEntries: entries,
+  precacheOptions: { cacheName: 'isa-archive-precache-v3', cleanupOutdatedCaches: false },
+  // Do not switch workers underneath an open document.
+  skipWaiting: false,
+  clientsClaim: false,
+  navigationPreload: false,
   runtimeCaching: [
     {
-      matcher: ({ request }) => request.mode === 'navigate',
-      handler: new NetworkFirst({
-        cacheName: 'pages-cache',
-        networkTimeoutSeconds: 7,
-        // [중요] 네트워크도 실패하고 캐시도 없을 때, 
-        // 서비스 워커가 에러를 내뱉는 대신 브라우저가 직접 네트워크를 다시 시도하게 함
-        fetchOptions: {
-          redirect: 'follow',
-        },
-        plugins: [
-          {
-            // 핸들러가 응답을 생성하지 못했을 때(둘 다 없을 때) 
-            // 마지막 수단으로 캐시된 루트 페이지(/index.html)를 반환하도록 로직을 짜거나,
-            // null을 반환하여 브라우저 에러 페이지가 나오게 유도
-            handlerDidError: async () => {
-              return caches.match('/'); // 최후의 보루: 메인 페이지라도 보여줌
-            }
+      matcher: ({ request, url }) => request.mode === 'navigate' && url.origin === self.location.origin,
+      handler: async ({ request, event }) => {
+        // Never return old HTML because a connection is merely slow. The HTTP cache
+        // must revalidate too, so a prior deployment cannot be replayed online.
+        try {
+          const response = await fetch(request, { cache: 'no-cache' });
+          if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
+            const copy = response.clone();
+            event.waitUntil((async () => {
+              try {
+                const html = await copy.text();
+                if (!belongsToBuild(html, manifestUrls, self.location.origin)) return;
+                const cache = await caches.open(await pageCacheName);
+                await cache.put(request, copyResponseFromText(copy, html));
+                const keys = await cache.keys();
+                await Promise.all(keys.slice(0, -24).map(key => cache.delete(key)));
+              } catch {
+                // Quota errors must not prevent the network response.
+              }
+            })());
           }
-        ]
-      }),
+          return response;
+        } catch {
+          // Offline only: a visited, build-compatible document or a standalone
+          // fallback. Never respond with another route's HTML.
+          try {
+            const cached = await (await caches.open(await pageCacheName)).match(request);
+            if (cached) return cached;
+            const offline = await serwist.matchPrecache('/offline.html');
+            if (offline) return offline;
+          } catch { /* fall back even when Cache Storage is unavailable */ }
+          return new Response('ISA Archive is offline. Reconnect and reload.', {
+            status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          });
+        }
+      },
     },
     {
-      matcher: ({ request }) => 
-        request.destination === 'style' || 
-        request.destination === 'script' || 
-        request.destination === 'image',
-      handler: new StaleWhileRevalidate({
-        cacheName: 'static-resources',
-        // 정적 파일들도 네트워크 과부하 시 실패할 수 있으므로 만료 설정 추가
-        plugins: [{
-          cacheWillUpdate: async ({ response }) => {
-            return response && response.status === 200 ? response : null;
-          }
-        }]
-      }),
+      // The App Router requests static RSC payloads at stable, non-hashed paths.
+      // A document fallback is not a valid RSC response.
+      matcher: ({ request, url }) => url.origin === self.location.origin &&
+        (request.headers.has('rsc') || url.searchParams.has('_rsc') || /\/__next[^/]*\.txt$/.test(url.pathname)),
+      handler: new NetworkOnly({ fetchOptions: { cache: 'no-cache' } }),
     },
   ],
+});
+
+// A reconstructed response avoids reading a consumed response body; its HTML
+// has already been matched against this worker's precache generation.
+function copyResponseFromText(response: Response, html: string): Response {
+  const headers = new Headers(response.headers);
+  headers.delete('content-encoding');
+  headers.delete('content-length');
+  return new Response(html, { status: response.status, statusText: response.statusText, headers });
+}
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const current = await pageCacheName;
+    const legacy = ownedLegacyCaches(self.registration.scope);
+    const names = await caches.keys();
+    await Promise.all(names.filter(name =>
+      legacy.includes(name) || (name.startsWith(pageCachePrefix) && name !== current)
+    ).map(name => caches.delete(name)));
+  })());
 });
 
 serwist.addEventListeners();

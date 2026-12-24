@@ -113,6 +113,12 @@ yoonjonglyu.github.io/
 - `@serwist/next`를 통해 서비스 워커(`app/sw-root.ts` → `public/sw.js`)를 빌드하고, `components/PwaRegister.tsx`를 통해 프로덕션 브라우저 환경에서 서비스 워커를 등록합니다.
 - Serwist는 현재 Turbopack과 호환되지 않으므로, Next.js 빌드 시 Webpack 모드(`next build --webpack`)를 강제합니다.
 
+- HTML은 온라인에서 시간 제한 없이 네트워크 재검증하고, 실제 연결 실패 때만 현재 SW 세대와 호환되는 방문 문서(최대 24개) 또는 독립 offline.html을 사용합니다. App Router RSC 요청은 네트워크 전용이며 HTML로 대체하지 않습니다. 이전 ISA 캐시만 활성화 단계에서 제거합니다. 기존 탭을 강제로 선점하지 않고 새 SW는 기존 탭 종료 후 활성화됩니다.
+- 배포 시 현재 및 직전 세대의 `_next/static/` 파일만 유지하고 HTML/RSC/404는 현재 빌드 그대로 배포합니다. `.isa-static-current.json`에 새 빌드 자산만 기록하여 직전 세대 보존 범위를 제한합니다. 과거 경로의 HTML이나 일반 파일은 복사하지 않습니다.
+- 초기 청크 로드 오류는 같은 URL에 캐시 분리용 파라미터를 추가하여 최대 한 번 새로고침하고, 계속 실패하면 보이는 복구 안내를 표시합니다.
+- 회귀 검증: `node --experimental-strip-types scripts/test-cache-policy.mjs`, `yarn build`. 소스의 `public/sw.js`는 이전부터 추적되는 생성 파일이므로 빌드 시 재생성됩니다.
+- 실제 브라우저 업그레이드 검증(이전 gh-pages를 가져온 뒤): `node scripts/retain-previous-static.mjs out origin/gh-pages` → `node scripts/test-static-browser.mjs origin/gh-pages`. Playwright Chromium을 사용하며 설치된 브라우저를 쓰려면 `CHROMIUM_EXECUTABLE`을 지정합니다. 테스트는 로컬 임시 HTTP 서버 및 격리 브라우저를 사용합니다.
+
 ### 4.5 Atomic Design & Storybook 주도 개발
 - 컴포넌트는 `atoms`, `molecules`, `organisms`, `layouts` 계층으로 엄격히 분리되어 있습니다.
 - UI 컴포넌트마다 `.stories.tsx`가 함께 존재하며, Storybook 10과 Vitest-Playwright를 통한 인터랙션 테스트가 연동되어 있습니다.
