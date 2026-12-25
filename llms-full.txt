@@ -49,11 +49,13 @@
 - **Concept**: A sci-fi gravitational platform separating pure-Dart domain cores from contract-based Flutter mixins, offering 4 timer modes (Classic, Pomodoro, Interval, Deep Focus), 4 CoreTier evolution stages, GitHub-style Gravity Heatmap & tag analytics, and Quiet-Hours-aware retention notifications.
 - **URL**: https://archive.ryuislabs.com/work/ability-gravity
 
-### 3.3 Asharyu Design System (`asharyu-design-token`)
+### 3.3 Asharyu Design System
 - **Category**: Cross-Framework UI Infrastructure
 - **Role**: UI Architect
 - **Stack**: TypeScript, Web Components, CSS Variables, npm package.
 - **Concept**: Systematic design tokens establishing dark-themed engineering palettes, modular spacing, and typography scales across multiple products.
+- **Release status**: `asharyu-design-token@2.1.1` is published on npm. `asharyu-design-web@1.0.0` and `asharyu-design-react@1.0.0` are prepared packages and are not yet published on npm.
+- **Public source:** https://github.com/yoonjonglyu/asharyu-design-public
 - **URL**: https://archive.ryuislabs.com/work/asharyu-design
 
 ### 3.4 ABILITY: DaoXin (도심)
