@@ -42,7 +42,7 @@ order: 3
 - **ランタイム依存ゼロ＆ユニバーサル実行環境**: 外部 npm 本番依存を完全に排し、Webブラウザ、Node.js/Bun サーバー、React Native、Wasm、組み込み V8（Unity/Unreal Puerts）で同一コードがそのまま動作します。
 - **ツリーシェイク対応サブパス＆ NodeNext デュアル型定義（`tsup`）**: `.` に加えて `ryuis-gamecore/core`・`/combat`・`/spatial`・`/serialization`・`/ai`・`/data`・`/react` を分離公開し、ESM/CJS 両形式と `.d.ts`/`.d.cts` 型定義を提供します。
 - **React 19 ティアリング防止バインディング（`ryuis-gamecore/react`）**: React 19 `useSyncExternalStore` と `entity.version` スナップショットを用いた `useEntity`・`useComponent`・`useWorldEntities` フックを提供します。
-- **自動テストとAIエージェント連携スキル**: 30スイート・263件の Vitest テストとベンチマーク（`benchmarks/core.bench.ts`）で品質を検証し、開発支援用 Agent Skill（`plugin.json`, `skills/gamecore/SKILL.md`）を同梱しています。
+- **自動テストとAIエージェント連携スキル**: 31スイート・272件の Vitest テストとベンチマーク（`benchmarks/core.bench.ts`）で品質を検証し、開発支援用 Agent Skill（`plugin.json`, `skills/gamecore/SKILL.md`）を同梱しています。
 
 ## 主な機能とクイックスタート
 
@@ -69,6 +69,10 @@ console.log(verify.completed, verify.desynced); // true, false
 
 ### 2. サブパスエクスポート一覧
 - `ryuis-gamecore/core` ・ `/combat` ・ `/spatial` ・ `/serialization` ・ `/ai` ・ `/data` ・ `/react`
+
+## v1.2.0
+
+1.2.0 では削除済みエンティティの ID 割り当てを保持し、スナップショットを深く分離し、リプレイ時の時間倍率と実行者 ID を保存します。Node.js 22.12 以上が必要で、31 スイート・272 テストを通過しました。
 
 ## リンク
 

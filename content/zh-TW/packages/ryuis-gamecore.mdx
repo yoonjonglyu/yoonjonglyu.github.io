@@ -42,7 +42,7 @@ order: 3
 - **零執行期依賴與全平台可移植性**：完全不依賴外部 npm 套件，相同模擬核心可無縫運行於瀏覽器、Node.js/Bun 權威伺服器、React Native、Wasm 或內嵌 V8 引擎（如 Puerts）。
 - **可 Tree-Shake 子路徑與 NodeNext 雙重型別（`tsup`）**：除預設入口外，拆分 `ryuis-gamecore/core`、`/combat`、`/spatial`、`/serialization`、`/ai`、`/data` 與 `/react` 子路徑，提供 ESM/CJS 雙格式與配對 `.d.ts`/`.d.cts` 型別宣告。
 - **無撕裂 React 19 整合（`ryuis-gamecore/react`）**：基於 React 19 `useSyncExternalStore` 與 `entity.version` 快照打造 `useEntity`、`useComponent`、`useWorldEntities` 鉤子，確保零記憶體洩漏的即時 UI 同步。
-- **高涵蓋率驗證與 AI 代理技能**：通過 30 個測試套件共 263 項 Vitest 單元與決定論屬性測試及效能基準測試（`benchmarks/core.bench.ts`），並隨附開發代理技能指南（`plugin.json`, `skills/gamecore/SKILL.md`）。
+- **高涵蓋率驗證與 AI 代理技能**：通過 31 個測試套件共 272 項 Vitest 單元與決定論屬性測試及效能基準測試（`benchmarks/core.bench.ts`），並隨附開發代理技能指南（`plugin.json`, `skills/gamecore/SKILL.md`）。
 
 ## 主要功能與快速開始
 
@@ -69,6 +69,10 @@ console.log(verify.completed, verify.desynced); // true, false
 
 ### 2. 子路徑匯出
 - `ryuis-gamecore/core` · `/combat` · `/spatial` · `/serialization` · `/ai` · `/data` · `/react`
+
+## v1.2.0
+
+1.2.0 版本保留已刪除實體的 ID 配置狀態、深層隔離快照資料，並於重播時保留時間倍率和執行者 ID。需要 Node.js 22.12 以上，31 個測試套件共 272 項通過。
 
 ## 連結
 

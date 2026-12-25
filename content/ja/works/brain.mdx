@@ -1,14 +1,14 @@
 ---
 title: "Brain — Personal AGI (J.A.R.V.I.S.) ランタイム"
-summary: "Aria青龍自律人格(Dolls)・動的ベンダー同期/ルーティング・マルチモーダルAIゲートウェイ・RSI-1〜4・XML v2.3.0統合AGIランタイム (v2.0.7)"
+summary: "Aria青龍自律人格(Dolls)・動的ベンダー同期/ルーティング・マルチモーダルAIゲートウェイ・RSI-1〜4・XML v2.3.0統合AGIランタイム (v2.0.9)"
 
 resume:
-  title: "ローカルファースト Personal AGI ハーネス＆自律人格ランタイム (ryuis-brain v2.0.7)"
+  title: "ローカルファースト Personal AGI ハーネス＆自律人格ランタイム (ryuis-brain v2.0.9)"
   role: "個人アーキテクト＆フルスタックシステム開発"
   period: "2026.04 - 現在"
   description: >
     CLI・Mission Control Webコクピット・24/7メッセンジャー・OpenAI互換ビジネスAIゲートウェイを統合した
-    Personal AGI ランタイム（v2.0.7 / Protocol v2.3.0）です。単一ハーネス自律人格 `Dolls`（Aria・青龍）、
+    Personal AGI ランタイム（v2.0.9 / Protocol v2.3.0）です。単一ハーネス自律人格 `Dolls`（Aria・青龍）、
     5プロトコル対応 `/model sync`＆能力ベース動的ルーティング、フォーカスメモリ保持圧縮、画像生成・デスクトップ `frame-diff` 検証、
     `TtlLruCache`、安全閉ループ RSI-1〜4、64以上の統合テストスイートを構築しました。
   skills:
@@ -44,11 +44,11 @@ tags:
 
 ## 概要
 
-**Brain (`ryuis-brain` `v2.0.7`)**は、ターミナル・Webコクピット・メッセンジャーに常駐し、さらに任意で単一の自律人格 **Dolls（`Aria · 青龍`）** をZero Core Couplingで搭載できる **ローカルファースト Personal AGI ハーネス** です。
+**Brain (`ryuis-brain` `v2.0.9`)**は、ターミナル・Webコクピット・メッセンジャーに常駐し、さらに任意で単一の自律人格 **Dolls（`Aria · 青龍`）** をZero Core Couplingで搭載できる **ローカルファースト Personal AGI ハーネス** です。
 
 ---
 
-## v2.0.7 ＆ 最新ハードニング要点
+## v2.0.9 ＆ 最新ハードニング要点
 
 1. **単一ハーネス自律人格 `Dolls`（`Aria`）**: `dolls.db`（Anchor / Trait Vector / Belief Atoms）を `` `<= 280` `` トークンで決定論的コンパイル。`dollAllowedTools` fail-closed サンドボックス、軽量 Heartbeat（約86%削減）、`/doll rollback`、Web `#/dolls` とライブ `doll_activity` SSE を統合。
 2. **動的モデル同期 ＆ 能力ベースルーティング**: 5プロトコル対応 `/model sync`、SSRF防御、動的戦略（`balanced` / `economy` / `flagship` / `local`）、`CircuitBreaker` 30分永久エラー隔離を実装。
@@ -57,8 +57,12 @@ tags:
 
 ---
 
+## 現在の開発
+
+現在の開発ではハーネスとプラグインを単一ワークスペースに集約し、Dolls の永続的な意図・復旧と制限付き自律実行、適応型 BASIC 実行、観測結果に基づくデスクトップ操作を強化しています。公開 npm リリースは 2.0.9 で、最新変更は検証中です。
+
 ## リンク
 
 - GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
 - NPM Package: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)
-- **ステータス**: プロダクション v2.0.7 (Brain XML Protocol v2.3.0 / Aria Dolls)
+- **ステータス**: 公開 npm バージョン 2.0.9、継続開発中

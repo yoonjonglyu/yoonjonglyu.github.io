@@ -41,8 +41,8 @@ const ArticleLinkConainer = styled.div`
 export interface ProjectArticleProps {
   title: string;
   content: string;
-  repository: string;
-  homepage: string;
+  repository?: string;
+  homepage?: string;
   translations?: Record<string, { title: string; content: string }>;
 }
 
@@ -65,20 +65,24 @@ const ProjectArticle: FC<ProjectArticleProps> = ({
           <Link href='/archive' style={{ textDecoration: 'none' }}>
             {t.archive.backToArchive}
           </Link>
-          <Link
-            href={repository}
-            style={{ textDecoration: 'none' }}
-            target='_blank'
-            rel='noopener noreferrer'>
-            {t.archive.github}
-          </Link>
-          <Link
-            href={homepage}
-            style={{ textDecoration: 'none' }}
-            target='_blank'
-            rel='noopener noreferrer'>
-            {t.archive.website}
-          </Link>
+          {repository && (
+            <Link
+              href={repository}
+              style={{ textDecoration: 'none' }}
+              target='_blank'
+              rel='noopener noreferrer'>
+              {t.archive.github}
+            </Link>
+          )}
+          {homepage && (
+            <Link
+              href={homepage}
+              style={{ textDecoration: 'none' }}
+              target='_blank'
+              rel='noopener noreferrer'>
+              {t.archive.website}
+            </Link>
+          )}
         </ArticleLinkConainer>
       </ArticleArea>
     </Container>

@@ -42,7 +42,7 @@ In traditional game development, core game rules and state mutations frequently 
 - **Zero Runtime Dependencies & Universal Portability**: Eliminates third-party production dependencies so the identical simulation runs in web browsers, Node.js/Bun authoritative servers, React Native, Wasm, or embedded V8 runtimes (such as Puerts in Unity/Unreal).
 - **Tree-Shakeable Subpaths & NodeNext Dual Types (`tsup`)**: Exposes `.`, `ryuis-gamecore/core`, `/combat`, `/spatial`, `/serialization`, `/ai`, `/data`, and `/react` with dual ESM/CJS bundles and paired `.d.ts`/`.d.cts` declarations compatible with `--moduleResolution NodeNext`.
 - **Tear-Free React 19 Bindings (`ryuis-gamecore/react`)**: Leverages React 19 `useSyncExternalStore` and `entity.version` snapshots (`useEntity`, `useComponent`, `useWorldEntities`) for leak-free UI updates.
-- **Rigorous Verification & Agent Tooling**: Validated by 263 Vitest unit, property, and integration tests across 30 suites plus performance benchmarks (`benchmarks/core.bench.ts`), and packaged with developer agent skills (`plugin.json`, `skills/gamecore/SKILL.md`).
+- **Rigorous Verification & Agent Tooling**: Validated by 272 Vitest unit, property, and integration tests across 31 suites plus performance benchmarks (`benchmarks/core.bench.ts`), and packaged with developer agent skills (`plugin.json`, `skills/gamecore/SKILL.md`).
 
 ## Key Features & Quick Start
 
@@ -69,6 +69,10 @@ console.log(verify.completed, verify.desynced); // true, false
 
 ### 2. Tree-Shakeable Subpath Exports
 - `ryuis-gamecore/core` · `/combat` · `/spatial` · `/serialization` · `/ai` · `/data` · `/react`
+
+## v1.2.0
+
+The 1.2.0 release preserves deleted-ID allocation, deeply isolates snapshot data, and retains time-scale and actor identity during replay. Node.js 22.12+ is required; 31 suites and 272 tests passed.
 
 ## Links
 

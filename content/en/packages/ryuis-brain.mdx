@@ -1,8 +1,8 @@
 ---
 title: 'ryuis-brain'
-description: 'Local-first Personal AGI harness (v2.0.7) featuring Aria Azure Dragon autonomous Dolls identity, dynamic vendor catalog sync & routing, multimodal vision API, RSI, and XML v2.3.0'
+description: 'Local-first Personal AGI harness (v2.0.9) featuring Aria Azure Dragon autonomous Dolls identity, dynamic vendor catalog sync & routing, multimodal vision API, RSI, and XML v2.3.0'
 period: '2026.04 - Present'
-version: '2.0.7'
+version: '2.0.9'
 stack:
   - TypeScript
   - Node.js 22+
@@ -30,9 +30,9 @@ order: 2
 
 Conventional LLM tools remain stateless chat wrappers that reset context every turn, lacking persistent memory, guarded autonomy, and multi-channel execution.
 
-**`ryuis-brain` (`v2.0.7`)** unifies a CLI REPL, Mission Control Web Cockpit, 24/7 messengers (Telegram, Slack, Discord), and an OpenAI-compatible Business AI Service API inside a portable **local-first Personal AGI harness & autonomous identity (`Aria · Azure Dragon`) runtime**.
+**`ryuis-brain` (`v2.0.9`)** unifies a CLI REPL, Mission Control Web Cockpit, 24/7 messengers (Telegram, Slack, Discord), and an OpenAI-compatible Business AI Service API inside a portable **local-first Personal AGI harness & autonomous identity (`Aria · Azure Dragon`) runtime**.
 
-## Problem Solved (v2.0.7 & Recent Upgrades)
+## Problem Solved (v2.0.9 & Recent Upgrades)
 
 - **Single-Harness Autonomous `Dolls` Identity (`Aria · Azure Dragon`)**: Decouples a persistent identity genome (`dolls.db`) and deterministic `<= 280`-token `` `<doll_identity>` `` compiler from work profiles under strict Zero Core Coupling (`0` overhead unmounted). Adds 4 pluggable drives (`curiosity`, `care`, `craft`, `order`), fail-closed `dollAllowedTools` Heartbeat sandbox (`chat` lightweight execution saving `~86%` tokens), bounded evolution (`|delta| <= 0.03` + `/doll rollback`), `#/dolls` Web Cockpit view, and live `doll_activity` SSE telemetry.
 - **Dynamic Model Catalog Sync & Capability Routing**: Replaces static model presets with 5-protocol vendor discovery (`/model sync` across `google`, `openrouter`, `anthropic`, `ollama`, `openai-compatible` with SSRF checks and soft-deprecation), live capability profiles (`balanced`, `economy`, `flagship`, `local`), 30-min permanent error quarantine (`CircuitBreaker`), and live Ollama dynamic fallback hops.
@@ -52,6 +52,10 @@ brain init && brain doctor
 brain serve 3199          # Mission Control + #/dolls + OpenAI-compat API
 brain gateway setup       # Telegram / Slack / Discord 24/7 Gateway
 ```
+
+## Current development
+
+The current development work consolidates the harness and plugins in one workspace, extends Dolls with durable bounded intentions and recovery, and adds adaptive BASIC execution with evidence-aware desktop actions. The public npm release is 2.0.9; these newer changes are under validation and are not represented as a published release.
 
 ## Links
 
