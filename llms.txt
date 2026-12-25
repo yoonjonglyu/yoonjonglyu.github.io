@@ -15,7 +15,7 @@
 
 ## Featured Works (Career & Production Apps)
 - [ABILITY: Gravity & Time](https://archive.ryuislabs.com/work/ability-gravity): Superpower-themed focus timer built on a Flutter Melos monorepo (`momenta`) with 4 timer modes, CoreTier evolution, Gravity Heatmap stats, Google Drive sync, and Quiet-Hours retention notifications.
-- [Asharyu Design System](https://archive.ryuislabs.com/work/asharyu-design): Cross-framework design system with `asharyu-design-token@2.1.1` published on npm; Web Components (`asharyu-design-web@1.0.0`) and React adapter (`asharyu-design-react@1.0.0`) prepared but not yet npm-published. [Public source](https://github.com/yoonjonglyu/asharyu-design-public).
+- [Asharyu Design System](https://archive.ryuislabs.com/work/asharyu-design): Cross-framework design system with three npm-published packages: [asharyu-design-token@2.1.2](https://www.npmjs.com/package/asharyu-design-token), [asharyu-design-web@1.0.0](https://www.npmjs.com/package/asharyu-design-web) (Web Components), and [asharyu-design-react@1.0.0](https://www.npmjs.com/package/asharyu-design-react) (React adapter). [Public source](https://github.com/yoonjonglyu/asharyu-design-public).
 - [SeedVault](https://archive.ryuislabs.com/work/seedvault): On-device zero-knowledge security vault (`v1.0.4`) with crypto-agile PQC-ready `@seedvault/crypto-core@0.2.0` (Argon2id + AES-256-GCM + `rotateMasterKeySlot`), Android BiometricPrompt unlock, `FLAG_SECURE`, and `allowBackup=false`, released on Google Play (`com.ryuislabs.seedvault`).
 - [Brain — Personal AGI Runtime](https://archive.ryuislabs.com/work/brain): Local-first Personal AGI harness (`v2.0.10` / XML Protocol `v2.3.0`) featuring `Aria` autonomous Dolls identity, dynamic vendor catalog sync & capability routing, multimodal OpenAI-compat gateway, RSI-1~4, and 64+ hermetic test suites.
 - [ABILITY: DaoXin](https://archive.ryuislabs.com/work/daoxin): Eastern cultivation philosophy routine & mindfulness tracker (`v2.2.0`) featuring upgradable techniques, 24 classical Hwadu sayings, 140-char sealed reflections, breathing recovery rituals, Google Drive backup, and Capacitor 8 notifications.
@@ -31,7 +31,9 @@
 - [MemoFlow Project](https://archive.ryuislabs.com/archive/project/memo): Technical analysis of `v2.0.8` IndexedDB repository, block-level LWW Smart Sync, rollback snapshots, and `isa-react-memo@1.0.0`.
 
 ## Open Source Packages
-- [asharyu-design-token](https://archive.ryuislabs.com/archive/package/asharyu-design): Core color, typography, and spacing tokens for engineering UIs (`v2.1.1`, published on npm).
+- [asharyu-design-token](https://archive.ryuislabs.com/archive/package/asharyu-design): Core color, typography, and spacing tokens for engineering UIs (`v2.1.2`, published on npm).
+- [asharyu-design-web](https://www.npmjs.com/package/asharyu-design-web): Web Components core (`v1.0.0`, published on npm).
+- [asharyu-design-react](https://www.npmjs.com/package/asharyu-design-react): React adapter (`v1.0.0`, published on npm).
 - [ryuis-brain](https://archive.ryuislabs.com/archive/package/ryuis-brain): Local-first Personal AGI (`v2.0.10`) agent harness & CLI runtime with `Aria` Dolls autonomous identity, `/model sync` capability routing, multimodal OpenAI-compat API, HITL & Hardline Blocklist security, closed-loop RSI, and 24/7 gateways.
 - [ryuis-gamecore](https://archive.ryuislabs.com/archive/package/ryuis-gamecore): Zero-dependency, headless deterministic ECS game state & simulation engine with CommandBus, FixedStepRunner, combat/stat pipelines, delta-sync, rollback reconciliation, and HMAC save integrity.
 - [isa-auth](https://archive.ryuislabs.com/archive/package/isa-auth): Unified, framework-agnostic authentication suite supporting 11 providers (OAuth, Web3 SIWE, World ID, Passkey), RBAC guards, BFF server (`isa-auth-server`), and MCP server (`isa-auth-mcp`).

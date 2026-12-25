@@ -54,7 +54,7 @@
 - **Role**: UI Architect
 - **Stack**: TypeScript, Web Components, CSS Variables, npm package.
 - **Concept**: Systematic design tokens establishing dark-themed engineering palettes, modular spacing, and typography scales across multiple products.
-- **Release status**: `asharyu-design-token@2.1.1` is published on npm. `asharyu-design-web@1.0.0` and `asharyu-design-react@1.0.0` are prepared packages and are not yet published on npm.
+- **Release status**: All three packages are published on npm: [asharyu-design-token@2.1.2](https://www.npmjs.com/package/asharyu-design-token), [asharyu-design-web@1.0.0](https://www.npmjs.com/package/asharyu-design-web), and [asharyu-design-react@1.0.0](https://www.npmjs.com/package/asharyu-design-react).
 - **Public source:** https://github.com/yoonjonglyu/asharyu-design-public
 - **URL**: https://archive.ryuislabs.com/work/asharyu-design
 
