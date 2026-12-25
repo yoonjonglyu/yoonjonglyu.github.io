@@ -1,139 +1,139 @@
 1:"$Sreact.fragment"
-2:I[1767,["344","static/chunks/344-7800b26042c261a1.js","500","static/chunks/500-ede29cb3bc8a7d4a.js","787","static/chunks/app/archive/project/%5Bslug%5D/page-a77399754dbeadd7.js"],"default"]
+2:I[1767,["344","static/chunks/344-7800b26042c261a1.js","500","static/chunks/500-ede29cb3bc8a7d4a.js","787","static/chunks/app/archive/project/%5Bslug%5D/page-939eb6b615c24b46.js"],"default"]
 9:I[484,[],"OutletBoundary"]
 a:"$Sreact.suspense"
-3:T1f3c,var Component=(()=>{var u=Object.create;var l=Object.defineProperty;var g=Object.getOwnPropertyDescriptor;var p=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,y=Object.prototype.hasOwnProperty;var f=(n,e)=>()=>{try{return e||n((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},b=(n,e)=>{for(var r in e)l(n,r,{get:e[r],enumerable:!0})},c=(n,e,r,o)=>{if(e&&typeof e=="object"||typeof e=="function")for(let t of p(e))!y.call(n,t)&&t!==r&&l(n,t,{get:()=>e[t],enumerable:!(o=g(e,t))||o.enumerable});return n};var v=(n,e,r)=>(r=n!=null?u(m(n)):{},c(e||!n||!n.__esModule?l(r,"default",{value:n,enumerable:!0}):r,n)),S=n=>c(l({},"__esModule",{value:!0}),n);var a=f((L,s)=>{s.exports=_jsx_runtime});var w={};b(w,{default:()=>h,frontmatter:()=>A});var i=v(a()),A={title:"RyuisLabs",description:"Official engineering web platform showcasing privacy-preserving STATUS engine based on on-device AI vision & zero-knowledge proofs and deep-tech indie products",period:"2026 \u2013 Present",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"Solo Founder & Engineer",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function d(n){let e={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...n.components};return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(e.h1,{children:"\u{1F310} RyuisLabs: Deep-Tech Indie Studio Web Platform"}),`
-`,(0,i.jsxs)(e.blockquote,{children:[`
-`,(0,i.jsxs)(e.p,{children:[(0,i.jsx)(e.em,{children:'"Behind every achievement lies an unrelenting, deliberate process."'}),(0,i.jsx)(e.br,{}),`
-`,(0,i.jsx)(e.em,{children:'"We do not rely on chance. Business success and system operations are the deliberate results of engineered causality."'})]}),`
+3:T1f42,var Component=(()=>{var u=Object.create;var l=Object.defineProperty;var p=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var b=(i,e)=>()=>{try{return e||i((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},y=(i,e)=>{for(var r in e)l(i,r,{get:e[r],enumerable:!0})},o=(i,e,r,a)=>{if(e&&typeof e=="object"||typeof e=="function")for(let t of g(e))!f.call(i,t)&&t!==r&&l(i,t,{get:()=>e[t],enumerable:!(a=p(e,t))||a.enumerable});return i};var v=(i,e,r)=>(r=i!=null?u(m(i)):{},o(e||!i||!i.__esModule?l(r,"default",{value:i,enumerable:!0}):r,i)),S=i=>o(l({},"__esModule",{value:!0}),i);var c=b((x,s)=>{s.exports=_jsx_runtime});var T={};y(T,{default:()=>h,frontmatter:()=>A});var n=v(c()),A={title:"RyuisLabs",description:"Official engineering platform for the developing STATUS training interface and RyuisLabs products",period:"2026 \u2013 Present",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"Solo Founder & Engineer",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function d(i){let e={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...i.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(e.h1,{children:"\u{1F310} RyuisLabs: Deep-Tech Indie Studio Web Platform"}),`
+`,(0,n.jsxs)(e.blockquote,{children:[`
+`,(0,n.jsxs)(e.p,{children:[(0,n.jsx)(e.em,{children:'"Behind every achievement lies an unrelenting, deliberate process."'}),(0,n.jsx)(e.br,{}),`
+`,(0,n.jsx)(e.em,{children:'"We do not rely on chance. Business success and system operations are the deliberate results of engineered causality."'})]}),`
 `]}),`
-`,(0,i.jsxs)(e.p,{children:[(0,i.jsx)(e.strong,{children:"RyuisLabs"})," is the official engineering web platform dedicated to articulating the technical architecture, business tiers, and product portfolio of RyuisLabs\u2014including the flagship ",(0,i.jsx)(e.strong,{children:(0,i.jsx)(e.code,{children:"RYUis : STATUS"})})," on-device AI vision verification engine, the ABILITY productivity series, MemoFlow, and SeedVault."]}),`
-`,(0,i.jsx)(e.p,{children:"Engineered to discard the transient feel of generic developer portfolios, the platform evokes the gravitas and procedural legitimacy of architectural blueprints."}),`
-`,(0,i.jsx)(e.hr,{}),`
-`,(0,i.jsx)(e.h2,{children:"Brand Identity & Aesthetic Philosophy"}),`
-`,(0,i.jsxs)(e.p,{children:["As an indie deep-tech studio, RyuisLabs pioneers ",(0,i.jsx)(e.strong,{children:'"technologies that substantiate human focus and physical mastery into verifiable data."'})]}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"The Blueprint Aesthetics"}),": Deep dark base (",(0,i.jsx)(e.code,{children:"bg-zinc-950"}),") paired with subtle engineering grid lines, creating a determined, high-precision visual atmosphere."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Procedural Legitimacy"}),": Avoiding emotional hyperbole, the platform maintains a rigorous, structured engineering tone centered around causality and system architecture."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Global Reach by Design"}),": Built from day one with a 4-language (KO, EN, JA, ZH-TW) subpath SSG architecture to facilitate international enterprise and consumer relationships."]}),`
+`,(0,n.jsxs)(e.p,{children:[(0,n.jsx)(e.strong,{children:"RyuisLabs"})," is the official engineering web platform for its developing RYUis : STATUS training interface and independent products, including the ABILITY series, MemoFlow and SeedVault."]}),`
+`,(0,n.jsx)(e.p,{children:"Engineered to discard the transient feel of generic developer portfolios, the platform evokes the gravitas and procedural legitimacy of architectural blueprints."}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsx)(e.h2,{children:"Brand Identity & Aesthetic Philosophy"}),`
+`,(0,n.jsxs)(e.p,{children:["As an indie deep-tech studio, RyuisLabs pioneers ",(0,n.jsx)(e.strong,{children:'"technologies that substantiate human focus and physical mastery into verifiable data."'})]}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"The Blueprint Aesthetics"}),": Deep dark base (",(0,n.jsx)(e.code,{children:"bg-zinc-950"}),") paired with subtle engineering grid lines, creating a determined, high-precision visual atmosphere."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Procedural Legitimacy"}),": Avoiding emotional hyperbole, the platform maintains a rigorous, structured engineering tone centered around causality and system architecture."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Global Reach by Design"}),": Built from day one with a 4-language (KO, EN, JA, ZH-TW) subpath SSG architecture to facilitate international enterprise and consumer relationships."]}),`
 `]}),`
-`,(0,i.jsx)(e.hr,{}),`
-`,(0,i.jsx)(e.h2,{children:"Core Flagship & Product Ecosystem"}),`
-`,(0,i.jsxs)(e.h3,{children:["1. Flagship Engine: ",(0,i.jsx)(e.code,{children:"RYUis : STATUS"})]}),`
-`,(0,i.jsx)(e.p,{children:"A privacy-preserving status interface that verifies focus and physical exercise through on-device AI vision:"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"MODULE_01 / FOCUS_VISION"}),": Eye-tracking pipeline determining Pure Focus Time without video retention."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"MODULE_02 / PHYSICAL_VISION"}),": Pose estimation tracking joint flexion angles and repetition fidelity."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"MODULE_03 / ZERO_KNOWLEDGE_LOG"}),": Raw video streams are purged immediately post-inference; only cryptographic statistical vectors are retained."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Commercial Tiers"}),": B2C (Personal training logs), B2B2C (Third-party verification reports for tutors/coaches), B2B (Licensing verification SDK/APIs for study spaces and gym facilities)."]}),`
-`]}),`
-`,(0,i.jsx)(e.h3,{children:"2. Product Showcase"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"ABILITY Series"}),":",`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"ABILITY: Gravity & Time"}),": Sci-fi themed focus timer utilizing Wakelock and native alarm precision."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"ABILITY: DaoXin"}),": Eastern cultivation habit tracker powered by React, Jotai, and pure vanilla CSS."]}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsx)(e.h2,{children:"Core Flagship & Product Ecosystem"}),`
+`,(0,n.jsxs)(e.h3,{children:["1. Flagship Engine: ",(0,n.jsx)(e.code,{children:"RYUis : STATUS"})]}),`
+`,(0,n.jsx)(e.p,{children:"A personal progress and skill-training interface; service foundations implemented, not a production launch. Tracks training logs and estimated focus from on-device observations with explicit self-report and observed evidence distinctions. Account-scoped offline retries, idempotent submissions, audited proof chains and credential snapshots strengthen the service foundation. Hardware attestation, external payments and real-world calibration remain prerequisites for production."}),`
+`,(0,n.jsx)(e.h3,{children:"2. Product Showcase"}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"ABILITY Series"}),":",`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.code,{children:"ABILITY: Gravity & Time"}),": Sci-fi themed focus timer utilizing Wakelock and native alarm precision."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.code,{children:"ABILITY: DaoXin"}),": Eastern cultivation habit tracker powered by React, Jotai, and pure vanilla CSS."]}),`
 `]}),`
 `]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Standalone Utilities"}),":",`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"MemoFlow"}),": Volatile, offline-first PWA planner."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"SeedVault"}),": Military-grade local zero-knowledge vault utilizing Argon2id and AES-256-GCM."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Standalone Utilities"}),":",`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.code,{children:"MemoFlow"}),": Volatile, offline-first PWA planner."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.code,{children:"SeedVault"}),": Military-grade local zero-knowledge vault utilizing Argon2id and AES-256-GCM."]}),`
 `]}),`
 `]}),`
 `]}),`
-`,(0,i.jsx)(e.hr,{}),`
-`,(0,i.jsx)(e.h2,{children:"Frontend Architecture Highlights"}),`
-`,(0,i.jsxs)(e.h3,{children:["1. Subpath-Based Static Routing i18n (",(0,i.jsx)(e.code,{children:"/[lang]/..."}),")"]}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:["Employs Next.js 16 App Router ",(0,i.jsx)(e.code,{children:"generateStaticParams()"})," to pre-render all 34 localized routes statically at build time."]}),`
-`,(0,i.jsxs)(e.li,{children:["Edge middleware dynamically detects user language preferences via ",(0,i.jsx)(e.code,{children:"Accept-Language"})," headers and routes to localized canonical subpaths."]}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsx)(e.h2,{children:"Frontend Architecture Highlights"}),`
+`,(0,n.jsxs)(e.h3,{children:["1. Subpath-Based Static Routing i18n (",(0,n.jsx)(e.code,{children:"/[lang]/..."}),")"]}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:["Employs Next.js 16 App Router ",(0,n.jsx)(e.code,{children:"generateStaticParams()"})," to pre-render all 36 localized routes statically at build time."]}),`
+`,(0,n.jsxs)(e.li,{children:["Edge middleware dynamically detects user language preferences via ",(0,n.jsx)(e.code,{children:"Accept-Language"})," headers and routes to localized canonical subpaths."]}),`
 `]}),`
-`,(0,i.jsx)(e.h3,{children:"2. Zero-Overhead Styling"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:["Harmonies between Tailwind CSS 4 and scoped ",(0,i.jsx)(e.code,{children:"*.module.css"})," modules prevent global cascade contamination while delivering 60fps rendering speeds."]}),`
-`,(0,i.jsxs)(e.li,{children:["Designed with high-density mobile breakpoints (",(0,i.jsx)(e.code,{children:"420px"}),") ensuring engineering blueprints scale cleanly down to mobile screens."]}),`
+`,(0,n.jsx)(e.h3,{children:"2. Zero-Overhead Styling"}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:["Harmonies between Tailwind CSS 4 and scoped ",(0,n.jsx)(e.code,{children:"*.module.css"})," modules prevent global cascade contamination while delivering 60fps rendering speeds."]}),`
+`,(0,n.jsxs)(e.li,{children:["Designed with high-density mobile breakpoints (",(0,n.jsx)(e.code,{children:"420px"}),") ensuring engineering blueprints scale cleanly down to mobile screens."]}),`
 `]}),`
-`,(0,i.jsx)(e.h3,{children:"3. Motion & Accessibility"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:["Respects ",(0,i.jsx)(e.code,{children:"prefers-reduced-motion"})," to bypass terminal boot animations for users preferring reduced sensory input."]}),`
-`,(0,i.jsxs)(e.li,{children:["Lightweight ",(0,i.jsx)(e.code,{children:"IntersectionObserver"})," reveal primitives providing smooth, performance-neutral page transitions."]}),`
+`,(0,n.jsx)(e.h3,{children:"3. Motion & Accessibility"}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:["Respects ",(0,n.jsx)(e.code,{children:"prefers-reduced-motion"})," to bypass terminal boot animations for users preferring reduced sensory input."]}),`
+`,(0,n.jsxs)(e.li,{children:["Lightweight ",(0,n.jsx)(e.code,{children:"IntersectionObserver"})," reveal primitives providing smooth, performance-neutral page transitions."]}),`
 `]}),`
-`,(0,i.jsx)(e.hr,{}),`
-`,(0,i.jsx)(e.h2,{children:"Links"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Official Platform"}),": ",(0,i.jsx)(e.a,{href:"https://ryuislabs.com",children:"https://ryuislabs.com"})]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Repository"}),": ",(0,i.jsx)(e.a,{href:"https://github.com/yoonjonglyu/ryuislabs",children:"https://github.com/yoonjonglyu/ryuislabs"})]}),`
-`]})]})}function h(n={}){let{wrapper:e}=n.components||{};return e?(0,i.jsx)(e,{...n,children:(0,i.jsx)(d,{...n})}):d(n)}return S(w);})();
-;return Component;4:T1f3c,var Component=(()=>{var u=Object.create;var l=Object.defineProperty;var g=Object.getOwnPropertyDescriptor;var p=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,y=Object.prototype.hasOwnProperty;var f=(n,e)=>()=>{try{return e||n((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},b=(n,e)=>{for(var r in e)l(n,r,{get:e[r],enumerable:!0})},c=(n,e,r,o)=>{if(e&&typeof e=="object"||typeof e=="function")for(let t of p(e))!y.call(n,t)&&t!==r&&l(n,t,{get:()=>e[t],enumerable:!(o=g(e,t))||o.enumerable});return n};var v=(n,e,r)=>(r=n!=null?u(m(n)):{},c(e||!n||!n.__esModule?l(r,"default",{value:n,enumerable:!0}):r,n)),S=n=>c(l({},"__esModule",{value:!0}),n);var a=f((L,s)=>{s.exports=_jsx_runtime});var w={};b(w,{default:()=>h,frontmatter:()=>A});var i=v(a()),A={title:"RyuisLabs",description:"Official engineering web platform showcasing privacy-preserving STATUS engine based on on-device AI vision & zero-knowledge proofs and deep-tech indie products",period:"2026 \u2013 Present",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"Solo Founder & Engineer",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function d(n){let e={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...n.components};return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(e.h1,{children:"\u{1F310} RyuisLabs: Deep-Tech Indie Studio Web Platform"}),`
-`,(0,i.jsxs)(e.blockquote,{children:[`
-`,(0,i.jsxs)(e.p,{children:[(0,i.jsx)(e.em,{children:'"Behind every achievement lies an unrelenting, deliberate process."'}),(0,i.jsx)(e.br,{}),`
-`,(0,i.jsx)(e.em,{children:'"We do not rely on chance. Business success and system operations are the deliberate results of engineered causality."'})]}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsx)(e.h2,{children:"Development status"}),`
+`,(0,n.jsx)(e.p,{children:"ABILITY series scripture reading and contemplative practice app \u2014 coming soon. A reading and practice experience for classical texts across Korean, English, Japanese and Traditional Chinese. Interface and reading-language preferences are independent, and search displays the matched language. Web and mobile are under development; no public release date or store purchase is announced."}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"/archive/project/status",children:"STATUS"})}),`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"/archive/project/logospath",children:"ABILITY: LogosPath"})}),`
 `]}),`
-`,(0,i.jsxs)(e.p,{children:[(0,i.jsx)(e.strong,{children:"RyuisLabs"})," is the official engineering web platform dedicated to articulating the technical architecture, business tiers, and product portfolio of RyuisLabs\u2014including the flagship ",(0,i.jsx)(e.strong,{children:(0,i.jsx)(e.code,{children:"RYUis : STATUS"})})," on-device AI vision verification engine, the ABILITY productivity series, MemoFlow, and SeedVault."]}),`
-`,(0,i.jsx)(e.p,{children:"Engineered to discard the transient feel of generic developer portfolios, the platform evokes the gravitas and procedural legitimacy of architectural blueprints."}),`
-`,(0,i.jsx)(e.hr,{}),`
-`,(0,i.jsx)(e.h2,{children:"Brand Identity & Aesthetic Philosophy"}),`
-`,(0,i.jsxs)(e.p,{children:["As an indie deep-tech studio, RyuisLabs pioneers ",(0,i.jsx)(e.strong,{children:'"technologies that substantiate human focus and physical mastery into verifiable data."'})]}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"The Blueprint Aesthetics"}),": Deep dark base (",(0,i.jsx)(e.code,{children:"bg-zinc-950"}),") paired with subtle engineering grid lines, creating a determined, high-precision visual atmosphere."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Procedural Legitimacy"}),": Avoiding emotional hyperbole, the platform maintains a rigorous, structured engineering tone centered around causality and system architecture."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Global Reach by Design"}),": Built from day one with a 4-language (KO, EN, JA, ZH-TW) subpath SSG architecture to facilitate international enterprise and consumer relationships."]}),`
+`,(0,n.jsx)(e.h2,{children:"Links"}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Official Platform"}),": ",(0,n.jsx)(e.a,{href:"https://ryuislabs.com",children:"https://ryuislabs.com"})]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Repository"}),": ",(0,n.jsx)(e.a,{href:"https://github.com/yoonjonglyu/ryuislabs",children:"https://github.com/yoonjonglyu/ryuislabs"})]}),`
+`]})]})}function h(i={}){let{wrapper:e}=i.components||{};return e?(0,n.jsx)(e,{...i,children:(0,n.jsx)(d,{...i})}):d(i)}return S(T);})();
+;return Component;4:T1f42,var Component=(()=>{var u=Object.create;var l=Object.defineProperty;var p=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var b=(i,e)=>()=>{try{return e||i((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}},y=(i,e)=>{for(var r in e)l(i,r,{get:e[r],enumerable:!0})},o=(i,e,r,a)=>{if(e&&typeof e=="object"||typeof e=="function")for(let t of g(e))!f.call(i,t)&&t!==r&&l(i,t,{get:()=>e[t],enumerable:!(a=p(e,t))||a.enumerable});return i};var v=(i,e,r)=>(r=i!=null?u(m(i)):{},o(e||!i||!i.__esModule?l(r,"default",{value:i,enumerable:!0}):r,i)),S=i=>o(l({},"__esModule",{value:!0}),i);var c=b((x,s)=>{s.exports=_jsx_runtime});var T={};y(T,{default:()=>h,frontmatter:()=>A});var n=v(c()),A={title:"RyuisLabs",description:"Official engineering platform for the developing STATUS training interface and RyuisLabs products",period:"2026 \u2013 Present",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"Solo Founder & Engineer",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function d(i){let e={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...i.components};return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(e.h1,{children:"\u{1F310} RyuisLabs: Deep-Tech Indie Studio Web Platform"}),`
+`,(0,n.jsxs)(e.blockquote,{children:[`
+`,(0,n.jsxs)(e.p,{children:[(0,n.jsx)(e.em,{children:'"Behind every achievement lies an unrelenting, deliberate process."'}),(0,n.jsx)(e.br,{}),`
+`,(0,n.jsx)(e.em,{children:'"We do not rely on chance. Business success and system operations are the deliberate results of engineered causality."'})]}),`
 `]}),`
-`,(0,i.jsx)(e.hr,{}),`
-`,(0,i.jsx)(e.h2,{children:"Core Flagship & Product Ecosystem"}),`
-`,(0,i.jsxs)(e.h3,{children:["1. Flagship Engine: ",(0,i.jsx)(e.code,{children:"RYUis : STATUS"})]}),`
-`,(0,i.jsx)(e.p,{children:"A privacy-preserving status interface that verifies focus and physical exercise through on-device AI vision:"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"MODULE_01 / FOCUS_VISION"}),": Eye-tracking pipeline determining Pure Focus Time without video retention."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"MODULE_02 / PHYSICAL_VISION"}),": Pose estimation tracking joint flexion angles and repetition fidelity."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"MODULE_03 / ZERO_KNOWLEDGE_LOG"}),": Raw video streams are purged immediately post-inference; only cryptographic statistical vectors are retained."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Commercial Tiers"}),": B2C (Personal training logs), B2B2C (Third-party verification reports for tutors/coaches), B2B (Licensing verification SDK/APIs for study spaces and gym facilities)."]}),`
+`,(0,n.jsxs)(e.p,{children:[(0,n.jsx)(e.strong,{children:"RyuisLabs"})," is the official engineering web platform for its developing RYUis : STATUS training interface and independent products, including the ABILITY series, MemoFlow and SeedVault."]}),`
+`,(0,n.jsx)(e.p,{children:"Engineered to discard the transient feel of generic developer portfolios, the platform evokes the gravitas and procedural legitimacy of architectural blueprints."}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsx)(e.h2,{children:"Brand Identity & Aesthetic Philosophy"}),`
+`,(0,n.jsxs)(e.p,{children:["As an indie deep-tech studio, RyuisLabs pioneers ",(0,n.jsx)(e.strong,{children:'"technologies that substantiate human focus and physical mastery into verifiable data."'})]}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"The Blueprint Aesthetics"}),": Deep dark base (",(0,n.jsx)(e.code,{children:"bg-zinc-950"}),") paired with subtle engineering grid lines, creating a determined, high-precision visual atmosphere."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Procedural Legitimacy"}),": Avoiding emotional hyperbole, the platform maintains a rigorous, structured engineering tone centered around causality and system architecture."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Global Reach by Design"}),": Built from day one with a 4-language (KO, EN, JA, ZH-TW) subpath SSG architecture to facilitate international enterprise and consumer relationships."]}),`
 `]}),`
-`,(0,i.jsx)(e.h3,{children:"2. Product Showcase"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"ABILITY Series"}),":",`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"ABILITY: Gravity & Time"}),": Sci-fi themed focus timer utilizing Wakelock and native alarm precision."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"ABILITY: DaoXin"}),": Eastern cultivation habit tracker powered by React, Jotai, and pure vanilla CSS."]}),`
-`]}),`
-`]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Standalone Utilities"}),":",`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"MemoFlow"}),": Volatile, offline-first PWA planner."]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.code,{children:"SeedVault"}),": Military-grade local zero-knowledge vault utilizing Argon2id and AES-256-GCM."]}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsx)(e.h2,{children:"Core Flagship & Product Ecosystem"}),`
+`,(0,n.jsxs)(e.h3,{children:["1. Flagship Engine: ",(0,n.jsx)(e.code,{children:"RYUis : STATUS"})]}),`
+`,(0,n.jsx)(e.p,{children:"A personal progress and skill-training interface; service foundations implemented, not a production launch. Tracks training logs and estimated focus from on-device observations with explicit self-report and observed evidence distinctions. Account-scoped offline retries, idempotent submissions, audited proof chains and credential snapshots strengthen the service foundation. Hardware attestation, external payments and real-world calibration remain prerequisites for production."}),`
+`,(0,n.jsx)(e.h3,{children:"2. Product Showcase"}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"ABILITY Series"}),":",`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.code,{children:"ABILITY: Gravity & Time"}),": Sci-fi themed focus timer utilizing Wakelock and native alarm precision."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.code,{children:"ABILITY: DaoXin"}),": Eastern cultivation habit tracker powered by React, Jotai, and pure vanilla CSS."]}),`
 `]}),`
 `]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Standalone Utilities"}),":",`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.code,{children:"MemoFlow"}),": Volatile, offline-first PWA planner."]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.code,{children:"SeedVault"}),": Military-grade local zero-knowledge vault utilizing Argon2id and AES-256-GCM."]}),`
 `]}),`
-`,(0,i.jsx)(e.hr,{}),`
-`,(0,i.jsx)(e.h2,{children:"Frontend Architecture Highlights"}),`
-`,(0,i.jsxs)(e.h3,{children:["1. Subpath-Based Static Routing i18n (",(0,i.jsx)(e.code,{children:"/[lang]/..."}),")"]}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:["Employs Next.js 16 App Router ",(0,i.jsx)(e.code,{children:"generateStaticParams()"})," to pre-render all 34 localized routes statically at build time."]}),`
-`,(0,i.jsxs)(e.li,{children:["Edge middleware dynamically detects user language preferences via ",(0,i.jsx)(e.code,{children:"Accept-Language"})," headers and routes to localized canonical subpaths."]}),`
 `]}),`
-`,(0,i.jsx)(e.h3,{children:"2. Zero-Overhead Styling"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:["Harmonies between Tailwind CSS 4 and scoped ",(0,i.jsx)(e.code,{children:"*.module.css"})," modules prevent global cascade contamination while delivering 60fps rendering speeds."]}),`
-`,(0,i.jsxs)(e.li,{children:["Designed with high-density mobile breakpoints (",(0,i.jsx)(e.code,{children:"420px"}),") ensuring engineering blueprints scale cleanly down to mobile screens."]}),`
 `]}),`
-`,(0,i.jsx)(e.h3,{children:"3. Motion & Accessibility"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:["Respects ",(0,i.jsx)(e.code,{children:"prefers-reduced-motion"})," to bypass terminal boot animations for users preferring reduced sensory input."]}),`
-`,(0,i.jsxs)(e.li,{children:["Lightweight ",(0,i.jsx)(e.code,{children:"IntersectionObserver"})," reveal primitives providing smooth, performance-neutral page transitions."]}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsx)(e.h2,{children:"Frontend Architecture Highlights"}),`
+`,(0,n.jsxs)(e.h3,{children:["1. Subpath-Based Static Routing i18n (",(0,n.jsx)(e.code,{children:"/[lang]/..."}),")"]}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:["Employs Next.js 16 App Router ",(0,n.jsx)(e.code,{children:"generateStaticParams()"})," to pre-render all 36 localized routes statically at build time."]}),`
+`,(0,n.jsxs)(e.li,{children:["Edge middleware dynamically detects user language preferences via ",(0,n.jsx)(e.code,{children:"Accept-Language"})," headers and routes to localized canonical subpaths."]}),`
 `]}),`
-`,(0,i.jsx)(e.hr,{}),`
-`,(0,i.jsx)(e.h2,{children:"Links"}),`
-`,(0,i.jsxs)(e.ul,{children:[`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Official Platform"}),": ",(0,i.jsx)(e.a,{href:"https://ryuislabs.com",children:"https://ryuislabs.com"})]}),`
-`,(0,i.jsxs)(e.li,{children:[(0,i.jsx)(e.strong,{children:"Repository"}),": ",(0,i.jsx)(e.a,{href:"https://github.com/yoonjonglyu/ryuislabs",children:"https://github.com/yoonjonglyu/ryuislabs"})]}),`
-`]})]})}function h(n={}){let{wrapper:e}=n.components||{};return e?(0,i.jsx)(e,{...n,children:(0,i.jsx)(d,{...n})}):d(n)}return S(w);})();
-;return Component;5:T24c4,var Component=(()=>{var a=Object.create;var c=Object.defineProperty;var g=Object.getOwnPropertyDescriptor;var m=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,S=Object.prototype.hasOwnProperty;var b=(i,n)=>()=>{try{return n||i((n={exports:{}}).exports,n),n.exports}catch(r){throw n=0,r}},y=(i,n)=>{for(var r in n)c(i,r,{get:n[r],enumerable:!0})},o=(i,n,r,h)=>{if(n&&typeof n=="object"||typeof n=="function")for(let l of m(n))!S.call(i,l)&&l!==r&&c(i,l,{get:()=>n[l],enumerable:!(h=g(n,l))||h.enumerable});return i};var I=(i,n,r)=>(r=i!=null?a(p(i)):{},o(n||!i||!i.__esModule?c(r,"default",{value:i,enumerable:!0}):r,i)),A=i=>o(c({},"__esModule",{value:!0}),i);var d=b((x,t)=>{t.exports=_jsx_runtime});var L={};y(L,{default:()=>u,frontmatter:()=>T});var e=I(d()),T={title:"RyuisLabs (\u30EA\u30E5\u30A4\u30BA\u30E9\u30DC)",description:"\u30AA\u30F3\u30C7\u30D0\u30A4\u30B9AI\u30D3\u30B8\u30E7\u30F3\u3068\u30BC\u30ED\u77E5\u8B58\u8A3C\u660E\u306B\u57FA\u3065\u304F\u30D7\u30E9\u30A4\u30D0\u30B7\u30FC\u4FDD\u8B77\u578B\u30B9\u30C6\u30FC\u30BF\u30B9\u30A8\u30F3\u30B8\u30F3\uFF08STATUS\uFF09\u304A\u3088\u3073\u30C7\u30A3\u30FC\u30D7\u30C6\u30C3\u30AF\u88FD\u54C1\u7FA4\u3092\u7D71\u62EC\u3059\u308B\u516C\u5F0F\u30A8\u30F3\u30B8\u30CB\u30A2\u30EA\u30F3\u30B0Web\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0",period:"2026 \u2013 \u73FE\u5728",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"\u500B\u4EBA\u30D5\u30A1\u30A6\u30F3\u30C0\u30FC\uFF06\u30A8\u30F3\u30B8\u30CB\u30A2",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function s(i){let n={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...i.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(n.h1,{children:"\u{1F310} RyuisLabs: \u30C7\u30A3\u30FC\u30D7\u30C6\u30C3\u30AF\u30FB\u30A4\u30F3\u30C7\u30A3\u30FC\u30B9\u30BF\u30B8\u30AA Web\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0"}),`
+`,(0,n.jsx)(e.h3,{children:"2. Zero-Overhead Styling"}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:["Harmonies between Tailwind CSS 4 and scoped ",(0,n.jsx)(e.code,{children:"*.module.css"})," modules prevent global cascade contamination while delivering 60fps rendering speeds."]}),`
+`,(0,n.jsxs)(e.li,{children:["Designed with high-density mobile breakpoints (",(0,n.jsx)(e.code,{children:"420px"}),") ensuring engineering blueprints scale cleanly down to mobile screens."]}),`
+`]}),`
+`,(0,n.jsx)(e.h3,{children:"3. Motion & Accessibility"}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:["Respects ",(0,n.jsx)(e.code,{children:"prefers-reduced-motion"})," to bypass terminal boot animations for users preferring reduced sensory input."]}),`
+`,(0,n.jsxs)(e.li,{children:["Lightweight ",(0,n.jsx)(e.code,{children:"IntersectionObserver"})," reveal primitives providing smooth, performance-neutral page transitions."]}),`
+`]}),`
+`,(0,n.jsx)(e.hr,{}),`
+`,(0,n.jsx)(e.h2,{children:"Development status"}),`
+`,(0,n.jsx)(e.p,{children:"ABILITY series scripture reading and contemplative practice app \u2014 coming soon. A reading and practice experience for classical texts across Korean, English, Japanese and Traditional Chinese. Interface and reading-language preferences are independent, and search displays the matched language. Web and mobile are under development; no public release date or store purchase is announced."}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"/archive/project/status",children:"STATUS"})}),`
+`,(0,n.jsx)(e.li,{children:(0,n.jsx)(e.a,{href:"/archive/project/logospath",children:"ABILITY: LogosPath"})}),`
+`]}),`
+`,(0,n.jsx)(e.h2,{children:"Links"}),`
+`,(0,n.jsxs)(e.ul,{children:[`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Official Platform"}),": ",(0,n.jsx)(e.a,{href:"https://ryuislabs.com",children:"https://ryuislabs.com"})]}),`
+`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:"Repository"}),": ",(0,n.jsx)(e.a,{href:"https://github.com/yoonjonglyu/ryuislabs",children:"https://github.com/yoonjonglyu/ryuislabs"})]}),`
+`]})]})}function h(i={}){let{wrapper:e}=i.components||{};return e?(0,n.jsx)(e,{...i,children:(0,n.jsx)(d,{...i})}):d(i)}return S(T);})();
+;return Component;5:T25d5,var Component=(()=>{var u=Object.create;var h=Object.defineProperty;var p=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,b=Object.prototype.hasOwnProperty;var S=(i,n)=>()=>{try{return n||i((n={exports:{}}).exports,n),n.exports}catch(r){throw n=0,r}},y=(i,n)=>{for(var r in n)h(i,r,{get:n[r],enumerable:!0})},t=(i,n,r,c)=>{if(n&&typeof n=="object"||typeof n=="function")for(let l of g(n))!b.call(i,l)&&l!==r&&h(i,l,{get:()=>n[l],enumerable:!(c=p(n,l))||c.enumerable});return i};var T=(i,n,r)=>(r=i!=null?u(m(i)):{},t(n||!i||!i.__esModule?h(r,"default",{value:i,enumerable:!0}):r,i)),A=i=>t(h({},"__esModule",{value:!0}),i);var d=S((x,o)=>{o.exports=_jsx_runtime});var L={};y(L,{default:()=>a,frontmatter:()=>I});var e=T(d()),I={title:"RyuisLabs (\u30EA\u30E5\u30A4\u30BA\u30E9\u30DC)",description:"\u958B\u767A\u4E2D\u306E STATUS \u8A13\u7DF4\u30A4\u30F3\u30BF\u30FC\u30D5\u30A7\u30FC\u30B9\u3068 RyuisLabs \u88FD\u54C1\u3092\u7D39\u4ECB\u3059\u308B\u516C\u5F0F\u30A8\u30F3\u30B8\u30CB\u30A2\u30EA\u30F3\u30B0\u30B5\u30A4\u30C8",period:"2026 \u2013 \u73FE\u5728",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"\u500B\u4EBA\u30D5\u30A1\u30A6\u30F3\u30C0\u30FC\uFF06\u30A8\u30F3\u30B8\u30CB\u30A2",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function s(i){let n={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...i.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(n.h1,{children:"\u{1F310} RyuisLabs: \u30C7\u30A3\u30FC\u30D7\u30C6\u30C3\u30AF\u30FB\u30A4\u30F3\u30C7\u30A3\u30FC\u30B9\u30BF\u30B8\u30AA Web\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0"}),`
 `,(0,e.jsxs)(n.blockquote,{children:[`
 `,(0,e.jsxs)(n.p,{children:[(0,e.jsx)(n.em,{children:"\u300C\u3059\u3079\u3066\u306E\u6210\u679C\u306E\u88CF\u306B\u306F\u3001\u71BE\u70C8\u306A\u30D7\u30ED\u30BB\u30B9\u304C\u5B58\u5728\u3057\u307E\u3059\u3002\u300D"}),(0,e.jsx)(n.br,{}),`
 `,(0,e.jsx)(n.em,{children:"\u300C\u5076\u7136\u306B\u306F\u983C\u308A\u307E\u305B\u3093\u3002\u30D3\u30B8\u30CD\u30B9\u306E\u6210\u529F\u3082\u3001\u30B7\u30B9\u30C6\u30E0\u306E\u99C6\u52D5\u3082\u3001\u3059\u3079\u3066\u306F\u8A2D\u8A08\u3055\u308C\u305F\u56E0\u679C\u306E\u7D50\u679C\u3067\u3059\u3002\u300D"})]}),`
 `]}),`
-`,(0,e.jsxs)(n.p,{children:["**RyuisLabs\uFF08\u30EA\u30E5\u30A4\u30BA\u30E9\u30DC\uFF09",(0,e.jsx)(n.strong,{children:"\u306F\u3001\u30AA\u30F3\u30C7\u30D0\u30A4\u30B9AI\u30D3\u30B8\u30E7\u30F3\u3068\u30BC\u30ED\u77E5\u8B58\uFF08Zero-Knowledge\uFF09\u539F\u5247\u306B\u57FA\u3065\u304F\u30D7\u30E9\u30A4\u30D0\u30B7\u30FC\u4FDD\u8B77\u578B\u30B9\u30C6\u30FC\u30BF\u30B9\u691C\u8A3C\u30A8\u30F3\u30B8\u30F3"}),(0,e.jsx)(n.code,{children:"RYUis : STATUS"}),"**\u3092\u306F\u3058\u3081\u3001\u72EC\u81EA\u30D7\u30ED\u30C0\u30AF\u30C8\u7FA4\uFF08ABILITY\u30B7\u30EA\u30FC\u30BA\u3001MemoFlow\u3001SeedVault\u306A\u3069\uFF09\u306E\u30D3\u30B8\u30CD\u30B9\u3068\u6280\u8853\u4ED5\u69D8\u3092\u4F53\u7CFB\u7684\u306B\u7D39\u4ECB\u3059\u308B\u516C\u5F0F\u30A8\u30F3\u30B8\u30CB\u30A2\u30EA\u30F3\u30B0Web\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0\u3067\u3059\u3002"]}),`
+`,(0,e.jsx)(n.p,{children:"**RyuisLabs\uFF08\u30EA\u30E5\u30A4\u30BA\u30E9\u30DC\uFF09**\u306F\u3001\u958B\u767A\u4E2D\u306E RYUis : STATUS \u8A13\u7DF4\u30A4\u30F3\u30BF\u30FC\u30D5\u30A7\u30FC\u30B9\u3084 ABILITY \u30B7\u30EA\u30FC\u30BA\u3001MemoFlow\u3001SeedVault \u306A\u3069\u306E\u72EC\u7ACB\u88FD\u54C1\u3092\u7D39\u4ECB\u3059\u308B\u516C\u5F0F\u30A8\u30F3\u30B8\u30CB\u30A2\u30EA\u30F3\u30B0\u30B5\u30A4\u30C8\u3067\u3059\u3002"}),`
 `,(0,e.jsx)(n.p,{children:"\u500B\u4EBA\u306E\u7C21\u6613\u306A\u30DD\u30FC\u30C8\u30D5\u30A9\u30EA\u30AA\u611F\u3092\u6392\u9664\u3057\u3001\u30B7\u30B9\u30C6\u30E0\u306E\u9752\u5199\u771F\uFF08Blueprint\uFF09\u3092\u773A\u3081\u308B\u3088\u3046\u306A\u91CD\u539A\u306A\u4FE1\u983C\u611F\u3068\u624B\u7D9A\u304D\u7684\u6B63\u5F53\u6027\u3092\u63D0\u793A\u3059\u308B\u3088\u3046\u306B\u8A2D\u8A08\u3055\u308C\u3066\u3044\u307E\u3059\u3002"}),`
 `,(0,e.jsx)(n.hr,{}),`
 `,(0,e.jsx)(n.h2,{children:"\u30D6\u30E9\u30F3\u30C9\u30A2\u30A4\u30C7\u30F3\u30C6\u30A3\u30C6\u30A3\u3068\u8A2D\u8A08\u7F8E\u5B66"}),`
@@ -146,12 +146,7 @@ a:"$Sreact.suspense"
 `,(0,e.jsx)(n.hr,{}),`
 `,(0,e.jsx)(n.h2,{children:"\u4E3B\u8981\u30B7\u30B9\u30C6\u30E0\u3068\u30D7\u30ED\u30C0\u30AF\u30C8\u30E9\u30A4\u30F3\u30CA\u30C3\u30D7"}),`
 `,(0,e.jsxs)(n.h3,{children:["1. \u30D5\u30E9\u30C3\u30B0\u30B7\u30C3\u30D7\u30B7\u30B9\u30C6\u30E0: ",(0,e.jsx)(n.code,{children:"RYUis : STATUS"})]}),`
-`,(0,e.jsx)(n.p,{children:"\u30AA\u30F3\u30C7\u30D0\u30A4\u30B9AI\u30D3\u30B8\u30E7\u30F3\u3092\u901A\u3058\u3066\u8996\u7DDA\u3068\u95A2\u7BC0\u52D5\u4F5C\u3092\u691C\u51FA\u3057\u3001\u96C6\u4E2D\u306E\u6DF1\u3055\u3068\u904B\u52D5\u3092\u5BA2\u89B3\u7684\u306B\u8A3C\u660E\u3059\u308B\u30D7\u30E9\u30A4\u30D0\u30B7\u30FC\u4FDD\u8B77\u578B\u30B9\u30C6\u30FC\u30BF\u30B9\u753B\u9762\uFF1A"}),`
-`,(0,e.jsxs)(n.ul,{children:[`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_01 / FOCUS_VISION"}),": \u8996\u7DDA\u8FFD\u8DE1\u306B\u57FA\u3065\u304F\u7D14\u7C8B\u96C6\u4E2D\u6642\u9593\uFF08Pure Focus Time\uFF09\u306E\u7B97\u51FA\u3002"]}),`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_02 / PHYSICAL_VISION"}),": Pose Estimation\u306B\u57FA\u3065\u304F\u95A2\u7BC0\u89D2\u5EA6\u306E\u7CBE\u5BC6\u6E2C\u5B9A\u3068\u53CD\u5FA9\u56DE\u6570\u306E\u691C\u8A3C\u3002"]}),`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_03 / ZERO_KNOWLEDGE_LOG"}),": \u5143\u6620\u50CF\u306F\u30AA\u30F3\u30C7\u30D0\u30A4\u30B9\u63A8\u8AD6\u76F4\u5F8C\u306B\u7834\u68C4\u3001\u6697\u53F7\u5316\u3055\u308C\u305F\u7D71\u8A08\u30D9\u30AF\u30C8\u30EB\u306E\u307F\u3092\u4FDD\u5B58\u3002"]}),`
-`]}),`
+`,(0,e.jsx)(n.p,{children:"\u500B\u4EBA\u306E\u6210\u9577\u3068\u8A13\u7DF4\u3092\u8A18\u9332\u3059\u308B\u30B9\u30C6\u30FC\u30BF\u30B9\u753B\u9762\u3002\u30B5\u30FC\u30D3\u30B9\u57FA\u76E4\u3092\u6574\u5099\u3057\u305F\u958B\u767A\u6BB5\u968E\u3067\u3001\u6B63\u5F0F\u516C\u958B\u524D\u3067\u3059\u3002 \u7AEF\u672B\u5185\u306E\u89B3\u6E2C\u306B\u57FA\u3065\u304F\u8A13\u7DF4\u8A18\u9332\u3068\u96C6\u4E2D\u6642\u9593\u306E\u63A8\u5B9A\u3092\u63D0\u4F9B\u3057\u3001\u81EA\u5DF1\u7533\u544A\u3068\u89B3\u6E2C\u8A3C\u62E0\u3092\u533A\u5225\u3057\u307E\u3059\u3002\u30A2\u30AB\u30A6\u30F3\u30C8\u5225\u30AA\u30D5\u30E9\u30A4\u30F3\u518D\u8A66\u884C\u3001\u51AA\u7B49\u306A\u9001\u4FE1\u3001\u8A3C\u62E0\u30C1\u30A7\u30FC\u30F3\u306E\u76E3\u67FB\u3068\u8CC7\u683C\u60C5\u5831\u30B9\u30CA\u30C3\u30D7\u30B7\u30E7\u30C3\u30C8\u3092\u6574\u5099\u3057\u307E\u3057\u305F\u3002\u5B9F\u6A5F\u8A8D\u8A3C\u3001\u5916\u90E8\u6C7A\u6E08\u3001\u5B9F\u74B0\u5883\u3067\u306E\u8F03\u6B63\u306F\u6B63\u5F0F\u30B5\u30FC\u30D3\u30B9\u524D\u306E\u8AB2\u984C\u3067\u3059\u3002"}),`
 `,(0,e.jsx)(n.h3,{children:"2. \u30D7\u30ED\u30C0\u30AF\u30C8\u30B7\u30E7\u30FC\u30B1\u30FC\u30B9"}),`
 `,(0,e.jsxs)(n.ul,{children:[`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"ABILITY Series"}),":",`
@@ -168,17 +163,23 @@ a:"$Sreact.suspense"
 `]}),`
 `]}),`
 `,(0,e.jsx)(n.hr,{}),`
+`,(0,e.jsx)(n.h2,{children:"\u958B\u767A\u72B6\u6CC1"}),`
+`,(0,e.jsx)(n.p,{children:"\u7D4C\u5178\u306E\u8AAD\u66F8\u3068\u4FEE\u884C\u306E\u305F\u3081\u306E ABILITY \u30B7\u30EA\u30FC\u30BA\u30A2\u30D7\u30EA \u2014 \u516C\u958B\u4E88\u5B9A\u3002 \u97D3\u56FD\u8A9E\u30FB\u82F1\u8A9E\u30FB\u65E5\u672C\u8A9E\u30FB\u7E41\u4F53\u5B57\u4E2D\u56FD\u8A9E\u306E\u53E4\u5178\u8AAD\u66F8\u3068\u4FEE\u884C\u4F53\u9A13\u3092\u958B\u767A\u4E2D\u3067\u3059\u3002\u8868\u793A\u8A00\u8A9E\u3068\u8AAD\u66F8\u8A00\u8A9E\u3092\u500B\u5225\u306B\u8A2D\u5B9A\u3067\u304D\u3001\u691C\u7D22\u7D50\u679C\u306B\u306F\u5B9F\u969B\u306B\u4E00\u81F4\u3057\u305F\u8A00\u8A9E\u304C\u8868\u793A\u3055\u308C\u307E\u3059\u3002Web \u3068\u30E2\u30D0\u30A4\u30EB\u306F\u958B\u767A\u4E2D\u3067\u3001\u516C\u958B\u65E5\u3084\u30B9\u30C8\u30A2\u8CFC\u5165\u306F\u672A\u767A\u8868\u3067\u3059\u3002"}),`
+`,(0,e.jsxs)(n.ul,{children:[`
+`,(0,e.jsx)(n.li,{children:(0,e.jsx)(n.a,{href:"/archive/project/status",children:"STATUS"})}),`
+`,(0,e.jsx)(n.li,{children:(0,e.jsx)(n.a,{href:"/archive/project/logospath",children:"ABILITY: LogosPath"})}),`
+`]}),`
 `,(0,e.jsx)(n.h2,{children:"\u30EA\u30F3\u30AF"}),`
 `,(0,e.jsxs)(n.ul,{children:[`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"\u516C\u5F0F\u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0"}),": ",(0,e.jsx)(n.a,{href:"https://ryuislabs.com",children:"https://ryuislabs.com"})]}),`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"\u30EA\u30DD\u30B8\u30C8\u30EA"}),": ",(0,e.jsx)(n.a,{href:"https://github.com/yoonjonglyu/ryuislabs",children:"https://github.com/yoonjonglyu/ryuislabs"})]}),`
-`]})]})}function u(i={}){let{wrapper:n}=i.components||{};return n?(0,e.jsx)(n,{...i,children:(0,e.jsx)(s,{...i})}):s(i)}return A(L);})();
-;return Component;6:T2f18,var Component=(()=>{var a=Object.create;var c=Object.defineProperty;var S=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,m=Object.prototype.hasOwnProperty;var y=(i,n)=>()=>{try{return n||i((n={exports:{}}).exports,n),n.exports}catch(l){throw n=0,l}},b=(i,n)=>{for(var l in n)c(i,l,{get:n[l],enumerable:!0})},d=(i,n,l,h)=>{if(n&&typeof n=="object"||typeof n=="function")for(let r of g(n))!m.call(i,r)&&r!==l&&c(i,r,{get:()=>n[r],enumerable:!(h=S(n,r))||h.enumerable});return i};var T=(i,n,l)=>(l=i!=null?a(p(i)):{},d(n||!i||!i.__esModule?c(l,"default",{value:i,enumerable:!0}):l,i)),A=i=>d(c({},"__esModule",{value:!0}),i);var t=y((x,o)=>{o.exports=_jsx_runtime});var L={};b(L,{default:()=>u,frontmatter:()=>I});var e=T(t()),I={title:"RyuisLabs (\uB958\uC774\uC988\uB7A9\uC2A4)",description:"\uC628\uB514\uBC14\uC774\uC2A4 AI \uBE44\uC804\uACFC \uC81C\uB85C \uC9C0\uC2DD \uC99D\uBA85 \uAE30\uBC18\uC758 \uD504\uB77C\uC774\uBC84\uC2DC \uBCF4\uC874\uD615 \uC0C1\uD0DC\uCC3D(STATUS) \uBC0F \uB525\uD14C\uD06C \uC81C\uD488\uAD70\uC744 \uCD1D\uAD04\uD558\uB294 \uACF5\uC2DD \uC5D4\uC9C0\uB2C8\uC5B4\uB9C1 \uC6F9 \uD50C\uB7AB\uD3FC",period:"2026 \u2013 \uD604\uC7AC",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"1\uC778 \uCC3D\uB9BD\uC790 & \uC5D4\uC9C0\uB2C8\uC5B4",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function s(i){let n={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...i.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(n.h1,{children:"\u{1F310} RyuisLabs: \uB525\uD14C\uD06C \uC778\uB514 \uC2A4\uD29C\uB514\uC624 \uC6F9 \uD50C\uB7AB\uD3FC"}),`
+`]})]})}function a(i={}){let{wrapper:n}=i.components||{};return n?(0,e.jsx)(n,{...i,children:(0,e.jsx)(s,{...i})}):s(i)}return A(L);})();
+;return Component;6:T2fcd,var Component=(()=>{var u=Object.create;var c=Object.defineProperty;var p=Object.getOwnPropertyDescriptor;var S=Object.getOwnPropertyNames;var g=Object.getPrototypeOf,m=Object.prototype.hasOwnProperty;var y=(i,n)=>()=>{try{return n||i((n={exports:{}}).exports,n),n.exports}catch(l){throw n=0,l}},T=(i,n)=>{for(var l in n)c(i,l,{get:n[l],enumerable:!0})},d=(i,n,l,h)=>{if(n&&typeof n=="object"||typeof n=="function")for(let r of S(n))!m.call(i,r)&&r!==l&&c(i,r,{get:()=>n[r],enumerable:!(h=p(n,r))||h.enumerable});return i};var b=(i,n,l)=>(l=i!=null?u(g(i)):{},d(n||!i||!i.__esModule?c(l,"default",{value:i,enumerable:!0}):l,i)),A=i=>d(c({},"__esModule",{value:!0}),i);var o=y((I,t)=>{t.exports=_jsx_runtime});var j={};T(j,{default:()=>a,frontmatter:()=>L});var e=b(o()),L={title:"RyuisLabs (\uB958\uC774\uC988\uB7A9\uC2A4)",description:"\uAC1C\uBC1C \uC911\uC778 STATUS \uC219\uB828\xB7\uD6C8\uB828 \uC778\uD130\uD398\uC774\uC2A4\uC640 RyuisLabs \uC81C\uD488\uAD70\uC744 \uC18C\uAC1C\uD558\uB294 \uACF5\uC2DD \uC5D4\uC9C0\uB2C8\uC5B4\uB9C1 \uC6F9 \uD50C\uB7AB\uD3FC",period:"2026 \u2013 \uD604\uC7AC",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"1\uC778 \uCC3D\uB9BD\uC790 & \uC5D4\uC9C0\uB2C8\uC5B4",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function s(i){let n={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...i.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(n.h1,{children:"\u{1F310} RyuisLabs: \uB525\uD14C\uD06C \uC778\uB514 \uC2A4\uD29C\uB514\uC624 \uC6F9 \uD50C\uB7AB\uD3FC"}),`
 `,(0,e.jsxs)(n.blockquote,{children:[`
 `,(0,e.jsxs)(n.p,{children:[(0,e.jsx)(n.em,{children:'"\uBAA8\uB4E0 \uC131\uCDE8\uC758 \uC774\uBA74\uC5D0\uB294, \uCE58\uC5F4\uD55C \uACFC\uC815\uC774 \uC874\uC7AC\uD569\uB2C8\uB2E4."'}),(0,e.jsx)(n.br,{}),`
 `,(0,e.jsx)(n.em,{children:'"\uC6B0\uC5F0\uC5D0 \uAE30\uB300\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uBE44\uC988\uB2C8\uC2A4\uC758 \uC131\uACF5\uB3C4, \uC2DC\uC2A4\uD15C\uC758 \uAD6C\uB3D9\uB3C4 \uBAA8\uB450 \uC124\uACC4\uB41C \uC778\uACFC\uC758 \uACB0\uACFC\uC785\uB2C8\uB2E4."'})]}),`
 `]}),`
-`,(0,e.jsxs)(n.p,{children:["**RyuisLabs(\uB958\uC774\uC988\uB7A9\uC2A4)**\uB294 \uC628\uB514\uBC14\uC774\uC2A4 AI \uBE44\uC804\uACFC \uC81C\uB85C \uC9C0\uC2DD(Zero-Knowledge) \uC6D0\uCE59 \uAE30\uBC18\uC758 \uD504\uB77C\uC774\uBC84\uC2DC \uBCF4\uC874\uD615 \uC0C1\uD0DC \uAC80\uC99D \uC5D4\uC9C4\uC778 **",(0,e.jsx)(n.code,{children:"RYUis : STATUS"}),"**\uB97C \uBE44\uB86F\uD558\uC5EC, \uB3C5\uCC3D\uC801\uC778 \uC81C\uD488\uAD70(ABILITY \uC2DC\uB9AC\uC988, MemoFlow, SeedVault \uB4F1)\uC758 \uBE44\uC988\uB2C8\uC2A4\uC640 \uAE30\uC220 \uBA85\uC138\uB97C \uCCB4\uACC4\uC801\uC73C\uB85C \uC18C\uAC1C\uD558\uB294 \uACF5\uC2DD \uC5D4\uC9C0\uB2C8\uC5B4\uB9C1 \uC6F9 \uD50C\uB7AB\uD3FC\uC785\uB2C8\uB2E4."]}),`
+`,(0,e.jsx)(n.p,{children:"**RyuisLabs(\uB958\uC774\uC988\uB7A9\uC2A4)**\uB294 \uAC1C\uBC1C \uC911\uC778 RYUis : STATUS \uC0C1\uD0DC\uCC3D\uACFC ABILITY \uC2DC\uB9AC\uC988, MemoFlow, SeedVault \uB4F1 \uB3C5\uB9BD \uC81C\uD488\uAD70\uC744 \uC18C\uAC1C\uD558\uB294 \uACF5\uC2DD \uC5D4\uC9C0\uB2C8\uC5B4\uB9C1 \uC6F9 \uD50C\uB7AB\uD3FC\uC785\uB2C8\uB2E4."}),`
 `,(0,e.jsx)(n.p,{children:"\uAC1C\uC778 \uD3EC\uD2B8\uD3F4\uB9AC\uC624\uC758 \uAC00\uBCBC\uC6B4 \uC778\uC0C1\uC744 \uBC30\uC81C\uD558\uACE0, \uC2DC\uC2A4\uD15C \uCCAD\uC0AC\uC9C4(Blueprint)\uC744 \uB9C8\uC8FC\uD558\uB294 \uB4EF\uD55C \uBB35\uC9C1\uD55C \uC2E0\uB8B0\uAC10\uACFC \uC808\uCC28\uC801 \uC815\uB2F9\uC131\uC744 \uC804\uB2EC\uD558\uB3C4\uB85D \uC124\uACC4\uB418\uC5C8\uC2B5\uB2C8\uB2E4."}),`
 `,(0,e.jsx)(n.hr,{}),`
 `,(0,e.jsx)(n.h2,{children:"\uD504\uB85C\uC81D\uD2B8 \uBC30\uACBD \uBC0F \uBE0C\uB79C\uB4DC \uC815\uCCB4\uC131"}),`
@@ -191,13 +192,7 @@ a:"$Sreact.suspense"
 `,(0,e.jsx)(n.hr,{}),`
 `,(0,e.jsx)(n.h2,{children:"\uD575\uC2EC \uBE44\uC988\uB2C8\uC2A4 \uBAA8\uB378 \uBC0F \uC2DC\uC2A4\uD15C \uB77C\uC778\uC5C5"}),`
 `,(0,e.jsxs)(n.h3,{children:["1. \uD50C\uB798\uADF8\uC2ED \uC2DC\uC2A4\uD15C: ",(0,e.jsx)(n.code,{children:"RYUis : STATUS"})]}),`
-`,(0,e.jsx)(n.p,{children:"\uC628\uB514\uBC14\uC774\uC2A4 AI \uBE44\uC804\uC744 \uD1B5\uD574 \uC2DC\uC120\uACFC \uAD00\uC808 \uB3D9\uC791\uC744 \uAC10\uC9C0\uD558\uC5EC \uC0AC\uC6A9\uC790\uC758 \uBAB0\uC785\uACFC \uC2E0\uCCB4 \uD6C8\uB828\uC744 \uAC1D\uAD00\uC801\uC73C\uB85C \uC785\uC99D\uD558\uB294 \uD504\uB77C\uC774\uBC84\uC2DC \uBCF4\uC874\uD615 \uC0C1\uD0DC\uCC3D:"}),`
-`,(0,e.jsxs)(n.ul,{children:[`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_01 / FOCUS_VISION"}),": \uC2DC\uC120 \uCD94\uC801(Eye Tracking) \uAE30\uBC18 \uC21C\uC218 \uBAB0\uC785 \uC2DC\uAC04(Pure Focus Time) \uC0B0\uCD9C"]}),`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_02 / PHYSICAL_VISION"}),": Pose Estimation \uAE30\uBC18 \uAD00\uC808 \uAC01\uB3C4 \uC815\uBC00 \uCE74\uC6B4\uD305 \uBC0F \uD6C8\uB828 \uAC80\uC99D"]}),`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_03 / ZERO_KNOWLEDGE_LOG"}),": \uC6D0\uBCF8 \uCE74\uBA54\uB77C \uC601\uC0C1\uC740 \uC628\uB514\uBC14\uC774\uC2A4 \uC5F0\uC0B0 \uC989\uC2DC \uD30C\uAE30, \uC554\uD638\uD654\uB41C \uD1B5\uACC4 \uBCA1\uD130 \uB370\uC774\uD130\uB9CC \uBCF4\uC874"]}),`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"\uBE44\uC988\uB2C8\uC2A4 \uD2F0\uC5B4"}),": B2C(\uAC1C\uC778 \uBAB0\uC785/\uD6C8\uB828 \uAC80\uC99D), B2B2C(\uD559\uBD80\uBAA8/\uCF54\uCE58 \uAC80\uC99D \uB9AC\uD3EC\uD2B8), B2B(\uC2A4\uD130\uB514\uCE74\uD398/\uD53C\uD2B8\uB2C8\uC2A4 \uC13C\uD130\uC6A9 SDK \uB77C\uC774\uC120\uC2A4)"]}),`
-`]}),`
+`,(0,e.jsx)(n.p,{children:"\uAC1C\uC778 \uC131\uC7A5\uACFC \uC219\uB828 \uD6C8\uB828\uC744 \uAE30\uB85D\uD558\uB294 \uC0C1\uD0DC\uCC3D. \uC11C\uBE44\uC2A4 \uAE30\uBC18 \uAC1C\uBC1C \uB2E8\uACC4\uC774\uBA70 \uC815\uC2DD \uCD9C\uC2DC \uC804\uC785\uB2C8\uB2E4. \uC628\uB514\uBC14\uC774\uC2A4 \uAD00\uCE21\uC744 \uD65C\uC6A9\uD55C \uD6C8\uB828 \uAE30\uB85D\uACFC \uC9D1\uC911 \uCD94\uC815\uCE58\uB97C \uC81C\uACF5\uD558\uACE0 \uC790\uAE30 \uBCF4\uACE0\uC640 \uAD00\uCE21 \uADFC\uAC70\uB97C \uAD6C\uBD84\uD569\uB2C8\uB2E4. \uACC4\uC815\uBCC4 \uC624\uD504\uB77C\uC778 \uC7AC\uC2DC\uB3C4, \uBA71\uB4F1 \uC81C\uCD9C, \uC99D\uAC70 \uCCB4\uC778 \uAC10\uC0AC \uBC0F \uC790\uACA9\uC99D\uBA85 \uC2A4\uB0C5\uC0F7\uC73C\uB85C \uC11C\uBE44\uC2A4 \uAE30\uBC18\uC744 \uBCF4\uAC15\uD588\uC2B5\uB2C8\uB2E4. \uC2E4\uC81C \uAE30\uAE30 \uC778\uC99D, \uC678\uBD80 \uACB0\uC81C \uBC0F \uC2E4\uD658\uACBD \uBCF4\uC815\uC740 \uC815\uC2DD \uC11C\uBE44\uC2A4 \uC804 \uACFC\uC81C\uC785\uB2C8\uB2E4."}),`
 `,(0,e.jsx)(n.h3,{children:"2. \uD504\uB85C\uB355\uD2B8 \uC1FC\uCF00\uC774\uC2A4 \uCE74\uD0C8\uB85C\uADF8"}),`
 `,(0,e.jsxs)(n.ul,{children:[`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"ABILITY Series"}),":",`
@@ -238,17 +233,23 @@ a:"$Sreact.suspense"
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"Deployment"}),": \uC644\uC804 \uC815\uC801 \uC0AC\uC774\uD2B8 \uC0DD\uC131(SSG) \uBC0F \uAE00\uB85C\uBC8C CDN \uBC30\uD3EC"]}),`
 `]}),`
 `,(0,e.jsx)(n.hr,{}),`
+`,(0,e.jsx)(n.h2,{children:"\uAC1C\uBC1C \uC0C1\uD0DC"}),`
+`,(0,e.jsx)(n.p,{children:"\uACBD\uC804 \uC77D\uAE30\uC640 \uC218\uD589\uC744 \uC704\uD55C ABILITY \uC2DC\uB9AC\uC988 \uC571 \u2014 \uCEE4\uBC0D\uC21C. \uD55C\uAD6D\uC5B4\xB7\uC601\uC5B4\xB7\uC77C\uBCF8\uC5B4\xB7\uBC88\uCCB4 \uC911\uAD6D\uC5B4\uB97C \uC9C0\uC6D0\uD558\uB294 \uACE0\uC804 \uACBD\uC804 \uC77D\uAE30 \uBC0F \uC218\uD589 \uACBD\uD5D8\uC744 \uAC1C\uBC1C\uD558\uACE0 \uC788\uC2B5\uB2C8\uB2E4. \uD654\uBA74 \uC5B8\uC5B4\uC640 \uC77D\uAE30 \uC5B8\uC5B4\uB97C \uB3C5\uB9BD\uC801\uC73C\uB85C \uC124\uC815\uD560 \uC218 \uC788\uC73C\uBA70 \uAC80\uC0C9 \uACB0\uACFC\uC5D0\uC11C \uC2E4\uC81C \uC77C\uCE58\uD55C \uC5B8\uC5B4\uB97C \uD45C\uC2DC\uD569\uB2C8\uB2E4. \uC6F9\xB7\uBAA8\uBC14\uC77C\uC740 \uAC1C\uBC1C \uC911\uC73C\uB85C \uACF5\uAC1C \uCD9C\uC2DC\uC77C\uACFC \uC2A4\uD1A0\uC5B4 \uAD6C\uB9E4\uB294 \uBC1C\uD45C\uD558\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4."}),`
+`,(0,e.jsxs)(n.ul,{children:[`
+`,(0,e.jsx)(n.li,{children:(0,e.jsx)(n.a,{href:"/archive/project/status",children:"STATUS"})}),`
+`,(0,e.jsx)(n.li,{children:(0,e.jsx)(n.a,{href:"/archive/project/logospath",children:"ABILITY: LogosPath"})}),`
+`]}),`
 `,(0,e.jsx)(n.h2,{children:"\uB9C1\uD06C"}),`
 `,(0,e.jsxs)(n.ul,{children:[`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"\uACF5\uC2DD \uC0AC\uC774\uD2B8"}),": ",(0,e.jsx)(n.a,{href:"https://ryuislabs.com",children:"https://ryuislabs.com"})]}),`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"\uC800\uC7A5\uC18C"}),": ",(0,e.jsx)(n.a,{href:"https://github.com/yoonjonglyu/ryuislabs",children:"https://github.com/yoonjonglyu/ryuislabs"})]}),`
-`]})]})}function u(i={}){let{wrapper:n}=i.components||{};return n?(0,e.jsx)(n,{...i,children:(0,e.jsx)(s,{...i})}):s(i)}return A(L);})();
-;return Component;7:T1fc8,var Component=(()=>{var a=Object.create;var c=Object.defineProperty;var g=Object.getOwnPropertyDescriptor;var m=Object.getOwnPropertyNames;var p=Object.getPrototypeOf,b=Object.prototype.hasOwnProperty;var y=(i,n)=>()=>{try{return n||i((n={exports:{}}).exports,n),n.exports}catch(r){throw n=0,r}},S=(i,n)=>{for(var r in n)c(i,r,{get:n[r],enumerable:!0})},o=(i,n,r,h)=>{if(n&&typeof n=="object"||typeof n=="function")for(let l of m(n))!b.call(i,l)&&l!==r&&c(i,l,{get:()=>n[l],enumerable:!(h=g(n,l))||h.enumerable});return i};var I=(i,n,r)=>(r=i!=null?a(p(i)):{},o(n||!i||!i.__esModule?c(r,"default",{value:i,enumerable:!0}):r,i)),A=i=>o(c({},"__esModule",{value:!0}),i);var d=y((x,t)=>{t.exports=_jsx_runtime});var T={};S(T,{default:()=>u,frontmatter:()=>L});var e=I(d()),L={title:"RyuisLabs",description:"\u5960\u57FA\u65BC\u7AEF\u5074 AI \u8996\u89BA\u8207\u96F6\u77E5\u8B58\u8B49\u660E\u4E4B\u96B1\u79C1\u4FDD\u8B77\u578B\u72C0\u614B\u5F15\u64CE\uFF08STATUS\uFF09\u53CA\u6DF1\u79D1\u6280\u7368\u7ACB\u7522\u54C1\u7FA4\u5B98\u65B9\u5DE5\u7A0B\u7DB2\u9801\u5E73\u53F0",period:"2026 \u2013 \u81F3\u4ECA",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"\u7368\u7ACB\u5275\u8FA6\u4EBA\u66A8\u5DE5\u7A0B\u5E2B",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function s(i){let n={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...i.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(n.h1,{children:"\u{1F310} RyuisLabs: \u6DF1\u79D1\u6280\u7368\u7ACB\u5DE5\u4F5C\u5BA4\u5B98\u65B9\u5E73\u53F0"}),`
+`]})]})}function a(i={}){let{wrapper:n}=i.components||{};return n?(0,e.jsx)(n,{...i,children:(0,e.jsx)(s,{...i})}):s(i)}return A(j);})();
+;return Component;7:T205a,var Component=(()=>{var a=Object.create;var h=Object.defineProperty;var p=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,b=Object.prototype.hasOwnProperty;var y=(r,n)=>()=>{try{return n||r((n={exports:{}}).exports,n),n.exports}catch(i){throw n=0,i}},S=(r,n)=>{for(var i in n)h(r,i,{get:n[i],enumerable:!0})},t=(r,n,i,c)=>{if(n&&typeof n=="object"||typeof n=="function")for(let l of g(n))!b.call(r,l)&&l!==i&&h(r,l,{get:()=>n[l],enumerable:!(c=p(n,l))||c.enumerable});return r};var T=(r,n,i)=>(i=r!=null?a(m(r)):{},t(n||!r||!r.__esModule?h(i,"default",{value:r,enumerable:!0}):i,r)),A=r=>t(h({},"__esModule",{value:!0}),r);var d=y((x,o)=>{o.exports=_jsx_runtime});var L={};S(L,{default:()=>u,frontmatter:()=>I});var e=T(d()),I={title:"RyuisLabs",description:"\u4ECB\u7D39\u958B\u767C\u4E2D\u7684 STATUS \u8A13\u7DF4\u4ECB\u9762\u53CA RyuisLabs \u7522\u54C1\u7684\u5B98\u65B9\u5DE5\u7A0B\u7DB2\u7AD9",period:"2026 \u2013 \u81F3\u4ECA",stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","CSS Modules"],role:"\u7368\u7ACB\u5275\u8FA6\u4EBA\u66A8\u5DE5\u7A0B\u5E2B",repository:"https://github.com/yoonjonglyu/ryuislabs",homepage:"https://ryuislabs.com",tags:["Deep-Tech","AI-Vision","Studio-Platform","Next.js 16","Multi-locale","Blueprint-Design"],order:7};function s(r){let n={a:"a",blockquote:"blockquote",br:"br",code:"code",em:"em",h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",p:"p",strong:"strong",ul:"ul",...r.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)(n.h1,{children:"\u{1F310} RyuisLabs: \u6DF1\u79D1\u6280\u7368\u7ACB\u5DE5\u4F5C\u5BA4\u5B98\u65B9\u5E73\u53F0"}),`
 `,(0,e.jsxs)(n.blockquote,{children:[`
 `,(0,e.jsxs)(n.p,{children:[(0,e.jsx)(n.em,{children:"\u300C\u6240\u6709\u6210\u5C31\u7684\u80CC\u5F8C\uFF0C\u7686\u5B58\u5728\u8457\u4E0D\u5BB9\u59A5\u5354\u7684\u56B4\u5BC6\u9032\u7A0B\u3002\u300D"}),(0,e.jsx)(n.br,{}),`
 `,(0,e.jsx)(n.em,{children:"\u300C\u6211\u5011\u4E0D\u5BC4\u8A17\u65BC\u5076\u7136\u3002\u5546\u696D\u7684\u6210\u529F\u8207\u7CFB\u7D71\u7684\u904B\u8F49\uFF0C\u7686\u70BA\u7CBE\u6E96\u8A2D\u8A08\u7684\u56E0\u679C\u6240\u81F4\u3002\u300D"})]}),`
 `]}),`
-`,(0,e.jsxs)(n.p,{children:[(0,e.jsx)(n.strong,{children:"RyuisLabs"})," \u662F\u4E00\u5EA7\u5B98\u65B9\u5DE5\u7A0B\u7DB2\u9801\u5E73\u53F0\uFF0C\u5C08\u6CE8\u65BC\u7CFB\u7D71\u5316\u5C55\u793A RyuisLabs \u65D7\u4E0B\u65D7\u8266\u7D1A\u7AEF\u5074 AI \u8996\u89BA\u72C0\u614B\u9A57\u8B49\u5F15\u64CE ",(0,e.jsx)(n.strong,{children:(0,e.jsx)(n.code,{children:"RYUis : STATUS"})}),"\uFF0C\u4EE5\u53CA\u6DB5\u84CB ABILITY \u7CFB\u5217\u3001MemoFlow \u8207 SeedVault \u7B49\u539F\u5275\u8EDF\u9AD4\u751F\u614B\u4E4B\u5546\u696D\u5B9A\u4F4D\u8207\u6280\u8853\u898F\u683C\u3002"]}),`
+`,(0,e.jsxs)(n.p,{children:[(0,e.jsx)(n.strong,{children:"RyuisLabs"})," \u662F\u4ECB\u7D39\u958B\u767C\u4E2D\u7684 RYUis : STATUS \u8A13\u7DF4\u4ECB\u9762\u3001ABILITY \u7CFB\u5217\u3001MemoFlow \u8207 SeedVault \u7B49\u7368\u7ACB\u7522\u54C1\u7684\u5B98\u65B9\u5DE5\u7A0B\u7DB2\u7AD9\u3002"]}),`
 `,(0,e.jsx)(n.p,{children:"\u5168\u7AD9\u6368\u68C4\u500B\u4EBA\u4F5C\u54C1\u96C6\u7684\u8F15\u6D6E\u611F\uFF0C\u71DF\u9020\u5982\u5DE5\u7A0B\u85CD\u5716\uFF08Blueprint\uFF09\u822C\u539A\u5BE6\u6C89\u7A69\u7684\u5C08\u696D\u4FE1\u4EFB\u611F\u8207\u7A0B\u5E8F\u6B63\u7576\u6027\u3002"}),`
 `,(0,e.jsx)(n.hr,{}),`
 `,(0,e.jsx)(n.h2,{children:"\u54C1\u724C\u8B58\u5225\u8207\u8A2D\u8A08\u7F8E\u5B78"}),`
@@ -261,12 +262,7 @@ a:"$Sreact.suspense"
 `,(0,e.jsx)(n.hr,{}),`
 `,(0,e.jsx)(n.h2,{children:"\u65D7\u8266\u5F15\u64CE\u8207\u7522\u54C1\u77E9\u9663"}),`
 `,(0,e.jsxs)(n.h3,{children:["1. \u65D7\u8266\u7CFB\u7D71: ",(0,e.jsx)(n.code,{children:"RYUis : STATUS"})]}),`
-`,(0,e.jsx)(n.p,{children:"\u900F\u904E\u7AEF\u5074 AI \u8996\u89BA\u5373\u6642\u611F\u77E5\u8996\u7DDA\u6CE8\u8996\u9EDE\u8207\u4EBA\u9AD4\u95DC\u7BC0\u904B\u52D5\uFF0C\u5BA2\u89C0\u5BE6\u8B49\u4F7F\u7528\u8005\u4E4B\u6DF1\u5EA6\u5C08\u6CE8\u8207\u9AD4\u80FD\u935B\u934A\u7684\u96B1\u79C1\u4FDD\u8B77\u578B\u72C0\u614B\u4ECB\u9762\uFF1A"}),`
-`,(0,e.jsxs)(n.ul,{children:[`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_01 / FOCUS_VISION"}),"\uFF1A\u773C\u52D5\u8FFD\u8E64\u904B\u7B97\uFF0C\u5373\u6642\u7522\u51FA\u7D14\u7CB9\u5C08\u6CE8\u6642\u9577\uFF08Pure Focus Time\uFF09\u3002"]}),`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_02 / PHYSICAL_VISION"}),"\uFF1A\u57FA\u65BC\u4EBA\u9AD4\u59FF\u614B\u4F30\u8A08\uFF08Pose Estimation\uFF09\u4E4B\u95DC\u7BC0\u6D3B\u52D5\u89D2\u5EA6\u7CBE\u6E96\u6E2C\u91CF\u8207\u53CD\u8986\u6B21\u6578\u9A57\u8B49\u3002"]}),`
-`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"MODULE_03 / ZERO_KNOWLEDGE_LOG"}),"\uFF1A\u539F\u59CB\u5F71\u50CF\u65BC\u88DD\u7F6E\u7AEF\u63A8\u8AD6\u5B8C\u7562\u5F8C\u5373\u523B\u92B7\u6BC0\uFF0C\u50C5\u7559\u5B58\u7D93\u904E\u52A0\u5BC6\u7684\u7D71\u8A08\u5411\u91CF\u6578\u64DA\u3002"]}),`
-`]}),`
+`,(0,e.jsx)(n.p,{children:"\u8A18\u9304\u500B\u4EBA\u9032\u5C55\u8207\u6280\u80FD\u8A13\u7DF4\u7684\u72C0\u614B\u4ECB\u9762\u3002\u5DF2\u5EFA\u7ACB\u670D\u52D9\u57FA\u790E\uFF0C\u5C1A\u672A\u6B63\u5F0F\u767C\u5E03\u3002 \u63D0\u4F9B\u88DD\u7F6E\u7AEF\u89C0\u6E2C\u7684\u8A13\u7DF4\u7D00\u9304\u8207\u5C08\u6CE8\u6642\u9593\u4F30\u8A08\uFF0C\u5340\u5206\u81EA\u6211\u7533\u5831\u8207\u89C0\u6E2C\u8B49\u64DA\u3002\u5E33\u865F\u5206\u5340\u7684\u96E2\u7DDA\u91CD\u8A66\u3001\u51AA\u7B49\u63D0\u4EA4\u3001\u8B49\u64DA\u93C8\u7A3D\u6838\u53CA\u6191\u8B49\u5FEB\u7167\u5F37\u5316\u670D\u52D9\u57FA\u790E\u3002\u5BE6\u6A5F\u8A8D\u8B49\u3001\u5916\u90E8\u4ED8\u6B3E\u8207\u771F\u5BE6\u74B0\u5883\u6821\u6E96\u4ECD\u662F\u6B63\u5F0F\u670D\u52D9\u524D\u7684\u5FC5\u8981\u5DE5\u4F5C\u3002"}),`
 `,(0,e.jsx)(n.h3,{children:"2. \u539F\u5275\u8EDF\u9AD4\u5C55\u793A\u76EE\u9304"}),`
 `,(0,e.jsxs)(n.ul,{children:[`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"ABILITY \u7CFB\u5217"}),"\uFF1A",`
@@ -283,11 +279,17 @@ a:"$Sreact.suspense"
 `]}),`
 `]}),`
 `,(0,e.jsx)(n.hr,{}),`
+`,(0,e.jsx)(n.h2,{children:"\u958B\u767C\u72C0\u614B"}),`
+`,(0,e.jsx)(n.p,{children:"ABILITY \u7CFB\u5217\u7D93\u5178\u95B1\u8B80\u8207\u4FEE\u7FD2\u61C9\u7528\u7A0B\u5F0F \u2014 \u5373\u5C07\u63A8\u51FA\u3002 \u958B\u767C\u652F\u63F4\u97D3\u6587\u3001\u82F1\u6587\u3001\u65E5\u6587\u8207\u7E41\u9AD4\u4E2D\u6587\u7684\u7D93\u5178\u95B1\u8B80\u53CA\u4FEE\u7FD2\u9AD4\u9A57\u3002\u4ECB\u9762\u8A9E\u8A00\u8207\u95B1\u8B80\u8A9E\u8A00\u53EF\u7368\u7ACB\u8A2D\u5B9A\uFF0C\u641C\u5C0B\u7D50\u679C\u986F\u793A\u5BE6\u969B\u7B26\u5408\u7684\u8A9E\u8A00\u3002\u7DB2\u9801\u8207\u884C\u52D5\u7248\u672C\u4ECD\u5728\u958B\u767C\u4E2D\uFF0C\u5C1A\u672A\u516C\u5E03\u516C\u958B\u65E5\u671F\u6216\u5546\u5E97\u8CFC\u8CB7\u65B9\u5F0F\u3002"}),`
+`,(0,e.jsxs)(n.ul,{children:[`
+`,(0,e.jsx)(n.li,{children:(0,e.jsx)(n.a,{href:"/archive/project/status",children:"STATUS"})}),`
+`,(0,e.jsx)(n.li,{children:(0,e.jsx)(n.a,{href:"/archive/project/logospath",children:"ABILITY: LogosPath"})}),`
+`]}),`
 `,(0,e.jsx)(n.h2,{children:"\u9023\u7D50"}),`
 `,(0,e.jsxs)(n.ul,{children:[`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"\u5B98\u65B9\u5E73\u53F0"}),"\uFF1A",(0,e.jsx)(n.a,{href:"https://ryuislabs.com",children:"https://ryuislabs.com"})]}),`
 `,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.strong,{children:"\u539F\u59CB\u78BC\u5132\u5B58\u5EAB"}),"\uFF1A",(0,e.jsx)(n.a,{href:"https://github.com/yoonjonglyu/ryuislabs",children:"https://github.com/yoonjonglyu/ryuislabs"})]}),`
-`]})]})}function u(i={}){let{wrapper:n}=i.components||{};return n?(0,e.jsx)(n,{...i,children:(0,e.jsx)(s,{...i})}):s(i)}return A(T);})();
-;return Component;0:{"buildId":"FCBo8Z97oPC04spirgzEU","rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"RyuisLabs\",\"description\":\"Official engineering web platform showcasing privacy-preserving STATUS engine based on on-device AI vision & zero-knowledge proofs and deep-tech indie products\",\"applicationCategory\":\"DeveloperApplication\",\"operatingSystem\":\"All\",\"author\":{\"@type\":\"Person\",\"name\":\"YOON JONG RYU\",\"url\":\"https://yoonjonglyu.github.io\"},\"url\":\"https://yoonjonglyu.github.io/archive/project/ryuislabs\",\"sameAs\":[\"https://github.com/yoonjonglyu/ryuislabs\",\"https://ryuislabs.com\"],\"keywords\":\"Deep-Tech, AI-Vision, Studio-Platform, Next.js 16, Multi-locale, Blueprint-Design\"}"}}],["$","$L2",null,{"title":"RyuisLabs","content":"$3","repository":"https://github.com/yoonjonglyu/ryuislabs","homepage":"https://ryuislabs.com","translations":{"en":{"title":"RyuisLabs","content":"$4"},"ja":{"title":"RyuisLabs (リュイズラボ)","content":"$5"},"ko":{"title":"RyuisLabs (류이즈랩스)","content":"$6"},"zh-TW":{"title":"RyuisLabs","content":"$7"}}}]],null,"$L8"]}],"loading":null,"isPartial":false}
+`]})]})}function u(r={}){let{wrapper:n}=r.components||{};return n?(0,e.jsx)(n,{...r,children:(0,e.jsx)(s,{...r})}):s(r)}return A(L);})();
+;return Component;0:{"buildId":"G_GLaTU7YJGEeEPULf-sV","rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"RyuisLabs\",\"description\":\"Official engineering platform for the developing STATUS training interface and RyuisLabs products\",\"applicationCategory\":\"DeveloperApplication\",\"operatingSystem\":\"All\",\"author\":{\"@type\":\"Person\",\"name\":\"YOON JONG RYU\",\"url\":\"https://yoonjonglyu.github.io\"},\"url\":\"https://yoonjonglyu.github.io/archive/project/ryuislabs\",\"sameAs\":[\"https://github.com/yoonjonglyu/ryuislabs\",\"https://ryuislabs.com\"],\"keywords\":\"Deep-Tech, AI-Vision, Studio-Platform, Next.js 16, Multi-locale, Blueprint-Design\"}"}}],["$","$L2",null,{"title":"RyuisLabs","content":"$3","repository":"https://github.com/yoonjonglyu/ryuislabs","homepage":"https://ryuislabs.com","translations":{"en":{"title":"RyuisLabs","content":"$4"},"ja":{"title":"RyuisLabs (リュイズラボ)","content":"$5"},"ko":{"title":"RyuisLabs (류이즈랩스)","content":"$6"},"zh-TW":{"title":"RyuisLabs","content":"$7"}}}]],null,"$L8"]}],"loading":null,"isPartial":false}
 8:["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]
 b:null

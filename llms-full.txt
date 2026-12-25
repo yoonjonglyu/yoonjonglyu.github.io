@@ -40,35 +40,35 @@
 - **Role**: Solo Architect & Full-Stack Developer
 - **Stack**: React 19, TypeScript, Vite 8, Capacitor 8, Jotai, `@seedvault/crypto-core` (`v0.2.0`: crypto-agile envelopes, Argon2id, AES-256-GCM, `rotateMasterKeySlot`, SHA-384/512), pako, qrcode, Android BiometricPrompt (TEE).
 - **Background**: Originally part of a broader crypto wallet project (`SeedWallet`). When faced with VASP regulatory hurdles, networking and transaction layers were discarded, and the cryptographic vault core was launched on Google Play. Upgraded in `v1.0.4` with PQC-ready crypto-agile key rotation, Android BiometricPrompt hardware unlock, session locks, rate limiting, production CSP, `secureClipboard`, `FLAG_SECURE`, and `allowBackup=false`.
-- **URL**: https://yoonjonglyu.github.io/work/seedvault
+- **URL**: https://archive.ryuislabs.com/work/seedvault
 
 ### 3.2 ABILITY: Gravity & Time
 - **Category**: Superpower-Themed Focus Timer & Core Evolution Platform (`v1.1.0+`)
 - **Role**: Solo Mobile Developer
 - **Stack**: Flutter, Dart (Melos Monorepo: `core`, `time`, `timestop`, `ui`), Provider, Wakelock, Android Native Alarm Manager, Google Drive AppData Sync, AdMob (UMP).
 - **Concept**: A sci-fi gravitational platform separating pure-Dart domain cores from contract-based Flutter mixins, offering 4 timer modes (Classic, Pomodoro, Interval, Deep Focus), 4 CoreTier evolution stages, GitHub-style Gravity Heatmap & tag analytics, and Quiet-Hours-aware retention notifications.
-- **URL**: https://yoonjonglyu.github.io/work/ability-gravity
+- **URL**: https://archive.ryuislabs.com/work/ability-gravity
 
 ### 3.3 Asharyu Design System (`asharyu-design-token`)
 - **Category**: Cross-Framework UI Infrastructure
 - **Role**: UI Architect
 - **Stack**: TypeScript, Web Components, CSS Variables, npm package.
 - **Concept**: Systematic design tokens establishing dark-themed engineering palettes, modular spacing, and typography scales across multiple products.
-- **URL**: https://yoonjonglyu.github.io/work/asharyu-design
+- **URL**: https://archive.ryuislabs.com/work/asharyu-design
 
 ### 3.4 ABILITY: DaoXin (도심)
 - **Category**: Cultivation Habit Tracker & Mindfulness Platform (`v2.2.0`)
 - **Role**: Solo Developer
 - **Stack**: React 19, TypeScript, Vite 6 PWA, Jotai, Vanilla CSS, Capacitor 8, Google Drive AppData Sync, Local Notifications & Haptics, Vitest.
 - **Concept**: Translates Eastern Xianxia cultivation philosophy into a Local-First encrypted routine & mindfulness tool featuring 4-stage realm breakthroughs, upgradable cultivation techniques, daily classical Hwadu sayings (24 entries), 140-char sealed reflections, guided 4s/6s resonance breathing rituals, and ink-wash SVG icons.
-- **URL**: https://yoonjonglyu.github.io/work/daoxin
+- **URL**: https://archive.ryuislabs.com/work/daoxin
 
 ### 3.5 MemoFlow (`v2.0.8` / `isa-react-memo@1.0.0`)
 - **Category**: Tetris-Block Local-First Volatile Planner (Web PWA / Android Capacitor 8 / Windows Electron 23)
 - **Role**: Solo Developer
 - **Stack**: React 18, TypeScript, IndexedDB (`memoflow_db`), Recoil, Tailwind CSS 4, Storybook 8, Workbox PWA, Capacitor 8, Electron 23.
 - **Concept**: Evolved into a 6-block Tetris workflow (`Memo`, `Todo`, `Note`, `Draft`, `Focus Timer`, `Counter`) with `HOLD` slot, dense rotation (`1x1`/`2x1`/`Compact`), auto-expire `TTL`, 30-day Trash + Undo, `FlowLog` daily clear combos, serverless block-level LWW Google Drive Smart Sync with Diff preview & 5 local rollback snapshots, and extracted `isa-react-memo@1.0.0` library.
-- **URL**: https://yoonjonglyu.github.io/work/memo
+- **URL**: https://archive.ryuislabs.com/work/memo
 
 ### 3.6 ISA Archive (This Platform)
 - **Category**: Multi-Locale Engineering Static Platform
@@ -77,12 +77,12 @@
 - **Features**: Client-side instant translation switching without page reloads, 100% static export (`output: 'export'`), full Schema.org structured data, dynamic sitemap, and rich PWA installability.
 - **URL**: https://yoonjonglyu.github.io/
 
-### 3.7 Brain — Personal AGI (J.A.R.V.I.S.) Runtime (`ryuis-brain`, `v2.0.7`)
+### 3.7 Brain — Personal AGI (J.A.R.V.I.S.) Runtime (`ryuis-brain`, `v2.0.9`)
 - **Category**: Local-First AI Agent Harness, Autonomous Dolls Runtime & OpenAI-Compat Gateway
 - **Role**: Solo Architect & Systems Engineer
 - **Stack**: TypeScript, Node.js 22+, Brain XML Protocol v2.3.0, Google GenAI (Gemini/Gemma 4), OpenAI API, SQLite WAL, Zod v4, MCP Client, WebSocket/SSE, Docker.
 - **Concept**: Always-on runtime across CLI, Mission Control Web Cockpit (`#/dolls`, RSI Console, Live Inspector), 24/7 messengers (Telegram, Slack, Discord), and OpenAI-compatible Business AI endpoints (`/v1/chat/completions`, `/v1/images/generations`). Pairs `Aria` (Azure Dragon) single-harness autonomous Dolls (`dolls.db` genome, `<= 280` tok `<doll_identity>`, fail-closed Heartbeat sandbox), dynamic vendor catalog sync (`/model sync`) & capability routing, focus-preserving `[Pinned Focus]` compaction, desktop `frame-diff` verification, `TtlLruCache`, closed-loop RSI-1~4, and 64+ hermetic test suites.
-- **URLs**: https://yoonjonglyu.github.io/work/brain | https://yoonjonglyu.github.io/archive/package/ryuis-brain
+- **URLs**: https://archive.ryuislabs.com/work/brain | https://archive.ryuislabs.com/archive/package/ryuis-brain
 
 ---
 
@@ -99,3 +99,9 @@
 
 ### Q4: How does ISA Archive handle multilingual content?
 **A**: ISA Archive uses Next.js 16 and Contentlayer2 with a 4-locale architecture (`en`, `ko`, `ja`, `zh-TW`). All markdown documents are statically compiled with fallback to English, and the client-side UI utilizes Jotai atoms to transition languages instantly without breaking static URL structures.
+
+## Development status
+
+- [RYUis : STATUS](https://archive.ryuislabs.com/archive/project/status): A personal progress and skill-training interface; service foundations implemented, not a production launch. Tracks training logs and estimated focus from on-device observations with explicit self-report and observed evidence distinctions. Account-scoped offline retries, idempotent submissions, audited proof chains and credential snapshots strengthen the service foundation. Hardware attestation, external payments and real-world calibration remain prerequisites for production.
+- [ABILITY: LogosPath](https://archive.ryuislabs.com/archive/project/logospath): ABILITY series scripture reading and contemplative practice app — coming soon. A reading and practice experience for classical texts across Korean, English, Japanese and Traditional Chinese. Interface and reading-language preferences are independent, and search displays the matched language. Web and mobile are under development; no public release date or store purchase is announced.
+- Brain: GitHub Release v2.0.10 is available. It includes the harness/plugin workspace, durable bounded Doll intentions, adaptive BASIC execution, evidence-aware desktop actions, MCP integration, locale support, Live Studio, and nine packaged official plugins. CI and npm publication completed; the public npm registry still reports 2.0.9 as latest at the time of this update. See the release notes for current availability. [GitHub Release v2.0.10](https://github.com/yoonjonglyu/brain/releases/tag/v2.0.10)
