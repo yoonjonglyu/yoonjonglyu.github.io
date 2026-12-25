@@ -1,14 +1,14 @@
 ---
 title: "Brain — Personal AGI (J.A.R.V.I.S.) 執行環境"
-summary: "整合 Aria 青龍自主人格(Dolls)、動態目錄同步與能力路由、多模態 AI 閘道、RSI-1~4 與 XML v2.3.0 的本地優先 AGI 執行環境 (v2.0.9)"
+summary: "整合 Aria 青龍自主人格(Dolls)、動態目錄同步與能力路由、多模態 AI 閘道、RSI-1~4 與 XML v2.3.0 的本地優先 AGI 執行環境 (v2.0.10)"
 
 resume:
-  title: "本地優先 Personal AGI 控制骨幹與自主人格執行環境 (ryuis-brain v2.0.9)"
+  title: "本地優先 Personal AGI 控制骨幹與自主人格執行環境 (ryuis-brain v2.0.10)"
   role: "獨立架構師與全端系統開發"
   period: "2026.04 - 至今"
   description: >
     將 CLI、Mission Control 網頁駕駛艙、24/7 通訊閘道與 OpenAI 相容商業 AI 服務閘道整合於本地核心的
-    Personal AGI 執行環境（v2.0.9 / Protocol v2.3.0）。導入單一骨幹自主人格 Dolls（Aria · 青龍）、
+    Personal AGI 執行環境（v2.0.10 / Protocol v2.3.0）。導入單一骨幹自主人格 Dolls（Aria · 青龍）、
     5 大協定模型目錄同步與動態能力路由、焦點保留壓縮、多模態影像生成與桌面 frame-diff 驗證、`TtlLruCache`、
     安全閉環 RSI-1~4 及 64+ 獨立沙盒測試套件。
   skills:
@@ -44,11 +44,11 @@ tags:
 
 ## 概述
 
-**Brain (`ryuis-brain` `v2.0.9`)** 是常駐於終端機、網頁駕駛艙與通訊軟體的 **本地優先 Personal AGI 控制骨幹**，並可選配單一持續自主人格 **Dolls（`Aria · 青龍少女`）**（未啟用時維持零核心耦合與零額外開銷）。
+**Brain (`ryuis-brain` `v2.0.10`)** 是常駐於終端機、網頁駕駛艙與通訊軟體的 **本地優先 Personal AGI 控制骨幹**，並可選配單一持續自主人格 **Dolls（`Aria · 青龍少女`）**（未啟用時維持零核心耦合與零額外開銷）。
 
 ---
 
-## `v2.0.9` 與最新架構升級
+## `v2.0.10` 與最新架構升級
 
 1. **單一骨幹自主人格 `Dolls`（`Aria`）**：透過 `dolls.db` 儲存結構化基因組，依情境動態投影至 `` `<= 280` `` Token `` `<doll_identity>` ``；搭配 `dollAllowedTools` 心跳沙盒、有限演化（`` `<= 0.03` `` 與 `/doll rollback`）與即時 `doll_activity` SSE。
 2. **動態目錄同步與能力路由**：支援 5 協定 `/model sync`（含 SSRF 檢查與棄用模型跳過）與 `balanced`／`economy`／`flagship`／`local` 動態策略，搭配 `CircuitBreaker` 30 分鐘錯誤隔離。
@@ -59,10 +59,10 @@ tags:
 
 ## 最新開發
 
-GitHub Release v2.0.10 已發布，包含框架與外掛工作區、Dolls 持久意圖與受限自主執行、適應式 BASIC 執行、基於觀測證據的桌面操作、MCP 整合、多語言支援、Live Studio 及九個內建官方外掛。CI 與 npm 發布流程已成功，但更新時公開 npm 登錄庫仍顯示 2.0.9 為最新版本。實際提供狀態請參閱發布說明。 [GitHub Release v2.0.10](https://github.com/yoonjonglyu/brain/releases/tag/v2.0.10)
+GitHub Release v2.0.10 已發布，包含框架與外掛工作區、Dolls 持久意圖與受限自主執行、適應式 BASIC 執行、基於觀測證據的桌面操作、MCP 整合、多語言支援、Live Studio 及九個內建官方外掛。CI 與 npm 發布均已完成，npm 最新版本 2.0.10 已公開。 [GitHub Release v2.0.10](https://github.com/yoonjonglyu/brain/releases/tag/v2.0.10) · [npm v2.0.10](https://www.npmjs.com/package/ryuis-brain/v/2.0.10)
 
 ## 連結
 
 - GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
 - NPM Package: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)
-- **狀態**: GitHub Release v2.0.10 已發布；更新時 npm 最新為 2.0.9
+- **狀態**: GitHub 與 npm 已發布 (v2.0.10)

@@ -1,14 +1,14 @@
 ---
 title: "Brain — 퍼스널 AGI (J.A.R.V.I.S.) 런타임"
-summary: "Aria 청룡 자율 인격(Dolls), 동적 모델 카탈로그 동기화·라우팅, 멀티모달 비전·AI 게이트웨이, RSI-1~4 및 XML v2.3.0을 통합한 로컬 퍼스트 AGI 런타임 (v2.0.9)"
+summary: "Aria 청룡 자율 인격(Dolls), 동적 모델 카탈로그 동기화·라우팅, 멀티모달 비전·AI 게이트웨이, RSI-1~4 및 XML v2.3.0을 통합한 로컬 퍼스트 AGI 런타임 (v2.0.10)"
 
 resume:
-  title: "로컬 퍼스트 퍼스널 AGI 하네스 & 자율 인격 런타임 (ryuis-brain v2.0.9)"
+  title: "로컬 퍼스트 퍼스널 AGI 하네스 & 자율 인격 런타임 (ryuis-brain v2.0.10)"
   role: "1인 아키텍트 & 풀스택 시스템 개발"
   period: "2026.04 - 현재"
   description: >
     CLI 터미널, Mission Control 웹 콕핏, 24/7 메신저(Telegram·Slack·Discord), OpenAI 호환 비즈니스 AI 게이트웨이를
-    단일 로컬 퍼스트 코어로 통합한 개인용 자율 지능 런타임(v2.0.9 / Protocol v2.3.0)입니다.
+    단일 로컬 퍼스트 코어로 통합한 개인용 자율 지능 런타임(v2.0.10 / Protocol v2.3.0)입니다.
     단일 하네스 장착형 자율 인격 Dolls(Aria·청룡), 역량 기반 동적 모델 라우팅 및 벤더 카탈로그 동기화,
     포커스·앵커 보존 컴팩션, 멀티모달 비전·이미지 생성 및 데스크톱 frame-diff 검증, TtlLruCache,
     안전 폐루프 RSI(RSI-1~4), 64개+ 헤르메틱 테스트 스위트까지 구축했습니다.
@@ -45,9 +45,9 @@ tags:
 
 ## 개요
 
-**Brain (`ryuis-brain` `v2.0.9`)**은 개발자의 PC·웹 콕핏·메신저에 상주하며 장기 기억·도구 실행·자율 비서 루틴을 결합하고, 그 위에 선택적으로 단일 자율 인격 **Dolls (`Aria · 청룡 소녀`)**를 장착할 수 있는 **로컬 퍼스트 퍼스널 AGI 하네스**입니다.
+**Brain (`ryuis-brain` `v2.0.10`)**은 개발자의 PC·웹 콕핏·메신저에 상주하며 장기 기억·도구 실행·자율 비서 루틴을 결합하고, 그 위에 선택적으로 단일 자율 인격 **Dolls (`Aria · 청룡 소녀`)**를 장착할 수 있는 **로컬 퍼스트 퍼스널 AGI 하네스**입니다.
 
-`v2.0.9` 및 최신 코어 하드닝을 통해 직무 프로파일과 직교하는 **자율 정체성 게놈 아키텍처**, **프로토콜 기반 벤더 모델 카탈로그 동기화 & 동적 라우팅**, **멀티모달 비전·OpenAI 호환 AI 서비스 게이트웨이**, 그리고 **도구·플러그인·MCP·컨텍스트 전방위 하드닝**까지 완비했습니다.
+`v2.0.10` 및 최신 코어 하드닝을 통해 직무 프로파일과 직교하는 **자율 정체성 게놈 아키텍처**, **프로토콜 기반 벤더 모델 카탈로그 동기화 & 동적 라우팅**, **멀티모달 비전·OpenAI 호환 AI 서비스 게이트웨이**, 그리고 **도구·플러그인·MCP·컨텍스트 전방위 하드닝**까지 완비했습니다.
 
 ---
 
@@ -59,7 +59,7 @@ tags:
 
 ---
 
-## 아키텍처 전략 (`v2.0.9` 핵심 진화)
+## 아키텍처 전략 (`v2.0.10` 핵심 진화)
 
 ### 1. 단일 하네스 자율 인격 `Dolls` (`Aria · 청룡 소녀`)
 - **Zero Core Coupling**: `Dolls` 비활성 시 코어 토큰·DB I/O에 `0` 바이트·`0`ms 영향을 주며, 활성화 시 구조화된 정체성 게놈(`dolls.db`)을 `IdentityCompiler`가 상황별 강도(`low`/`medium`/`full`)에 맞춰 `` `<= 280` `` 토큰 `` `<doll_identity>` ``로 직렬화합니다.
@@ -82,16 +82,16 @@ tags:
 ## 결과 및 검증
 
 - **테스트 확장**: **64개+ 헤르메틱 통합 테스트 스위트**(`dolls-core`, `dolls-heartbeat`, `dolls-evolution`, `slash-flags`, `compactor-focus`, `vendor-sync`, `skill-authoring`, `agent-tools-hardening` 등) 및 24개 시나리오 Golden Eval 통과
-- **오픈소스 배포**: GPL-3.0(Section 7) 라이선스 기반 `ryuis-brain` v2.0.9 npm 패키지 및 Docker/systemd 데몬 제공
+- **오픈소스 배포**: GPL-3.0(Section 7) 라이선스 기반 `ryuis-brain` v2.0.10 npm 패키지 및 Docker/systemd 데몬 제공
 
 ---
 
 ## 최근 개발 현황
 
-GitHub Release v2.0.10이 공개되었습니다. 하네스·플러그인 워크스페이스, Dolls의 지속 의도 및 제한된 자율 실행, 적응형 BASIC 실행, 관측 근거 기반 데스크톱 조작, MCP 연동, 다국어 지원, Live Studio와 공식 플러그인 9개를 포함합니다. CI와 npm 발행 작업은 성공했으며, 업데이트 시점의 공개 npm 레지스트리 최신 버전은 아직 2.0.9입니다. 최신 제공 상태는 릴리스 안내를 확인하세요. [GitHub Release v2.0.10](https://github.com/yoonjonglyu/brain/releases/tag/v2.0.10)
+GitHub Release v2.0.10이 공개되었습니다. 하네스·플러그인 워크스페이스, Dolls의 지속 의도 및 제한된 자율 실행, 적응형 BASIC 실행, 관측 근거 기반 데스크톱 조작, MCP 연동, 다국어 지원, Live Studio와 공식 플러그인 9개를 포함합니다. CI 및 npm 발행이 완료되었으며 공개 npm 최신 버전 2.0.10을 확인했습니다. [GitHub Release v2.0.10](https://github.com/yoonjonglyu/brain/releases/tag/v2.0.10) · [npm v2.0.10](https://www.npmjs.com/package/ryuis-brain/v/2.0.10)
 
 ## 링크
 
 - GitHub: [https://github.com/yoonjonglyu/brain](https://github.com/yoonjonglyu/brain)
 - NPM Package: [https://www.npmjs.com/package/ryuis-brain](https://www.npmjs.com/package/ryuis-brain)
-- **상태**: GitHub Release v2.0.10 공개, 업데이트 시점 npm 최신 2.0.9
+- **상태**: GitHub 및 npm 공개 (v2.0.10)

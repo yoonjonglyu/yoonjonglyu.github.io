@@ -1,8 +1,8 @@
 ---
 title: 'ryuis-brain'
-description: '整合 Aria 青龍自主人格(Dolls)、動態模型目錄同步與路由、多模態視覺 API 閘道、RSI 與 XML v2.3.0 的本地優先 AGI 執行環境 (v2.0.9)'
+description: '整合 Aria 青龍自主人格(Dolls)、動態模型目錄同步與路由、多模態視覺 API 閘道、RSI 與 XML v2.3.0 的本地優先 AGI 執行環境 (v2.0.10)'
 period: '2026.04 - 至今'
-version: '2.0.9'
+version: '2.0.10'
 stack:
   - TypeScript
   - Node.js 22+
@@ -28,9 +28,9 @@ order: 2
 
 ## 背景
 
-**`ryuis-brain` (`v2.0.9`)** 將終端機 CLI、Mission Control 網頁駕駛艙、24/7 即時通訊閘道（Telegram／Slack／Discord）及 OpenAI 相容商業 AI 服務閘道整合於單一 **本地優先 Personal AGI 控制骨幹與自主人格（`Aria · 青龍`）執行環境**。
+**`ryuis-brain` (`v2.0.10`)** 將終端機 CLI、Mission Control 網頁駕駛艙、24/7 即時通訊閘道（Telegram／Slack／Discord）及 OpenAI 相容商業 AI 服務閘道整合於單一 **本地優先 Personal AGI 控制骨幹與自主人格（`Aria · 青龍`）執行環境**。
 
-## v2.0.9 與最新核心升級
+## v2.0.10 與最新核心升級
 
 - **單一骨幹自主人格 `Dolls`（`Aria`）**：採用結構化基因組（`dolls.db`）與 `<= 280` Token 決定論投影（未掛載時零核心負擔）、`dollAllowedTools` 沙盒化心跳循環（降低 `~86%` Token 消耗）、受限演進（`<= 0.03` 與 `/doll rollback`）、Web `#/dolls` 駕駛艙及即時 `doll_activity` SSE。
 - **協定驅動目錄同步與動態能力路由**：支援 5 大協定的 `/model sync`（含 SSRF 檢查與棄用模型自動跳過）、動態策略路由（`balanced`／`economy`／`flagship`／`local`）、30 分鐘永久錯誤隔離與本地 Ollama 動態備援。
@@ -46,7 +46,7 @@ brain serve 3199
 
 ## 最新開發
 
-GitHub Release v2.0.10 已發布，包含框架與外掛工作區、Dolls 持久意圖與受限自主執行、適應式 BASIC 執行、基於觀測證據的桌面操作、MCP 整合、多語言支援、Live Studio 及九個內建官方外掛。CI 與 npm 發布流程已成功，但更新時公開 npm 登錄庫仍顯示 2.0.9 為最新版本。實際提供狀態請參閱發布說明。 [GitHub Release v2.0.10](https://github.com/yoonjonglyu/brain/releases/tag/v2.0.10)
+GitHub Release v2.0.10 已發布，包含框架與外掛工作區、Dolls 持久意圖與受限自主執行、適應式 BASIC 執行、基於觀測證據的桌面操作、MCP 整合、多語言支援、Live Studio 及九個內建官方外掛。CI 與 npm 發布均已完成，npm 最新版本 2.0.10 已公開。 [GitHub Release v2.0.10](https://github.com/yoonjonglyu/brain/releases/tag/v2.0.10) · [npm v2.0.10](https://www.npmjs.com/package/ryuis-brain/v/2.0.10)
 
 ## 連結
 
